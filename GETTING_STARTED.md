@@ -15,6 +15,8 @@ Install one of the following container engines (only one is needed):
 
 > **Podman users**: Podman supports standard Docker commands. To use them, you can create an alias (`alias docker=podman`) or, on Linux, install the `podman-docker` package to emulate the Docker CLI.
 
+> **macOS/Windows users**: Containers run inside a Linux virtual machine that gets only part of your system RAM by default — for memory-hungry calculations (e.g. 2-/3-magnon continua with large `maxeval`), raise the limit in Docker Desktop → *Settings → Resources → Memory* (Windows/WSL2 backend: `.wslconfig`; Podman: `podman machine set --memory <MB>`).
+
 ---
 
 ## Step 2 — Pull the Image
