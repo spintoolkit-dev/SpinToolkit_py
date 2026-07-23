@@ -7,6 +7,12 @@ has not silently broken behavior**: point the runner at a new tag and everything
 Pass/fail is decided by **analytic results, cross-method agreement, and sum rules** — not by
 brittle stored "golden" numbers. The `linear_algebra` module is checked directly against numpy.
 
+> **Known failures on image ≤ 1.6.2.** The `test_linear_algebra` *"solve\* with a MATRIX
+> right-hand side"* checks are a **fix-forward lock** for an overload-dispatch bug in 1.6.1/1.6.2
+> (passing a `Matrix` as the right-hand side raises `TypeError: … has no len()`). They FAIL on
+> those images and PASS once the fix ships — so `run_all_tests.sh` reports **6 expected failures
+> on 1.6.2** until a fixed image is released and the default tag below is bumped to it.
+
 ## Running
 
 Everything runs *inside* the container. From this directory (or the repo root):

@@ -126,6 +126,18 @@ class Checker:
         except Exception as e:  # noqa: BLE001 - report, don't crash
             self._record(label, False, f"exception: {e!r}")
 
+    def truef(self, label, fn, detail=""):
+        """Like true(), but fn is a zero-arg callable evaluated INSIDE the guard. Use this when
+        the value itself comes from a call that may raise on a buggy/older image (e.g. a not-yet-
+        fixed overload): the exception is recorded as a clean failure instead of propagating and
+        aborting the section."""
+        try:
+            ok = bool(fn())
+        except Exception as e:  # noqa: BLE001
+            self._record(label, False, f"raised {type(e).__name__}: {e}")
+            return
+        self._record(label, ok, "" if ok else detail)
+
     def close(self, label, got, ref, atol=1e-10, rtol=1e-8):
         """Assert two array-likes (or scalars) are elementwise close."""
         try:

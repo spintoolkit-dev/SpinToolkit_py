@@ -84,6 +84,45 @@ def test_solve(chk):
               np.linalg.solve(np.tril(L), b[:5]), atol=TOL)
 
 
+def test_solve_matrix_rhs(chk):
+    """solve* with a MATRIX right-hand side (solve A X = B for a matrix X).
+
+    This is a fix-forward regression lock: on image <= 1.6.2 the vector-RHS overload is registered
+    first, so passing a Matrix as B hits pybind's sequence caster (`len()` on a Matrix) and raises
+    `TypeError: ... has no len()`. It is fixed by reordering the overloads. => these checks FAIL on
+    1.6.1/1.6.2 and PASS once the fix ships. Evaluated via truef() so a buggy image reports a clean
+    failure instead of crashing the module.
+    """
+    chk.section("solve* with a MATRIX right-hand side (fails on <=1.6.2, passes on the fix)")
+    rng = make_rng(5)
+    A = rng.standard_normal((5, 5))
+    Bm = rng.standard_normal((5, 3))
+    Az = rng.standard_normal((4, 4)) + 1j * rng.standard_normal((4, 4))
+    Bz = rng.standard_normal((4, 2)) + 1j * rng.standard_normal((4, 2))
+    Sm = A + A.T
+    Hm = Az + Az.conj().T
+    U = np.triu(rng.standard_normal((5, 5))) + 5 * np.eye(5)
+    L = np.tril(rng.standard_normal((5, 5))) + 5 * np.eye(5)
+    chk.truef("solve real (mat RHS)",
+              lambda: np.allclose(to_np(sptk.solve(to_MatrixD(A), to_MatrixD(Bm))),
+                                  np.linalg.solve(A, Bm), atol=TOL))
+    chk.truef("solve complex (mat RHS)",
+              lambda: np.allclose(to_np(sptk.solve(to_MatrixZ(Az), to_MatrixZ(Bz))),
+                                  np.linalg.solve(Az, Bz), atol=TOL))
+    chk.truef("solve_symmetric (mat RHS)",
+              lambda: np.allclose(to_np(sptk.solve_symmetric(to_MatrixD(Sm), to_MatrixD(Bm))),
+                                  np.linalg.solve(Sm, Bm), atol=TOL))
+    chk.truef("solve_Hermitian (mat RHS)",
+              lambda: np.allclose(to_np(sptk.solve_Hermitian(to_MatrixZ(Hm), to_MatrixZ(Bz))),
+                                  np.linalg.solve(Hm, Bz), atol=TOL))
+    chk.truef("solve_triangular U (mat RHS)",
+              lambda: np.allclose(to_np(sptk.solve_triangular(to_MatrixD(U), to_MatrixD(Bm), 'U')),
+                                  np.linalg.solve(np.triu(U), Bm), atol=TOL))
+    chk.truef("solve_triangular L (mat RHS)",
+              lambda: np.allclose(to_np(sptk.solve_triangular(to_MatrixD(L), to_MatrixD(Bm), 'L')),
+                                  np.linalg.solve(np.tril(L), Bm), atol=TOL))
+
+
 def test_eig(chk):
     chk.section("eig_sym (symmetric/Hermitian) and eig_gen")
     rng = make_rng(3)
@@ -163,7 +202,7 @@ def test_chol_svd_kron(chk):
 
 def main():
     chk = Checker("linear_algebra")
-    for fn in (test_vec_mat_fixed, test_solve, test_eig, test_chol_svd_kron):
+    for fn in (test_vec_mat_fixed, test_solve, test_solve_matrix_rhs, test_eig, test_chol_svd_kron):
         chk.run(fn)
     return chk.summary()
 
