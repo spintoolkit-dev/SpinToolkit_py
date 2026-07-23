@@ -3,8 +3,10 @@ Goldstone modes, the per-site DSSF sum rule, and Bogoliubov symmetry.
 
 Convention: ``add_2spin_XYZ`` adds ``+J S_i.S_j``, so J<0 is ferromagnetic and J>0 is
 antiferromagnetic.  ``optimize_spins_dipole`` returns the classical energy density E/L (spin
-magnitude S folded in).  The Colpa regularizer ``epsilon`` shifts each mode up by ~epsilon, so
-dispersion comparisons use ``atol`` a little above epsilon.
+magnitude S folded in).  The Colpa regularizer ``epsilon`` shifts each mode up by ~epsilon for
+ordinary modes but by ~sqrt(epsilon) at a Bogoliubov zero mode (Goldstone at the ordering
+wavevector), so dispersion tolerances sit above epsilon, and Goldstone tolerances above
+sqrt(epsilon).
 """
 import sys
 
@@ -44,8 +46,8 @@ def test_fm_chain(chk):
         analytic = 2 * abs(J) * S * (1 - np.cos(2 * np.pi * kx))
         chk.close(f"disp(k={kx}) = 1-cos(2pi k)", disp[0], analytic, atol=5e-4)
         chk.true(f"disp(k={kx}) >= 0", disp[0] >= -1e-9)
-    # Goldstone at k=0 (gapless up to the epsilon regularizer)
-    chk.true("Goldstone disp(0) < 5e-3", lsw_disp(model, R, [0.0])[0] < 5e-3)
+    # Goldstone at k=0: for the FM the regularizer shift is linear (measured exactly epsilon=1e-4)
+    chk.true("Goldstone disp(0) < 1e-3", lsw_disp(model, R, [0.0])[0] < 1e-3)
 
 
 def test_fm_chain_sum_rule(chk):
@@ -96,10 +98,31 @@ def test_square_afm(chk):
         chk.close(f"disp({kx},{ky}) = 4JS sqrt(1-g^2)", disp.min(), analytic, atol=3e-3)
         chk.true(f"disp({kx},{ky}) >= 0", disp.min() >= -1e-9)
     # Goldstone at Gamma and at M = (0.5,0.5) (ordering wavevector folds them to zero).
-    # At a gapless AFM point the Colpa regularizer shifts omega by ~sqrt(epsilon) ~ 1e-2
-    # (not the linear ~epsilon of the FM), so use a threshold well below the ~2 bandwidth.
-    chk.true("Goldstone at Gamma (< 0.05)", lsw_disp(model, R, [0.0, 0.0]).min() < 0.05)
-    chk.true("Goldstone at M(0.5,0.5) (< 0.05)", lsw_disp(model, R, [0.5, 0.5]).min() < 0.05)
+    # At a gapless AFM point the Colpa regularizer shifts omega by ~2*sqrt(epsilon) = 0.02
+    # (measured), not the linear ~epsilon of the FM; 0.03 is well below the ~2 bandwidth.
+    chk.true("Goldstone at Gamma (< 0.03)", lsw_disp(model, R, [0.0, 0.0]).min() < 0.03)
+    chk.true("Goldstone at M(0.5,0.5) (< 0.03)", lsw_disp(model, R, [0.5, 0.5]).min() < 0.03)
+
+
+def test_triangular_120_afm(chk):
+    chk.section("Triangular 120-degree AFM (S=1/2, J=1): NON-collinear, K-point magnetic cell")
+    S, J = 0.5, 1.0
+    with suppress_stdout():
+        latt = sptk.lattice(filename="triangular_K.toml")  # 3-site K-point cell for 120-deg order
+        model = sptk.model_spin(S=S, mode="dipole", lattice=latt, verbose=False)
+        add_xyz_shell(model, latt, [(1, 0), (0, 1), (1, 1)], sptk.Vec3(J, J, J))
+        model.simplify(False).build_mc_list(False)
+        s_min, e_min = model.optimize_spins_dipole(60)
+        R = model.init_LSW(s_min=s_min)
+
+    # classical 120-deg energy per site = (z/2) J S^2 cos(120) = 3 J S^2 (-1/2) = -(3/2) J S^2 = -0.375
+    chk.close("e_min = -(3/2) J S^2 = -0.375", e_min, -1.5 * J * S * S, atol=1e-6)
+    # Goldstone at the ordering wavevector K=(1/3,1/3) and at Gamma (measured shift ~0.015)
+    chk.true("Goldstone at K(1/3,1/3) (< 0.03)", lsw_disp(model, R, [1.0 / 3, 1.0 / 3]).min() < 0.03)
+    chk.true("Goldstone at Gamma (< 0.03)", lsw_disp(model, R, [0.0, 0.0]).min() < 0.03)
+    for k in ([0.5, 0.0], [0.2, 0.1]):
+        disp = lsw_disp(model, R, k)
+        chk.true(f"disp{k} has 3 bands, all >= 0", disp.size == 3 and disp.min() >= -1e-9)
 
 
 def test_honeycomb_xxz(chk):
@@ -148,7 +171,7 @@ def test_bogoliubov(chk):
 def main():
     chk = Checker("lsw")
     for fn in (test_fm_chain, test_fm_chain_sum_rule, test_square_afm,
-               test_honeycomb_xxz, test_bogoliubov):
+               test_triangular_120_afm, test_honeycomb_xxz, test_bogoliubov):
         chk.run(fn)
     return chk.summary()
 

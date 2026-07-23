@@ -1,11 +1,12 @@
 """Generalized linear spin wave (GLSW, SU(N) mode).
 
-Two checks:
-  1. Cross-method identity: for S=1/2 (N=2), GLSW must reproduce the LSW magnon dispersion
-     exactly (same Hilbert space) -- the strongest available cross-check between the two solvers.
-  2. Spin-1 ferroquadrupolar triangular (bilinear-biquadratic): a genuinely GLSW regime that the
-     dipolar LSW cannot describe -- a "reasonable result" sanity check (finite energy, real
-     non-negative bands).
+Three checks:
+  1. Cross-method identity (collinear): for S=1/2 (N=2), GLSW must reproduce the LSW magnon
+     dispersion exactly (same Hilbert space) -- the strongest cross-check between the two solvers.
+  2. Cross-method identity (NON-collinear): the same identity on a 120-degree triangular AFM,
+     which exercises the non-collinear local-frame rotations that no other test hits.
+  3. Spin-1 ferroquadrupolar triangular (bilinear-biquadratic): a genuinely GLSW regime that the
+     dipolar LSW cannot describe -- value-pinned energy and K-point band.
 """
 import sys
 
@@ -69,10 +70,38 @@ def test_glsw_equals_lsw(chk):
         dl, _ = lsw_disp(ml, R, k)
         dg, out_g = glsw_disp(mg, k)
         chk.true(f"GLSW returns 10-tuple at k={k}", len(out_g) == 10)
-        chk.close(f"GLSW lowest band == LSW at k={k}", dg[0], dl[0], atol=1e-3)
+        # N=2 => same Hilbert space => bands agree to ~machine precision (measured ~1e-15)
+        chk.close(f"GLSW bands == LSW at k={k}", dg, dl, atol=1e-6)
         # intensity (Sxx+Syy+Szz) non-negative
         inten = np.array(out_g[1]) + np.array(out_g[2]) + np.array(out_g[3])
         chk.true(f"GLSW intensity >= 0 at k={k}", np.all(inten >= -1e-9))
+
+
+def test_glsw_equals_lsw_noncollinear(chk):
+    chk.section("S=1/2 triangular 120-degree AFM: GLSW == LSW on a NON-COLLINEAR cell")
+    S, J = 0.5, 1.0
+    off = [(1, 0), (0, 1), (1, 1)]
+    with suppress_stdout():
+        latt = sptk.lattice(filename="triangular_K.toml")  # 3-site K-point (120-deg) magnetic cell
+        ml = sptk.model_spin(S=S, mode="dipole", lattice=latt, verbose=False)
+        add_xyz_shell(ml, latt, off, sptk.Vec3(J, J, J))
+        ml.simplify(False).build_mc_list(False)
+        s_min, el = ml.optimize_spins_dipole(60)
+        R = ml.init_LSW(s_min=s_min)
+        mg = sptk.model_spin(S=S, mode="SU(N)", lattice=latt, verbose=False)
+        add_xyz_shell(mg, latt, off, sptk.Vec3(J, J, J))
+        mg.simplify(False).build_mc_list(False)
+        Z_min, eg = mg.optimize_spins_SUN(60)
+        mg.init_GLSW(Z_min=Z_min)
+
+    # 120-degree order exercises the non-collinear local-frame rotations (Mat3_rotation in LSW,
+    # SU(N) frames in GLSW) -- a code path no other test hits. Both must still agree.
+    chk.close("e_min == -(3/2) J S^2 = -0.375 (classical 120-deg)", el, -1.5 * J * S * S, atol=1e-6)
+    chk.close("GLSW e_min == LSW e_min", eg, el, atol=1e-8)
+    for k in ([1.0 / 3, 1.0 / 3], [0.5, 0.0], [0.2, 0.1], [0.0, 0.0]):
+        dl, _ = lsw_disp(ml, R, k)
+        dg, _ = glsw_disp(mg, k)
+        chk.close(f"GLSW bands == LSW at k={k}", dg, dl, atol=1e-6)
 
 
 def test_ferroquadrupolar(chk):
@@ -90,17 +119,19 @@ def test_ferroquadrupolar(chk):
         model.init_GLSW(Z_min=Z_min)
 
     chk.true("e_min is finite", np.isfinite(e_min))
-    got_bands = False
+    # value-pinned so a regression in the biquadratic/GLSW path is caught (deterministic,
+    # director-orientation-independent -> reseed-invariant across image rebuilds).
+    chk.close("FQ e_min pinned (-5.54328)", e_min, -5.54328, atol=2e-3)
     for k in ([0.0, 0.0], [1.0 / 3, 1.0 / 3], [0.5, 0.0]):
         disp, out = glsw_disp(model, k)
-        got_bands = got_bands or (disp.size > 0)
         chk.true(f"FQ disp{k} real & >= 0", np.all(np.isfinite(disp)) and disp.min() >= -1e-6)
-    chk.true("FQ produced bosonic bands", got_bands)
+    dK, _ = glsw_disp(model, [1.0 / 3, 1.0 / 3])
+    chk.close("FQ band at K pinned (1.9887)", dK[0], 1.9887, atol=5e-3)
 
 
 def main():
     chk = Checker("glsw")
-    for fn in (test_glsw_equals_lsw, test_ferroquadrupolar):
+    for fn in (test_glsw_equals_lsw, test_glsw_equals_lsw_noncollinear, test_ferroquadrupolar):
         chk.run(fn)
     return chk.summary()
 

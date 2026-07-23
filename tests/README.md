@@ -37,16 +37,17 @@ docker run --rm -v ${PWD}:/work:z -w /work spintoolkit:1.6.2 python3 test_linear
 | `test_spin_operators.py` | `spin_matrices`, `stevens_matrices`, `spin_cart2spherical` | SU(2) algebra (`[Sx,Sy]=iSz`, `S²=S(S+1)`), `O₂⁰=3Sz²−S(S+1)`, vs numpy spin matrices |
 | `test_rotation.py` | `Mat3_rotation` | axis-angle vs Rodrigues, Euler-ZYZ vs `Rz Ry Rz`, `R vᵢ=v_f`, round-trips |
 | `test_lattice.py` | `lattice`, `units`, `fourier_spin`, `lattice_angle2basis` | neighbor counts / shell lengths, coordinate round-trips, projector identities, unit constants |
-| `test_lsw.py` | LSW (dipole) | **analytic** FM/AFM dispersions & energies, Goldstone modes, per-site DSSF sum rule, Bogoliubov `ω(k)=ω(−k)` |
-| `test_glsw.py` | GLSW (SU(N)) | **cross-method**: S=½ ⇒ GLSW≡LSW; spin-1 ferroquadrupolar sanity |
+| `test_lsw.py` | LSW (dipole) | **analytic** FM / square-Néel / triangular-120° dispersions & energies, Goldstone modes, per-site DSSF sum rule, Bogoliubov `ω(k)=ω(−k)` |
+| `test_glsw.py` | GLSW (SU(N)) | **cross-method**: S=½ ⇒ GLSW≡LSW (collinear **and** non-collinear 120°); value-pinned spin-1 ferroquadrupolar |
 | `test_mc.py` | `mc_dipole`/`mc_Ising`, `specific_heat_bootstrap` | energy-trend / ground-state-approach (stochastic → seeded trend checks) |
 
 Shared helpers live in `_sptk_test_utils.py` (numpy↔SpinToolkit converters, a PASS/FAIL
 reporter with per-section crash isolation, an fd-level stdout suppressor, and the coupling-loop
 helper). The `run_tests.py` driver discovers every `test_*.py`, aggregates, and reports.
 
-`square_M.toml` (2-site Néel cell) and `triangular_K.toml` (3-site 120° cell) are magnetic-cell
-definitions used by the spin-wave tests.
+`square_M.toml` (2-site Néel cell, used by `test_lsw.py`/`test_glsw.py`) and `triangular_K.toml`
+(3-site 120° cell, used by the non-collinear tests in `test_lsw.py`/`test_glsw.py`) are
+magnetic-cell definitions for the spin-wave tests.
 
 ## Conventions baked in (see the SpinToolkit docs)
 

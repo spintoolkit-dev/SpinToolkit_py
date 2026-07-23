@@ -98,18 +98,6 @@ def mat3_to_np(M):
     return np.array([[M[i, j] for j in range(3)] for i in range(3)])
 
 
-def vec3list_to_np(vl):
-    """Vec3List -> (L, 3) numpy array."""
-    L = len(vl)
-    return np.array([[vl[i][0], vl[i][1], vl[i][2]] for i in range(L)])
-
-
-def veczlist_to_np(zl):
-    """VecZList -> (L, N) complex numpy array (each site is a list[complex])."""
-    L = len(zl)
-    return np.array([list(zl[i]) for i in range(L)], dtype=complex)
-
-
 # --------------------------------------------------------------------------------------
 # reporter
 # --------------------------------------------------------------------------------------

@@ -16,10 +16,12 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-# --- image tag: $1 (if it looks like a tag) or $SPINTOOLKIT_IMAGE, else default ---
+# --- image tag: $1 (unless it names a test module) or $SPINTOOLKIT_IMAGE, else default ---
+# Test module names always start with "test_" (run_tests.py globs test_*.py), so a first arg
+# that is not "test_*" is taken as the image tag; everything else is a test-module subset list.
 DEFAULT_IMAGE="spintoolkit:1.6.2"
 IMAGE="${SPINTOOLKIT_IMAGE:-$DEFAULT_IMAGE}"
-if [[ $# -ge 1 && "$1" == *:* || ( $# -ge 1 && "$1" == *spintoolkit* ) ]]; then
+if [[ $# -ge 1 && "$1" != test_* ]]; then
   IMAGE="$1"; shift
 fi
 TESTS=("$@")   # optional list of test module names to pass through to run_tests.py
@@ -39,7 +41,9 @@ zlabel=""
 threads="${OMP_NUM_THREADS:-$(nproc 2>/dev/null || echo 4)}"
 
 echo "engine=$engine  image=$IMAGE  threads=$threads"
+# NOTE: ${TESTS[@]+"${TESTS[@]}"} (not "${TESTS[@]}") so an empty array does not trip
+# `set -u` on bash < 4.4 (e.g. macOS's stock /bin/bash 3.2) for the no-subset invocations.
 exec "$engine" run --rm \
   -v "${SCRIPT_DIR}:/work${zlabel}" -w /work \
   -e OMP_NUM_THREADS="$threads" \
-  "$IMAGE" python3 run_tests.py "${TESTS[@]}"
+  "$IMAGE" python3 run_tests.py ${TESTS[@]+"${TESTS[@]}"}
