@@ -1,6 +1,9 @@
 dump
 .DS_Store
 
+# Local Claude Code guidance (kept out of version control)
+CLAUDE.md
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

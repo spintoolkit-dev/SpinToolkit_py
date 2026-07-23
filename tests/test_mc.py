@@ -93,13 +93,14 @@ def test_specific_heat_bootstrap(chk):
             energies.append(mc.Energy())
         c, c_err = mc.specific_heat_bootstrap(L=L, Energy_list=energies, offset=offset)
 
-    # C = beta^2 (<E^2> - <E>^2) / L. Use beta=1/T != 1 so the beta^2 factor is exercised, and
-    # cross-check the value (an order-of-magnitude band catches a missing /L or beta^2 prefactor
-    # while tolerating bootstrap noise; measured c ~ 4*c_ref agreement).
+    # C = beta^2 (<E^2> - <E>^2) / L. beta=1/T != 1 exercises the beta^2 factor; the cross-check
+    # value-validates both prefactors (a missing /L is ~64x off, a missing beta^2 is 4x at T=0.5,
+    # both caught). Measured c/c_ref ~ 0.98-1.01 across seeds, so the [0.8,1.25] band leaves ~10x
+    # margin while still catching a subtle (>=1.25x) prefactor error.
     c_ref = (1.0 / T) ** 2 * np.var(np.array(energies[offset:])) / L
     chk.true("specific heat c > 0", c > 0.0)
     chk.true("specific heat error >= 0", c_err >= 0.0)
-    chk.true("c ~ beta^2 Var(E)/L (within 2x)", 0.5 * c_ref <= c <= 2.0 * c_ref)
+    chk.true("c ~ beta^2 Var(E)/L (within [0.8,1.25]x)", 0.8 * c_ref <= c <= 1.25 * c_ref)
 
 
 def main():
