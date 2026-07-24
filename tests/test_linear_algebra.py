@@ -1,9 +1,8 @@
 """linear_algebra module: SpinToolkit helpers vs numpy.
 
-Mirrors the C++ ``test_linear_algebra`` in SpinToolkit/src/main_test.cc, but checks against
-numpy on deterministic (seeded) inputs.  Sign/gauge-ambiguous quantities (eigenvectors, SVD
-vectors) are checked by reconstruction / residual rather than element match -- exactly as the
-C++ suite does.
+Checks the linear-algebra helpers against numpy on deterministic (seeded) inputs.
+Sign/gauge-ambiguous quantities (eigenvectors, SVD vectors) are checked by reconstruction /
+residual rather than element match.
 """
 import sys
 

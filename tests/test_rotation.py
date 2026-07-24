@@ -1,8 +1,7 @@
 """Mat3_rotation: axis-angle / Euler-ZYZ / vector-to-vector construction vs numpy.
 
-Mirrors the C++ ``test_rotations`` (orthogonality + R a = b over many random pairs).  Looped
-random-input checks are aggregated into one check per property (worst-case error over the loop)
-to keep the report concise.
+Orthogonality + R a = b over many random pairs.  Looped random-input checks are aggregated into
+one check per property (worst-case error over the loop) to keep the report concise.
 """
 import sys
 

@@ -1,8 +1,8 @@
 """lattice geometry + units + fourier_spin sanity.
 
-Mirrors the geometry checks in the C++ ``test_bonds`` / ``test_units``: neighbor counts and
-bond-length shells (analytic facts), coordinate round-trips, angle<->basis conversion, the
-polarization projector, unit conversions, and a Fourier-transform sanity check.
+Geometry checks: neighbor counts and bond-length shells (analytic facts), coordinate
+round-trips, angle<->basis conversion, the polarization projector, unit conversions, and a
+Fourier-transform sanity check.
 """
 import sys
 

@@ -1,5 +1,5 @@
 """Linear spin wave (LSW, dipole mode): analytic dispersions, ground-state energy,
-Goldstone modes, the per-site DSSF sum rule, and Bogoliubov symmetry.
+Goldstone modes, the per-site DSSF sum rule, and a Bogoliubov (Colpa) diagonalization check.
 
 Convention: ``add_2spin_XYZ`` adds ``+J S_i.S_j``, so J<0 is ferromagnetic and J>0 is
 antiferromagnetic.  ``optimize_spins_dipole`` returns the classical energy density E/L (spin
@@ -145,7 +145,7 @@ def test_honeycomb_xxz(chk):
 
 
 def test_bogoliubov(chk):
-    chk.section("Bogoliubov (Colpa): inversion symmetry omega(k)==omega(-k), matches DSSF disp")
+    chk.section("Bogoliubov (Colpa): bands >= 0, match DSSF disp; omega(k)==omega(-k) here")
     S, J = 0.5, 1.0
     with suppress_stdout():
         latt = sptk.lattice(filename="square_M.toml")
@@ -162,7 +162,12 @@ def test_bogoliubov(chk):
     disp_k = np.sort(np.array(bog[0]))
     disp_mk = np.sort(np.array(bog[1]))
     chk.true("Bogoliubov returns 6 objects", len(bog) == 6)
-    chk.close("omega(k) == omega(-k) (inversion symmetric)", disp_k, disp_mk, atol=1e-8)
+    # NOTE: omega(k)=omega(-k) is NOT a general property -- the para-(Colpa) transform is
+    # non-unitary, and for orders that break inversion (chiral / skyrmion / field-canted) the
+    # two branches genuinely differ. It holds here only because this square Neel AFM is
+    # inversion-symmetric; the code returns disp_k and disp_mk separately precisely so the
+    # asymmetric cases can be represented.
+    chk.close("omega(k) == omega(-k) for this inversion-symmetric model", disp_k, disp_mk, atol=1e-8)
     chk.true("Bogoliubov disp >= 0", disp_k.min() >= -1e-9)
     # matches the DSSF-reported dispersion
     chk.close("Bogoliubov disp matches DSSF disp", disp_k, lsw_disp(model, R, k), atol=1e-6)
