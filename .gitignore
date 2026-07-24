@@ -3,6 +3,7 @@ dump
 
 # Local Claude Code guidance (kept out of version control)
 CLAUDE.md
+settings.local.json
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
