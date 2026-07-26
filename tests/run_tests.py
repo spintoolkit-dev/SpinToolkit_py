@@ -1,20 +1,25 @@
 """In-container test driver for the SpinToolkit_py test suite.
 
-Discovers every ``test_*.py`` in this directory, runs its ``main()`` (which returns the number
-of failed checks), aggregates the results, prints a summary table, and exits non-zero if any
-check failed.  Run a subset by naming modules:  ``python3 run_tests.py test_linear_algebra``.
+Discovers every ``test_*.py`` in this directory and runs each **as its own subprocess**, so a
+hard crash in one module (a C++ ``assert``/``abort`` or a segfault -- which a broken or older
+image can trigger, and which a Python ``try/except`` cannot catch) is contained to that module
+and reported as CRASH, while the remaining modules still run and a summary is still produced.
+Each module prints ``[PASS]/[FAIL]`` lines and a ``== name: P/T passed`` line, and exits with its
+failed-check count; the driver parses that, aggregates, and exits non-zero if anything failed.
 
+Run a subset by naming modules:  ``python3 run_tests.py test_linear_algebra``.
 This runs *inside* the container.  Use ``run_all_tests.sh`` from the host to launch it.
 """
 import glob
-import importlib
 import os
+import re
+import subprocess
 import sys
-import traceback
 
 import spintoolkit_py as sptk
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+SUMMARY_RE = re.compile(r"==\s+\S+:\s+(\d+)/(\d+)\s+passed")
 
 
 def discover():
@@ -22,9 +27,40 @@ def discover():
     return [os.path.splitext(os.path.basename(f))[0] for f in files]
 
 
-def main(argv):
-    sys.path.insert(0, HERE)
+def run_module(name):
+    """Run one test_*.py in a fresh process. Returns (name, n_fail, status).
 
+    n_fail is None when the module crashed before printing its summary (count unknown).
+    """
+    path = os.path.join(HERE, name + ".py")
+    if not os.path.exists(path):
+        print(f"  [ERROR] no such module file: {path}")
+        return name, None, "MISSING"
+    proc = subprocess.run([sys.executable, path], stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT, text=True)
+    print(proc.stdout, end="" if proc.stdout.endswith("\n") else "\n")
+
+    last = None
+    for line in proc.stdout.splitlines():
+        m = SUMMARY_RE.search(line)
+        if m:
+            last = m
+    rc = proc.returncode
+    if rc < 0:  # killed by a signal (SIGABRT from assert(), SIGSEGV, ...)
+        return name, None, f"CRASH(sig {-rc})"
+    if last is not None:
+        passed, total = int(last.group(1)), int(last.group(2))
+        n_fail = total - passed
+        # a clean OK requires BOTH an all-passing summary AND a zero exit code; a module that
+        # prints "all passed" but then exits non-zero is still a failure.
+        return name, n_fail, ("OK" if (n_fail == 0 and rc == 0) else "FAIL")
+    # A valid module always prints a "== name: P/T passed" summary. Its absence means the checks
+    # never ran (missing __main__ guard, a native exit(), an early import error), so this is an
+    # error regardless of the exit code -- never a silent OK.
+    return name, None, ("NO-SUMMARY" if rc == 0 else f"CRASH(rc {rc})")
+
+
+def main(argv):
     # banner: report the library version (do NOT hard-assert a tag, so this works on any image)
     try:
         sptk.print_system_info()
@@ -38,37 +74,31 @@ def main(argv):
     print(f"Running {len(modules)} test module(s): {', '.join(modules)}")
     print("=" * 72)
 
-    results = []  # (module, n_fail, crashed)
-    for name in modules:
-        print(f"\n### {name}")
-        try:
-            mod = importlib.import_module(name)
-        except Exception:  # noqa: BLE001
-            print(f"  [ERROR] could not import {name}")
-            traceback.print_exc()
-            results.append((name, 1, True))
-            continue
-        try:
-            n_fail = mod.main()
-            results.append((name, int(n_fail), False))
-        except Exception:  # noqa: BLE001
-            print(f"  [ERROR] {name}.main() raised")
-            traceback.print_exc()
-            results.append((name, 1, True))
+    results = [run_module(name) for name in modules]
 
     print("\n" + "=" * 72)
     print("SUMMARY")
     print("=" * 72)
     total_fail = 0
-    for name, n_fail, crashed in results:
-        status = "CRASH" if crashed else ("OK" if n_fail == 0 else "FAIL")
-        print(f"  {name:<24} {status:<6} ({n_fail} failed)")
-        total_fail += n_fail
+    bad_modules = []
+    for name, n_fail, status in results:
+        shown = "?" if n_fail is None else n_fail
+        print(f"  {name:<24} {status:<12} ({shown} failed)")
+        if n_fail:
+            total_fail += n_fail
+        if status != "OK":  # ANY non-OK status fails the run (crash, missing summary, or FAIL)
+            bad_modules.append(name)
     print("-" * 72)
-    overall = "ALL PASSED" if total_fail == 0 else f"{total_fail} CHECK(S) FAILED"
-    print(f"  {overall}")
+    if not bad_modules:
+        print("  ALL PASSED")
+    else:
+        parts = []
+        if total_fail:
+            parts.append(f"{total_fail} CHECK(S) FAILED")
+        parts.append(f"{len(bad_modules)} MODULE(S) NOT OK: {', '.join(bad_modules)}")
+        print("  " + "; ".join(parts))
     print("=" * 72)
-    return 0 if total_fail == 0 else 1
+    return 0 if not bad_modules else 1
 
 
 if __name__ == "__main__":
