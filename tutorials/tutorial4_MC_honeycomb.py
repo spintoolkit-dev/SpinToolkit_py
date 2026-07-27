@@ -213,9 +213,9 @@ while n_sweeps < max_sweeps:
 
     # change the temperature according to the annealing schedule
     if n_sweeps < sweeps_anneal:
-        mc.change_beta(1.0 / (T0 * np.power(alpha_anneal, n_sweeps)), log=False)
+        mc.change_beta(beta=1.0 / (T0 * np.power(alpha_anneal, n_sweeps)), log=False)
     elif n_sweeps == sweeps_anneal:
-        mc.change_beta(1.0 / T, log=False)
+        mc.change_beta(beta=1.0 / T, log=False)
 
 # ensure temperature is logged in dump
-mc.change_beta(1.0 / T, log=True)
+mc.change_beta(beta=1.0 / T, log=True)
