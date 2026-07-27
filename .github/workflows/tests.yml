@@ -1,0 +1,58 @@
+name: tests
+
+# Runs the container test suite against the image the setup instructions advertise, so a green
+# build means "what is on main works with the image a new user actually downloads".
+#
+# This repo ships no compiled code -- the library lives in the image -- so there is nothing to
+# build here and nothing to test until an image is published. The workflow therefore assumes the
+# release order the project follows: publish the image, bump the tag in the instruction files,
+# then push. A red build means either the image for the advertised tag is not out yet, or
+# something checked in genuinely stopped working against it.
+#
+# Deliberately NOT triggered on pull_request: the project merges by fast-forward rather than
+# through PRs, and a PR trigger would only produce red builds on branches that are, correctly,
+# ahead of the last published image. Add `pull_request: {branches: [main]}` if that changes.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Weekly, so a re-tagged or re-pushed image is noticed without waiting for the next commit.
+    - cron: '0 6 * * 1'
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    # The 1.5 GB pull dominates; 30 min is generous headroom, not an expected duration.
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve the image the instructions advertise
+        id: image
+        run: |
+          TAG="$(bash tests/doc_image_tag.sh)"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "ref=ghcr.io/spintoolkit-dev/spintoolkit:$TAG" >> "$GITHUB_OUTPUT"
+          echo "The setup instructions advertise spintoolkit:$TAG" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Pull it
+        # The package is public, so this needs no credentials.
+        run: docker pull "${{ steps.image.outputs.ref }}"
+
+      - name: Report what the image says it is
+        run: |
+          docker run --rm "${{ steps.image.outputs.ref }}" python3 -c \
+            "import spintoolkit_py as s; print('__version__:', getattr(s, '__version__', '<absent: 1.6.2 or older>'))" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Run the suite against it
+        env:
+          ENGINE: docker
+        run: bash tests/run_all_tests.sh "${{ steps.image.outputs.ref }}"

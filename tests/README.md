@@ -44,6 +44,27 @@ can trigger and which Python cannot catch) is contained and reported as `CRASH`,
 modules still run and a summary is still produced. It exits non-zero if any check fails or any
 module crashes (suitable for CI). The whole suite runs in a couple of seconds.
 
+## CI
+
+`.github/workflows/tests.yml` runs the same suite on GitHub Actions against the image the setup
+instructions advertise — not against a local dev build — so a green build means *what is on
+`main` works with the image a new user actually downloads*. The tag is not written in the
+workflow; it is read from the instruction files:
+
+```bash
+bash tests/doc_image_tag.sh    # -> the one tag README/GETTING_STARTED/CONTAINER_REF agree on
+```
+
+That script fails, with `file:line`, if those three disagree or advertise a non-release tag, so
+docs-vs-code drift is a red build rather than something a reader discovers as a `TypeError`. It
+is worth running by hand when bumping a release.
+
+The workflow runs on pushes to `main`, on demand, and weekly; it needs no credentials (the ghcr
+package is public). It follows the project's release order — **publish the image, bump the tag in
+the instruction files, then push** — so a red build means either the advertised image is not out
+yet or something checked in genuinely broke. It does *not* execute the tutorials; the suite never
+imports them, so a green build is not a statement about them.
+
 To run one file interactively inside a container shell:
 
 ```bash

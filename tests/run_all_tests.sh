@@ -36,9 +36,12 @@ if [[ -z "$engine" ]]; then
   else echo "run_all_tests.sh: neither podman nor docker found on PATH" >&2; exit 127; fi
 fi
 
-# --- SELinux relabel only on Linux (drop ':z' on macOS/Windows) ---
+# --- SELinux relabel only where SELinux is actually active ---
+# selinuxfs is mounted iff SELinux is running, so this is a dependency-free probe. Asking rather
+# than assuming "Linux implies SELinux" keeps ':z' off the AppArmor distros (Ubuntu, and hence CI
+# runners), where it is at best a no-op and at worst an engine-specific argument error.
 zlabel=""
-[[ "$(uname -s)" == "Linux" ]] && zlabel=":z"
+[[ "$(uname -s)" == "Linux" && -e /sys/fs/selinux/enforce ]] && zlabel=":z"
 
 threads="${OMP_NUM_THREADS:-$(nproc 2>/dev/null || echo 4)}"
 
