@@ -9,8 +9,11 @@ brittle stored "golden" numbers. The `linear_algebra` module is checked directly
 
 > **API baseline — this suite targets the post-1.6.2 API and does not run on 1.6.2.** The
 > bindings were rebuilt on nanobind and several signatures changed with it, so the suite is
-> written against the current build (`spintoolkit:latest`) and will fail wholesale against the
-> released 1.6.2 — that is a version mismatch, not a regression. What moved:
+> written against the current build (`spintoolkit:1.7.0.dev`, shipped as `spintoolkit:latest`)
+> and will fail wholesale against the released 1.6.2 — that is a version mismatch, not a
+> regression. What moved:
+> - `spintoolkit_py.__version__` now exists. Its **absence** is how you detect 1.6.2 or older:
+>   `getattr(sptk, "__version__", None)`.
 > - `DSSF_*`/`DOS_*` take `orders={n: …}` instead of `eval_1magnon=`/`maxeval_n…=`, and
 >   `eta=`/`sigma=` instead of `broadening=`/`sigma_or_eta=`.
 > - `DSSF_*`/`DOS_*`/`SSSF` return the named `DSSFResult`/`DOSResult`/`SSSFResult` (which still
@@ -51,7 +54,7 @@ docker run --rm -v ${PWD}:/work:z -w /work spintoolkit:latest python3 test_linea
 
 | file | module | how correctness is judged |
 |------|--------|---------------------------|
-| `test_bindings.py` | the Python-facing binding contract | named result types (field ⇄ documented position, pickle round-trip), `orders`/`eta`/`sigma` validation, keyword-only rule, integer strictness, view-vs-copy and chaining semantics |
+| `test_bindings.py` | the Python-facing binding contract | `__version__` ⇄ banner, named result types (field ⇄ documented position, pickle round-trip), `orders`/`eta`/`sigma` validation incl. the `orders[0]`-at-`T=0` warning, keyword-only rule, integer strictness, view-vs-copy and chaining semantics |
 | `test_linear_algebra.py` | `solve`/`eig_sym`/`eig_gen`/`chol`/`svd`/`kron`, `Vec*`/`Mat*` | elementwise vs **numpy** (sign/gauge-ambiguous results checked by reconstruction/residual) |
 | `test_spin_operators.py` | `spin_matrices`, `stevens_matrices`, `spin_cart2spherical` | SU(2) algebra (`[Sx,Sy]=iSz`, `S²=S(S+1)`), `O₂⁰=3Sz²−S(S+1)`, vs numpy spin matrices |
 | `test_rotation.py` | `Mat3_rotation` | axis-angle vs Rodrigues, Euler-ZYZ vs `Rz Ry Rz`, `R vᵢ=v_f`, round-trips |
@@ -63,7 +66,8 @@ docker run --rm -v ${PWD}:/work:z -w /work spintoolkit:latest python3 test_linea
 | `test_mc.py` | `mc_dipole`/`mc_Ising`, `specific_heat_bootstrap` | energy-trend / ground-state-approach (stochastic → seeded trend checks) |
 
 Shared helpers live in `_sptk_test_utils.py` (numpy↔SpinToolkit converters, a PASS/FAIL
-reporter with per-section crash isolation, an fd-level stdout suppressor, and the coupling-loop
+reporter with per-section crash isolation, an fd-level stdout suppressor **and** capturer — the
+library's stream is bound at import time, so `redirect_stdout` misses it — and the coupling-loop
 helper). The `run_tests.py` driver discovers every `test_*.py`, aggregates, and reports.
 
 `square_M.toml` (2-site Néel cell, used by `test_lsw.py`/`test_glsw.py`) and `triangular_K.toml`
@@ -79,8 +83,12 @@ for the spin-wave tests.
   a gapless one), so dispersion tolerances sit a little above ε.
 - Broadening is `sigma=FWHM/2.35482` (Gaussian) or `eta=` (Lorentzian) — at most one, and
   omitting both returns the dispersion / band edges with no structure factor at all.
-- `orders={1: True}` is the 1-magnon weight; keys 2/3/0 take an integration budget ≥ 10000. The
-  DOS takes exactly one of `{2: …}` / `{3: …}` (each continuum has its own band edges).
+- `orders={1: True}` is the 1-magnon weight; keys 2/3/0 take an integration budget ≥ 10000. An
+  empty `orders` is refused — `{1: False}` is the explicit "dispersion alone" spelling. The DOS
+  takes exactly one of `{2: …}` / `{3: …}` (each continuum has its own band edges).
+- `orders[0]` (the thermal 0-magnon/0-boson continuum) carries no weight at `T=0`; the library
+  warns on stdout and leaves it out rather than raising, so one `orders` dict survives a
+  temperature sweep through zero.
 - `DSSF_GLSW` takes **no `R`** argument.
 
 ## Scope

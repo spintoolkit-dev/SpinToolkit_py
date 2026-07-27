@@ -5,10 +5,12 @@ a rebuilt image can keep every number right and still break every caller by loos
 keyword-only rule, silently accepting a mistyped ``orders`` entry, or handing back a plain tuple
 where a named result is expected.  What is pinned here:
 
+  * ``__version__`` -- present, and agreeing with the banner ``print_system_info()`` prints.
   * ``DSSFResult`` / ``DOSResult`` / ``SSSFResult`` -- the documented field names, the documented
     positional unpacking order, and that a pickle round-trip restores every field.
-  * ``orders={n: ...}`` -- the accepted keys and value types, the minimum integration budget, and
-    the "exactly one continuum" rule the DOS needs (each order has its own band edges).
+  * ``orders={n: ...}`` -- the accepted keys and value types, the minimum integration budget, the
+    "exactly one continuum" rule the DOS needs (each order has its own band edges), and that an
+    empty dict is refused rather than quietly yielding zeros.
   * ``eta`` / ``sigma`` -- at most one, strictly positive, and omitting both means "no structure
     factor, dispersion only" rather than a silent zero-width kernel.
   * keyword-only arguments, and integer arguments that refuse a float.
@@ -24,7 +26,7 @@ import sys
 
 import spintoolkit_py as sptk
 
-from _sptk_test_utils import Checker, add_xyz_shell, suppress_stdout
+from _sptk_test_utils import Checker, add_xyz_shell, stdout_of, suppress_stdout
 
 EPS = 1e-4
 SIGMA = 0.05
@@ -46,6 +48,18 @@ def build_fm(l=(1, 1)):
         s_min, _ = model.optimize_spins_dipole(total_seeds=4)
         R = model.init_LSW(s_min=s_min)
     return latt, model, R, s_min
+
+
+def build_fm_SUN():
+    """The same ferromagnet in SU(N) mode, for the DSSF_GLSW half of the argument checks."""
+    with suppress_stdout():
+        latt = sptk.lattice(name="square", l=[1, 1], verbose=False)
+        model = sptk.model_spin(S=0.5, mode="SU(N)", lattice=latt, verbose=False)
+        add_xyz_shell(model, latt, [(1, 0), (0, 1)], sptk.Vec3(-1.0, -1.0, -1.0))
+        model.simplify(verbose=False).build_mc_list(verbose=False)
+        Z_min, _ = model.optimize_spins_SUN(total_seeds=4)
+        model.init_GLSW(Z_min=Z_min)
+    return latt, model
 
 
 def build_120():
@@ -81,6 +95,22 @@ def _pickle_intact(res, fields):
     rt = pickle.loads(pickle.dumps(res))
     return type(rt) is type(res) and all(
         as_list(getattr(rt, n)) == as_list(getattr(res, n)) for n in fields)
+
+
+def test_version(chk):
+    chk.section("__version__: present, and the banner agrees with it")
+    ver = getattr(sptk, "__version__", None)
+    # the documented detection idiom is getattr(sptk, "__version__", None) -- its ABSENCE means
+    # 1.6.2 or older, so a consumer can branch on it against every release.
+    chk.true("__version__ exists and is a non-empty string",
+             isinstance(ver, str) and len(ver) > 0)
+    chk.true("__version__ starts with a release number",
+             isinstance(ver, str) and ver[:1].isdigit())
+    _, banner = stdout_of(sptk.print_system_info)
+    lines = [ln for ln in banner.splitlines() if ln.startswith("SpinToolkit version:")]
+    chk.true("print_system_info() reports a version line", len(lines) == 1)
+    chk.truef("the banner version matches __version__",
+              lambda: lines[0].split(":", 1)[1].strip() == ver)
 
 
 def test_result_types(chk):
@@ -189,6 +219,23 @@ def test_orders_argument(chk):
     # the default is the 1-magnon weight alone
     chk.truef("omitting orders == orders={1: True}",
               lambda: list(dssf().Sxx) == list(dssf(orders={1: True}).Sxx))
+    # an empty dict names no order at all: refused, rather than handing back a full-length,
+    # entirely-zero structure factor that reads like a converged null result.
+    chk.raises("empty orders is refused", ValueError, lambda: dssf(orders={}))
+    _, model_g = build_fm_SUN()
+    chk.raises("empty orders is refused by the SU(N) entry point too", ValueError,
+               lambda: sptk.DSSF_GLSW(model=model_g, T=0.0, k=[0.25, 0.25], omega_list=omega,
+                                      orders={}, sigma=SIGMA, epsilon=EPS))
+    # ...and {1: False} is the explicit spelling the refusal points at: the dispersion, with the
+    # weight arrays present at full length and identically zero.
+    quiet = dssf(orders={1: False})
+    loud = dssf(orders={1: True})
+    chk.true("orders={1: False} still returns the dispersion",
+             list(quiet.disp) == list(loud.disp) and len(quiet.disp) > 0)
+    chk.true("orders={1: False} zeroes the weight at full length",
+             len(quiet.Sxx) == len(omega) and set(quiet.Sxx) == {0.0})
+    chk.true("orders={1: True} does put weight there", max(loud.Sxx) > 0.0)
+
     chk.raises("unknown order key is refused", ValueError, lambda: dssf(orders={4: True}))
     chk.raises("orders key must be an integer", TypeError, lambda: dssf(orders={"1": True}))
     chk.raises("orders[1] must be a bool, not a count", TypeError, lambda: dssf(orders={1: 5}))
@@ -219,6 +266,35 @@ def test_orders_argument(chk):
     chk.truef("DOS without broadening returns the band edges alone",
               lambda: len(sptk.DOS_LSW(model=model, R=R, k=[0.25, 0.25], omega_list=omega,
                                        orders={2: 10000}, epsilon=EPS).dos) == 0)
+
+
+def test_zero_temperature_thermal_order(chk):
+    chk.section("orders[0] at T=0: warns that the thermal term is left out, rather than going quiet")
+    _, model, R, _ = build_fm()
+    _, model_g = build_fm_SUN()
+    omega = [0.0, 1.0, 2.0, 3.0]
+
+    def run(fn):
+        _, text = stdout_of(fn)
+        return text.lower()
+
+    def lsw(T):
+        return lambda: sptk.DSSF_LSW(model=model, R=R, T=T, k=[0.25, 0.25], omega_list=omega,
+                                     orders={1: True, 0: 20000}, sigma=SIGMA, epsilon=EPS)
+
+    def glsw(T):
+        return lambda: sptk.DSSF_GLSW(model=model_g, T=T, k=[0.25, 0.25], omega_list=omega,
+                                      orders={1: True, 0: 20000}, sigma=SIGMA, epsilon=EPS)
+
+    cold = run(lsw(0.0))
+    chk.true("T=0 warns that orders[0] carries no weight",
+             "warning" in cold and "0-magnon" in cold)
+    # SU(N) excitations are not necessarily magnons, so the wording follows the mode
+    chk.true("the SU(N) warning says 0-boson, not 0-magnon",
+             "0-boson" in run(glsw(0.0)))
+    chk.true("T>0 does not warn", "warning" not in run(lsw(0.5)))
+    # a warning, not an exception: one orders dict has to survive a sweep through T=0
+    chk.truef("T=0 still returns a usable result", lambda: len(lsw(0.0)().Sxx) == len(omega))
 
 
 def test_call_style(chk):
@@ -271,8 +347,8 @@ def test_object_semantics(chk):
 
 def main():
     chk = Checker("bindings")
-    for fn in (test_result_types, test_broadening_arguments, test_orders_argument,
-               test_call_style, test_object_semantics):
+    for fn in (test_version, test_result_types, test_broadening_arguments, test_orders_argument,
+               test_zero_temperature_thermal_order, test_call_style, test_object_semantics):
         chk.run(fn)
     return chk.summary()
 

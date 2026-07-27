@@ -14,6 +14,7 @@ from __future__ import annotations
 import contextlib
 import os
 import sys
+import tempfile
 
 import numpy as np
 import spintoolkit_py as sptk
@@ -37,6 +38,27 @@ def suppress_stdout():
         os.dup2(saved, 1)
         os.close(devnull)
         os.close(saved)
+
+
+def stdout_of(fn):
+    """Return ``(fn(), everything the library wrote to fd 1 while it ran)``.
+
+    Same fd-level mechanism as ``suppress_stdout`` (the compiled library's stream is bound at
+    import time, so rebinding ``sys.stdout`` misses it) but capturing to a temp file instead of
+    discarding, so the presence, absence, or wording of a banner or warning can be asserted.
+    """
+    sys.stdout.flush()
+    saved = os.dup(1)
+    with tempfile.TemporaryFile(mode="w+") as tf:
+        try:
+            os.dup2(tf.fileno(), 1)
+            out = fn()
+            sys.stdout.flush()
+        finally:
+            os.dup2(saved, 1)
+            os.close(saved)
+        tf.seek(0)
+        return out, tf.read()
 
 
 # --------------------------------------------------------------------------------------

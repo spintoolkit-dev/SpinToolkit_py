@@ -4,36 +4,14 @@ Geometry checks: neighbor counts and bond-length shells (analytic facts), coordi
 round-trips, angle<->basis conversion, the polarization projector, unit conversions, and a
 Fourier-transform sanity check.
 """
-import os
 import sys
-import tempfile
 
 import numpy as np
 import spintoolkit_py as sptk
 
-from _sptk_test_utils import Checker, to_np, mat3_to_np, suppress_stdout
+from _sptk_test_utils import Checker, to_np, mat3_to_np, stdout_of, suppress_stdout
 
 TOL = 1e-10
-
-
-def stdout_of(fn):
-    """Return everything the compiled library writes to fd 1 while ``fn()`` runs.
-
-    Mirrors ``suppress_stdout`` (fd-level, since redirect_stdout misses C++ prints) but captures
-    to a temp file instead of discarding, so the presence/absence of a banner can be asserted.
-    """
-    sys.stdout.flush()
-    saved = os.dup(1)
-    with tempfile.TemporaryFile(mode="w+") as tf:
-        try:
-            os.dup2(tf.fileno(), 1)
-            fn()
-            sys.stdout.flush()
-        finally:
-            os.dup2(saved, 1)
-            os.close(saved)
-        tf.seek(0)
-        return tf.read()
 
 # (name, l, dim, num_sub, nearest-neighbor count for sub 0)
 LATTICES = [
@@ -157,8 +135,8 @@ def test_fourier_spin(chk):
 
 def test_verbose_flag(chk):
     chk.section("lattice(..., verbose=) controls the cell printout")
-    quiet = stdout_of(lambda: sptk.lattice(name="square", l=[2, 2], verbose=False))
-    loud = stdout_of(lambda: sptk.lattice(name="square", l=[2, 2], verbose=True))
+    _, quiet = stdout_of(lambda: sptk.lattice(name="square", l=[2, 2], verbose=False))
+    _, loud = stdout_of(lambda: sptk.lattice(name="square", l=[2, 2], verbose=True))
     chk.true("verbose=False prints nothing", quiet.strip() == "")
     chk.true("verbose=True prints the cell", len(loud.strip()) > 0)
 
