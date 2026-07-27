@@ -7,30 +7,30 @@ has not silently broken behavior**: point the runner at a new tag and everything
 Pass/fail is decided by **analytic results, cross-method agreement, and sum rules** — not by
 brittle stored "golden" numbers. The `linear_algebra` module is checked directly against numpy.
 
-> **Fix-forward locks — expected failures on the released 1.6.2.** Some checks assert behavior
-> that only exists in the *next* image build; they FAIL on 1.6.2 and PASS once the fix ships (bump
-> the default tag below to the fixed image when it is released). Running the suite against 1.6.2 is
-> therefore expected to report failures — that is the gate working, not a regression in the suite.
-> The current locks are:
-> - `test_linear_algebra` — the *"solve\* with a MATRIX right-hand side"* checks (overload-dispatch
->   bug in 1.6.1/1.6.2: a `Matrix` right-hand side raises `TypeError: … has no len()`). **6 checks.**
-> - `test_energy` — `energy_dipole`/`energy_SUN` gradients, the `lattice(verbose=…)` flag, and
->   `release_free_memory()` (all new API in the next build).
-> - `test_lattice` — the `lattice(verbose=…)` cell-printout flag.
-> - `test_crystal` — space-group-honoring, input-cell-frame Wyckoff/site-symmetry, and the
->   reject-invalid-input-with-**exceptions** hardening. On 1.6.2 the invalid-input path still
->   `assert()`s, so this module **aborts** (reported as `CRASH(sig 6)`); the driver isolates each
->   module in its own process (see below), so that abort is contained and the other modules still run.
+> **API baseline — this suite targets the post-1.6.2 API and does not run on 1.6.2.** The
+> bindings were rebuilt on nanobind and several signatures changed with it, so the suite is
+> written against the current build (`spintoolkit:latest`) and will fail wholesale against the
+> released 1.6.2 — that is a version mismatch, not a regression. What moved:
+> - `DSSF_*`/`DOS_*` take `orders={n: …}` instead of `eval_1magnon=`/`maxeval_n…=`, and
+>   `eta=`/`sigma=` instead of `broadening=`/`sigma_or_eta=`.
+> - `DSSF_*`/`DOS_*`/`SSSF` return the named `DSSFResult`/`DOSResult`/`SSSFResult` (which still
+>   unpack positionally) instead of bare tuples.
+> - `simplify`, `build_mc_list`, `optimize_spins_*`, `change_beta`, `change_dump_dir` and
+>   `SymOP.transform` are keyword-only; `k_cut.add_k*`/`jump_k` take `k=` (was `k_new=`).
+> - Integer arguments refuse a float, and `optimize_spins_*` default to `algorithm=9`.
+>
+> `test_bindings.py` pins this contract, including fix-forward guards that the *old* spellings
+> stay rejected rather than silently ignored.
 
 ## Running
 
 Everything runs *inside* the container. From this directory (or the repo root):
 
 ```bash
-bash run_all_tests.sh                        # default image spintoolkit:1.6.2, all tests
+bash run_all_tests.sh                        # default image spintoolkit:latest, all tests
 bash run_all_tests.sh spintoolkit:1.7.0      # regression-check a NEW image build
-bash run_all_tests.sh spintoolkit:1.6.2 test_linear_algebra test_lsw   # run a subset
-SPINTOOLKIT_IMAGE=localhost/spintoolkit:1.6.2 bash run_all_tests.sh     # tag via env var
+bash run_all_tests.sh spintoolkit:latest test_linear_algebra test_lsw   # run a subset
+SPINTOOLKIT_IMAGE=localhost/spintoolkit:latest bash run_all_tests.sh    # tag via env var
 ENGINE=docker bash run_all_tests.sh          # force the engine (default: podman, else docker)
 ```
 
@@ -44,13 +44,14 @@ module crashes (suitable for CI). The whole suite runs in a couple of seconds.
 To run one file interactively inside a container shell:
 
 ```bash
-docker run --rm -v ${PWD}:/work:z -w /work spintoolkit:1.6.2 python3 test_linear_algebra.py
+docker run --rm -v ${PWD}:/work:z -w /work spintoolkit:latest python3 test_linear_algebra.py
 ```
 
 ## What each file checks
 
 | file | module | how correctness is judged |
 |------|--------|---------------------------|
+| `test_bindings.py` | the Python-facing binding contract | named result types (field ⇄ documented position, pickle round-trip), `orders`/`eta`/`sigma` validation, keyword-only rule, integer strictness, view-vs-copy and chaining semantics |
 | `test_linear_algebra.py` | `solve`/`eig_sym`/`eig_gen`/`chol`/`svd`/`kron`, `Vec*`/`Mat*` | elementwise vs **numpy** (sign/gauge-ambiguous results checked by reconstruction/residual) |
 | `test_spin_operators.py` | `spin_matrices`, `stevens_matrices`, `spin_cart2spherical` | SU(2) algebra (`[Sx,Sy]=iSz`, `S²=S(S+1)`), `O₂⁰=3Sz²−S(S+1)`, vs numpy spin matrices |
 | `test_rotation.py` | `Mat3_rotation` | axis-angle vs Rodrigues, Euler-ZYZ vs `Rz Ry Rz`, `R vᵢ=v_f`, round-trips |
@@ -66,8 +67,9 @@ reporter with per-section crash isolation, an fd-level stdout suppressor, and th
 helper). The `run_tests.py` driver discovers every `test_*.py`, aggregates, and reports.
 
 `square_M.toml` (2-site Néel cell, used by `test_lsw.py`/`test_glsw.py`) and `triangular_K.toml`
-(3-site 120° cell, used by the non-collinear tests in `test_lsw.py`/`test_glsw.py`) are
-magnetic-cell definitions for the spin-wave tests.
+(3-site 120° cell, used by the non-collinear tests in `test_lsw.py`/`test_glsw.py`, and by
+`test_bindings.py` for a result whose components are all different) are magnetic-cell definitions
+for the spin-wave tests.
 
 ## Conventions baked in (see the SpinToolkit docs)
 
@@ -75,14 +77,20 @@ magnetic-cell definitions for the spin-wave tests.
 - `optimize_spins_*` return the **classical energy density E/L** (spin magnitude S folded in).
 - The Colpa regularizer `epsilon` shifts each mode up by ~ε (linear near a gapped point, ~√ε at
   a gapless one), so dispersion tolerances sit a little above ε.
-- Gaussian broadening uses `sigma_or_eta = FWHM/2.35482`; `DSSF_GLSW` takes **no `R`** argument.
+- Broadening is `sigma=FWHM/2.35482` (Gaussian) or `eta=` (Lorentzian) — at most one, and
+  omitting both returns the dispersion / band edges with no structure factor at all.
+- `orders={1: True}` is the 1-magnon weight; keys 2/3/0 take an integration budget ≥ 10000. The
+  DOS takes exactly one of `{2: …}` / `{3: …}` (each continuum has its own band edges).
+- `DSSF_GLSW` takes **no `R`** argument.
 
 ## Scope
 
-Covered: linear algebra, spin operators, rotations, lattice geometry/units, crystal symmetry
-analysis, classical energy gradients, LSW, GLSW, and Monte Carlo — the fast core, meant to run on
-every commit / image bump.
+Covered: the binding contract, linear algebra, spin operators, rotations, lattice geometry/units,
+crystal symmetry analysis, classical energy gradients, LSW, GLSW, and Monte Carlo — the fast core,
+meant to run on every commit / image bump.
 
 **Not** covered (slow and/or route-off-box, out of scope for a quick gate): classical EOM
-spin dynamics (the time-domain `DSSF_LSW` overload), multi-magnon continua (`maxeval` 1e5–1e7),
-dense k-grids / powder averages, and the RPA/SSE modes.
+spin dynamics (the time-domain `DSSF_LSW` overload), converged multi-magnon continua
+(`orders={2: 1e5…1e7}` — the budget is only exercised at its 10000 minimum here), dense k-grids /
+powder averages, and the RPA/SSE modes. Also not covered: Ctrl-C interruption of a long call and
+re-initializing the extension in one process, both of which need a dedicated subprocess harness.

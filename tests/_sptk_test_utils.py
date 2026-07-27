@@ -138,6 +138,20 @@ class Checker:
             return
         self._record(label, ok, "" if ok else detail)
 
+    def raises(self, label, exc, fn):
+        """Assert ``fn()`` raises ``exc``. Records the wrong exception, or none at all, as a
+        failure. Used for the argument-validation checks, where *rejecting* bad input is the
+        behavior under test."""
+        try:
+            fn()
+        except exc:
+            self._record(label, True)
+            return
+        except Exception as e:  # noqa: BLE001 - wrong exception type is still a failure
+            self._record(label, False, f"raised {type(e).__name__} (wanted {exc.__name__}): {e}")
+            return
+        self._record(label, False, f"no exception (wanted {exc.__name__})")
+
     def close(self, label, got, ref, atol=1e-10, rtol=1e-8):
         """Assert two array-likes (or scalars) are elementwise close."""
         try:

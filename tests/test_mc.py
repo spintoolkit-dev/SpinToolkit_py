@@ -18,7 +18,7 @@ def build_square_fm(S=0.5, l=8):
     latt = sptk.lattice(name="square", l=[l, l])
     model = sptk.model_spin(S=S, mode="dipole", lattice=latt, verbose=False)
     add_xyz_shell(model, latt, [(1, 0), (0, 1)], sptk.Vec3(-1.0, -1.0, -1.0))  # ferromagnet
-    model.simplify(False).build_mc_list(False)
+    model.simplify(verbose=False).build_mc_list(verbose=False)
     return latt, model
 
 
@@ -32,7 +32,7 @@ def test_dipole_fm_anneal(chk):
         for _ in range(60):
             mc.update_metropolis(model=model, s=s)
         e_hi = mc.Energy()
-        mc.change_beta(1.0 / 0.05, log=False)
+        mc.change_beta(beta=1.0 / 0.05, log=False)
         for _ in range(600):
             mc.update_heatbath(model=model, s=s)
         e_lo = mc.Energy()
@@ -57,14 +57,14 @@ def test_ising_honeycomb(chk):
         model = sptk.model_spin(S=0.5, mode="dipole", lattice=latt, verbose=False)
         # nearest-neighbor A->B Ising exchange (z-only), ferromagnetic (J=-1): GS is fully aligned
         add_xyz_shell(model, latt, [(0, 0), (-1, 0), (-1, -1)], sptk.Vec3(0, 0, -1.0), sub_src=0, sub_dst=1)
-        model.simplify(False).build_mc_list(False)
+        model.simplify(verbose=False).build_mc_list(verbose=False)
         mc = sptk.mc_Ising(seed_global=2, seed_local=0, Ti=2.0, dump_dir=DUMP)
         s = sptk.Vec3List(latt.total_sites(), sptk.Vec3(0.0, 0.0, 1.0))
         mc.set_random(model=model, s=s)
         for _ in range(50):
             mc.update_metropolis(model=model, s=s)
         e_hi = mc.Energy()
-        mc.change_beta(1.0 / 0.2, log=False)
+        mc.change_beta(beta=1.0 / 0.2, log=False)
         for _ in range(400):
             mc.update_metropolis(model=model, s=s)
         e_lo = mc.Energy()
@@ -86,7 +86,7 @@ def test_specific_heat_bootstrap(chk):
         mc = sptk.mc_dipole(seed_global=3, seed_local=0, Ti=1.0, dump_dir=DUMP)
         s = sptk.Vec3List(L)
         mc.set_random(model=model, s=s)
-        mc.change_beta(1.0 / T, log=False)
+        mc.change_beta(beta=1.0 / T, log=False)
         energies = []
         for sweep in range(600):
             mc.update_metropolis(model=model, s=s)

@@ -16,15 +16,14 @@ import spintoolkit_py as sptk
 from _sptk_test_utils import Checker, add_xyz_shell, suppress_stdout
 
 EPS = 1e-4
-BROAD = 0.05 / 2.35482
+SIGMA = 0.05 / 2.35482   # Gaussian width from a 0.05 FWHM
 
 
 def lsw_disp(model, R, k, epsilon=EPS):
     """1-magnon dispersion (sorted) at momentum k (r.l.u.)."""
-    out = sptk.DSSF_LSW(model=model, R=R, T=0.0, k=k, omega_list=[0.0, 1.0],
-                        eval_1magnon=True, maxeval_2magnon=0, maxeval_3magnon=0, maxeval_0magnon=0,
-                        broadening="Gaussian", sigma_or_eta=BROAD, epsilon=epsilon)
-    return np.sort(np.array(out[0]))
+    res = sptk.DSSF_LSW(model=model, R=R, T=0.0, k=k, omega_list=[0.0, 1.0],
+                        orders={1: True}, sigma=SIGMA, epsilon=epsilon)
+    return np.sort(np.array(res.disp))
 
 
 def test_fm_chain(chk):
@@ -34,8 +33,8 @@ def test_fm_chain(chk):
         latt = sptk.lattice(name="chain", l=[1])
         model = sptk.model_spin(S=S, mode="dipole", lattice=latt, verbose=False)
         add_xyz_shell(model, latt, [(1,)], sptk.Vec3(J, J, J))
-        model.simplify(False).build_mc_list(False)
-        s_min, e_min = model.optimize_spins_dipole(20)
+        model.simplify(verbose=False).build_mc_list(verbose=False)
+        s_min, e_min = model.optimize_spins_dipole(total_seeds=20)
         R = model.init_LSW(s_min=s_min)
 
     # classical FM energy per site = J S^2 (one bond per site, n_i.n_j = +1)
@@ -57,8 +56,8 @@ def test_fm_chain_sum_rule(chk):
         latt = sptk.lattice(name="chain", l=[1])
         model = sptk.model_spin(S=S, mode="dipole", lattice=latt, verbose=False)
         add_xyz_shell(model, latt, [(1,)], sptk.Vec3(-0.5, -0.5, -1.0))  # easy-axis-z FM (gapped)
-        model.simplify(False).build_mc_list(False)
-        s_min, e_min = model.optimize_spins_dipole(20)
+        model.simplify(verbose=False).build_mc_list(verbose=False)
+        s_min, e_min = model.optimize_spins_dipole(total_seeds=20)
         R = model.init_LSW(s_min=s_min)
 
     omega = np.linspace(0.0, 4.0, 800)
@@ -66,10 +65,9 @@ def test_fm_chain_sum_rule(chk):
     total = 0.0
     for i in range(nk):
         k = [i / nk]
-        out = sptk.DSSF_LSW(model=model, R=R, T=0.0, k=k, omega_list=omega.tolist(),
-                            eval_1magnon=True, maxeval_2magnon=0, maxeval_3magnon=0, maxeval_0magnon=0,
-                            broadening="Gaussian", sigma_or_eta=BROAD, epsilon=EPS)
-        tr = np.array(out[1]) + np.array(out[2]) + np.array(out[3])
+        res = sptk.DSSF_LSW(model=model, R=R, T=0.0, k=k, omega_list=omega.tolist(),
+                            orders={1: True}, sigma=SIGMA, epsilon=EPS)
+        tr = np.array(res.Sxx) + np.array(res.Syy) + np.array(res.Szz)
         total += np.trapz(tr, omega)
     sum_rule = total / nk
     chk.close("sum rule = S = 0.5", sum_rule, S, atol=0.01)
@@ -82,8 +80,8 @@ def test_square_afm(chk):
         latt = sptk.lattice(filename="square_M.toml")
         model = sptk.model_spin(S=S, mode="dipole", lattice=latt, verbose=False)
         add_xyz_shell(model, latt, [(1, 0), (0, 1)], sptk.Vec3(J, J, J))
-        model.simplify(False).build_mc_list(False)
-        s_min, e_min = model.optimize_spins_dipole(30)
+        model.simplify(verbose=False).build_mc_list(verbose=False)
+        s_min, e_min = model.optimize_spins_dipole(total_seeds=30)
         R = model.init_LSW(s_min=s_min)
 
     # classical Neel energy per site = -(z/2) J S^2 = -2 J S^2 = -0.5
@@ -111,8 +109,8 @@ def test_triangular_120_afm(chk):
         latt = sptk.lattice(filename="triangular_K.toml")  # 3-site K-point cell for 120-deg order
         model = sptk.model_spin(S=S, mode="dipole", lattice=latt, verbose=False)
         add_xyz_shell(model, latt, [(1, 0), (0, 1), (1, 1)], sptk.Vec3(J, J, J))
-        model.simplify(False).build_mc_list(False)
-        s_min, e_min = model.optimize_spins_dipole(60)
+        model.simplify(verbose=False).build_mc_list(verbose=False)
+        s_min, e_min = model.optimize_spins_dipole(total_seeds=60)
         R = model.init_LSW(s_min=s_min)
 
     # classical 120-deg energy per site = (z/2) J S^2 cos(120) = 3 J S^2 (-1/2) = -(3/2) J S^2 = -0.375
@@ -133,8 +131,8 @@ def test_honeycomb_xxz(chk):
         model = sptk.model_spin(S=S, mode="dipole", lattice=latt, verbose=False)
         add_xyz_shell(model, latt, [(0, 0), (-1, 0), (-1, -1)],
                       sptk.Vec3(J, J, Delta * J), sub_src=0, sub_dst=1)
-        model.simplify(False).build_mc_list(False)
-        s_min, e_min = model.optimize_spins_dipole(30)
+        model.simplify(verbose=False).build_mc_list(verbose=False)
+        s_min, e_min = model.optimize_spins_dipole(total_seeds=30)
         R = model.init_LSW(s_min=s_min)
     # in-plane Neel: E/site = -(z/2) J S^2 (in-plane exchange, Delta<1 -> in-plane order) = -0.375
     chk.close("e_min = -(z/2) J S^2 = -0.375", e_min, -1.5 * J * S * S, atol=1e-6)
@@ -151,8 +149,8 @@ def test_bogoliubov(chk):
         latt = sptk.lattice(filename="square_M.toml")
         model = sptk.model_spin(S=S, mode="dipole", lattice=latt, verbose=False)
         add_xyz_shell(model, latt, [(1, 0), (0, 1)], sptk.Vec3(J, J, J))
-        model.simplify(False).build_mc_list(False)
-        s_min, e_min = model.optimize_spins_dipole(30)
+        model.simplify(verbose=False).build_mc_list(verbose=False)
+        s_min, e_min = model.optimize_spins_dipole(total_seeds=30)
         R = model.init_LSW(s_min=s_min)
 
     k = [0.2, 0.1]

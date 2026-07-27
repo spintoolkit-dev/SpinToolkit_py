@@ -41,7 +41,7 @@ def test_grad_dipole(chk):
         model = sptk.model_spin(S=1.0, mode="dipole", lattice=latt, verbose=False)
         # anisotropic (XXZ) nearest + next bonds so the gradient has structure in all 3 components
         add_xyz_shell(model, latt, [(1, 0), (0, 1), (1, 1)], sptk.Vec3(1.0, 1.0, 0.8))
-        model.simplify(False).build_mc_list(False)
+        model.simplify(verbose=False).build_mc_list(verbose=False)
     L = latt.total_sites()
     s = sptk.Vec3List(L, sptk.Vec3(0.0, 0.0, 1.0))
     sptk.set_dipole_random(seed=3, s=s)
@@ -82,7 +82,7 @@ def test_grad_SUN(chk):
                 _, rtj = latt.r2superlattice(coor=coor_j)
                 site_j = latt.coor2site(coor=coor_j, sub=0)
                 model.add_biquadratic(K=0.3, site_i=site_i, site_j=site_j, rtilde_i=rti, rtilde_j=rtj)
-        model.simplify(False).build_mc_list(False)
+        model.simplify(verbose=False).build_mc_list(verbose=False)
     L = latt.total_sites()
 
     Z = sptk.VecZList()
