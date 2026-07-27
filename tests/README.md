@@ -59,10 +59,11 @@ That script fails, with `file:line`, if those three disagree or advertise a non-
 docs-vs-code drift is a red build rather than something a reader discovers as a `TypeError`. It
 is worth running by hand when bumping a release.
 
-The workflow runs on pushes to `main`, on demand, and weekly; it needs no credentials (the ghcr
-package is public). It follows the project's release order — **publish the image, bump the tag in
-the instruction files, then push** — so a red build means either the advertised image is not out
-yet or something checked in genuinely broke. It does *not* execute the tutorials; the suite never
+The workflow runs on pushes to `main` and on demand; it needs no credentials (the ghcr package is
+public). It follows the project's release order — **publish the image, bump the tag in the
+instruction files, then push** — so a red build means either the advertised image is not out yet
+or something checked in genuinely broke. Do the tag bump in the *same* push that merges a branch
+targeting a new image, or `main` goes red until it lands. It does *not* execute the tutorials; the suite never
 imports them, so a green build is not a statement about them.
 
 To run one file interactively inside a container shell:

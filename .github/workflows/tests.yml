@@ -13,13 +13,15 @@ name: tests
 # through PRs, and a PR trigger would only produce red builds on branches that are, correctly,
 # ahead of the last published image. Add `pull_request: {branches: [main]}` if that changes.
 
+# No `schedule:` either. A weekly run would only catch an image re-pushed over an existing tag,
+# and GitHub disables scheduled workflows after 60 days of repository inactivity -- a gap this
+# repo reaches easily, since it is pushed at releases. It would lapse exactly when it had been
+# longest since anyone last checked. Run the workflow by hand if a tag is ever republished.
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    # Weekly, so a re-tagged or re-pushed image is noticed without waiting for the next commit.
-    - cron: '0 6 * * 1'
 
 concurrency:
   group: tests-${{ github.ref }}
