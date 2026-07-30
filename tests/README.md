@@ -21,9 +21,16 @@ brittle stored "golden" numbers. The `linear_algebra` module is checked directly
 > - `simplify`, `build_mc_list`, `optimize_spins_*`, `change_beta`, `change_dump_dir` and
 >   `SymOP.transform` are keyword-only; `k_cut.add_k*`/`jump_k` take `k=` (was `k_new=`).
 > - Integer arguments refuse a float, and `optimize_spins_*` default to `algorithm=9`.
+> - `release_free_memory()` is **gone**. It existed only between 1.6.2 and 1.7.0, never shipped in
+>   a release, and described the appetite of an integrator the library no longer uses.
 >
 > `test_bindings.py` pins this contract, including fix-forward guards that the *old* spellings
 > stay rejected rather than silently ignored.
+>
+> The image also moved to Ubuntu 26.04 along the way, which brings Python 3.14 and **NumPy 2**;
+> `scipy` is no longer present (it was only ever a transitive dependency, and nothing here uses
+> it). The suite binds `np.trapezoid`/`np.trapz` at import rather than picking a side of that
+> rename — see `trapezoid` in `_sptk_test_utils.py`.
 
 ## Running
 
@@ -42,7 +49,7 @@ ENGINE=docker bash run_all_tests.sh          # force the engine (default: podman
 so a hard crash in one module (a C++ `assert`/`abort` or segfault, which a broken or older image
 can trigger and which Python cannot catch) is contained and reported as `CRASH`, while the other
 modules still run and a summary is still produced. It exits non-zero if any check fails or any
-module crashes (suitable for CI). The whole suite runs in a couple of seconds.
+module crashes (suitable for CI). The whole suite runs in a few seconds.
 
 ## CI
 
@@ -82,7 +89,8 @@ docker run --rm -v ${PWD}:/work:z -w /work spintoolkit:latest python3 test_linea
 | `test_rotation.py` | `Mat3_rotation` | axis-angle vs Rodrigues, Euler-ZYZ vs `Rz Ry Rz`, `R vᵢ=v_f`, round-trips |
 | `test_lattice.py` | `lattice`, `units`, `fourier_spin`, `lattice_angle2basis` | neighbor counts / shell lengths, coordinate round-trips, projector identities, unit constants, `verbose=` cell-printout flag |
 | `test_crystal.py` | `Crystal` symmetry | requested space group honored (incl. magnetic-only sublattice, origin/axis settings), Wyckoff/site-symmetry in the **input-cell frame** (Pmmn `m..` vs `.m.`), symprec scale-invariance, invalid input rejected with exceptions |
-| `test_energy.py` | `energy_dipole` / `energy_SUN` gradients | analytic gradient vs **central finite difference** (dipole Cartesian; SU(N) Wirtinger), optional-gradient default, `release_free_memory()` |
+| `test_energy.py` | `energy_dipole` / `energy_SUN` gradients | analytic gradient vs **central finite difference** (dipole Cartesian; SU(N) Wirtinger), optional-gradient default |
+| `test_continuum.py` | the sampled integrals behind `orders={2\|3\|0: budget}` | **cross-method**: at S=½ the LSW and GLSW continua are one integral sampled twice, and must agree — more tightly at a bigger budget; bit-for-bit reproducibility; a ferromagnet has no multi-particle weight; the 0-order term is thermal |
 | `test_lsw.py` | LSW (dipole) | **analytic** FM / square-Néel / triangular-120° dispersions & energies, Goldstone modes, per-site DSSF sum rule, Bogoliubov `ω(k)=ω(−k)` |
 | `test_glsw.py` | GLSW (SU(N)) | **cross-method**: S=½ ⇒ GLSW≡LSW (collinear **and** non-collinear 120°); value-pinned spin-1 ferroquadrupolar |
 | `test_mc.py` | `mc_dipole`/`mc_Ising`, `specific_heat_bootstrap` | energy-trend / ground-state-approach (stochastic → seeded trend checks) |
@@ -116,11 +124,12 @@ for the spin-wave tests.
 ## Scope
 
 Covered: the binding contract, linear algebra, spin operators, rotations, lattice geometry/units,
-crystal symmetry analysis, classical energy gradients, LSW, GLSW, and Monte Carlo — the fast core,
-meant to run on every commit / image bump.
+crystal symmetry analysis, classical energy gradients, LSW, GLSW, the multi-particle continua, and
+Monte Carlo — the fast core, meant to run on every commit / image bump.
 
 **Not** covered (slow and/or route-off-box, out of scope for a quick gate): classical EOM
-spin dynamics (the time-domain `DSSF_LSW` overload), converged multi-magnon continua
-(`orders={2: 1e5…1e7}` — the budget is only exercised at its 10000 minimum here), dense k-grids /
-powder averages, and the RPA/SSE modes. Also not covered: Ctrl-C interruption of a long call and
+spin dynamics (the time-domain `DSSF_LSW` overload), *converged* multi-magnon continua
+(`test_continuum.py` runs at the 10000 budget floor and 10× it — enough to show the sampler
+converges, not the 1e5–1e7 a figure needs), dense k-grids / powder averages, and the RPA/SSE
+modes. Also not covered: Ctrl-C interruption of a long call and
 re-initializing the extension in one process, both of which need a dedicated subprocess harness.

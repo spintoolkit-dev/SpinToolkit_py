@@ -7,9 +7,8 @@ returned gradient to O(h^2).  In SU(N) mode the gradient uses the Wirtinger conv
 
     grad_i^k = de/d(Re Z_i^k) + i de/d(Im Z_i^k) = 2 de/d(conj Z_i^k),
 
-so it is checked against (finite-diff along Re) + i (finite-diff along Im).  Also covers the new
-optional-gradient default (calling with no ``grad`` returns the energy alone) and the
-``release_free_memory()`` heap-return utility.
+so it is checked against (finite-diff along Re) + i (finite-diff along Im).  Also covers the
+optional-gradient default (calling with no ``grad`` returns the energy alone).
 """
 import math
 import sys
@@ -123,15 +122,9 @@ def test_grad_SUN(chk):
     chk.close("SU(N) grad matches finite difference (max err)", max_err, 0.0, atol=1e-6)
 
 
-def test_release_free_memory(chk):
-    chk.section("release_free_memory(): heap-return utility runs and returns a bool")
-    r = sptk.release_free_memory()
-    chk.true("release_free_memory() returns a bool", isinstance(r, bool))
-
-
 def main():
     chk = Checker("energy")
-    for fn in (test_grad_dipole, test_grad_SUN, test_release_free_memory):
+    for fn in (test_grad_dipole, test_grad_SUN):
         chk.run(fn)
     return chk.summary()
 

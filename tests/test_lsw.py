@@ -13,7 +13,7 @@ import sys
 import numpy as np
 import spintoolkit_py as sptk
 
-from _sptk_test_utils import Checker, add_xyz_shell, suppress_stdout
+from _sptk_test_utils import Checker, add_xyz_shell, suppress_stdout, trapezoid
 
 EPS = 1e-4
 SIGMA = 0.05 / 2.35482   # Gaussian width from a 0.05 FWHM
@@ -68,7 +68,7 @@ def test_fm_chain_sum_rule(chk):
         res = sptk.DSSF_LSW(model=model, R=R, T=0.0, k=k, omega_list=omega.tolist(),
                             orders={1: True}, sigma=SIGMA, epsilon=EPS)
         tr = np.array(res.Sxx) + np.array(res.Syy) + np.array(res.Szz)
-        total += np.trapz(tr, omega)
+        total += trapezoid(tr, omega)
     sum_rule = total / nk
     chk.close("sum rule = S = 0.5", sum_rule, S, atol=0.01)
 

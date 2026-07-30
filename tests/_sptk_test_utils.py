@@ -218,6 +218,12 @@ def make_rng(seed=0):
     return np.random.default_rng(seed)
 
 
+# NumPy 2 renamed trapz -> trapezoid (the old spelling still works but is deprecated). The image
+# tracks its base distro's NumPy, which crossed that boundary at Ubuntu 26.04, so bind whichever
+# this image has rather than pinning the suite to one side of the rename.
+trapezoid = getattr(np, "trapezoid", None) or np.trapz
+
+
 # --------------------------------------------------------------------------------------
 # model-building helper (shared by the LSW / GLSW / MC tests)
 # --------------------------------------------------------------------------------------
