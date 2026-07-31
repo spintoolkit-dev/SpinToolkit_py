@@ -191,7 +191,7 @@ print("Intervals of taking snapshots:   ", sweeps_per_dump, " sweeps")
 # here we only perform one MC run for the purpose of demonstration.
 mc = sptk.mc_Ising(seed_global=seed, seed_local=0, Ti=T0, dump_dir=dump_dir)
 
-s = sptk.Vec3List(L, sptk.Vec3(0.0, 0.0, 1.0))         # array of spins aligned along Z-axis
+s = sptk.Vec3List(L, sptk.Vec3(0.0, 0.0, 1.0))     # array of spins aligned along Z-axis
 mc.set_random(model=hamiltonian, s=s)              # randomize initial spins
 
 n_sweeps = 0
