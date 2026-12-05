@@ -4,7 +4,7 @@ import numpy as np
 import os
 import shutil
 import argparse
-import spintoolkit_py as sptk
+import spintoolkit as sptk
 
 sptk.print_system_info()
 
@@ -34,7 +34,7 @@ print()
 
 # Honeycomb lattice
 l = args.l
-latt = sptk.lattice(name="honeycomb", l=[l, l])
+latt = sptk.lattice(name='honeycomb', basis_A=[[l, 0], [0, l]])
 L = latt.total_sites()
 
 
@@ -129,22 +129,22 @@ for site_i in range(L):
 # for [site_ij, r̃ij] in bonds1[1]:
 #     hamiltonian.add_2spin_XYZ(J=sptk.Vec3(0.0, 0.0, J1),
 #                               site_i=site_ij[0], site_j=site_ij[1],
-#                               rtilde_i=r̃ij, rtilde_j=[0, 0])
+#                               rtilde_i=[0, 0], rtilde_j=r̃ij)
 
 # print(f"Length of 2nd-neighbor bonds: {bonds2[0]}")
 # for [site_ij, r̃ij] in bonds2[1]:
 #     hamiltonian.add_2spin_XYZ(J=sptk.Vec3(0.0, 0.0, J2),
 #                               site_i=site_ij[0], site_j=site_ij[1],
-#                               rtilde_i=r̃ij, rtilde_j=[0, 0])
+#                               rtilde_i=[0, 0], rtilde_j=r̃ij)
 
 # print(f"Length of 3rd-neighbor bonds: {bonds3[0]}")
 # for [site_ij, r̃ij] in bonds3[1]:
 #     hamiltonian.add_2spin_XYZ(J=sptk.Vec3(0.0, 0.0, J3),
 #                               site_i=site_ij[0], site_j=site_ij[1],
-#                               rtilde_i=r̃ij, rtilde_j=[0, 0])
+#                               rtilde_i=[0, 0], rtilde_j=r̃ij)
 
 
-hamiltonian.simplify().build_mc_list()
+hamiltonian.simplify().finalize_parameters()
 print()
 
 
@@ -198,7 +198,7 @@ n_sweeps = 0
 while n_sweeps < max_sweeps:
     # logging
     if n_sweeps % log_interval == 0:
-        mx, my, mz = sptk.spins_magnetization(s=s, S=hamiltonian.S)
+        mx, my, mz = hamiltonian.magnetization(s=s, apply_g=False)
         with open(os.path.join(mc.dump_dir, "energy.dat"), "a") as foutE:
             foutE.write(f"{n_sweeps:20d}{mc.Energy():20.7e}{mz:20.7e}\n")
         foutE.close()
@@ -213,9 +213,9 @@ while n_sweeps < max_sweeps:
 
     # change the temperature according to the annealing schedule
     if n_sweeps < sweeps_anneal:
-        mc.change_beta(beta=1.0 / (T0 * np.power(alpha_anneal, n_sweeps)), log=False)
+        mc.change_temperature(T=T0 * np.power(alpha_anneal, n_sweeps), log=False)
     elif n_sweeps == sweeps_anneal:
-        mc.change_beta(beta=1.0 / T, log=False)
+        mc.change_temperature(T=T, log=False)
 
 # ensure temperature is logged in dump
-mc.change_beta(beta=1.0 / T, log=True)
+mc.change_temperature(T=T, log=True)
