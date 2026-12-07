@@ -24,9 +24,9 @@ SpinToolkit is a high-performance toolkit for simulating spin systems, including
 ```bash  
 docker run --rm -it \
        -p 8880:8880 \
-       -v ${PWD}/tutorials:/home/ubuntu/tutorials:z \
-       -w /home/ubuntu/tutorials \
-       spintoolkit:1.6.2 \
+       -v ${PWD}:/home/ubuntu/work:z \
+       -w /home/ubuntu/work \
+       spintoolkit:1.7.0 \
        jupyter-notebook --no-browser --ip=0.0.0.0 --port=8880 --allow-root
 ```
 

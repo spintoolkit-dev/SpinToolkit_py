@@ -31,12 +31,11 @@ docker run -dit \
 e.g.,
 ``` shell
 docker run -dit \
-       --name sptk_tutorials \
+       --name sptk \
        -p 8880:8880 \
-       -v ${PWD}/tutorials:/home/ubuntu/tutorials:z \
-       spintoolkit:1.6.2
+       -v ${PWD}:/home/ubuntu/work:z \
+       spintoolkit:1.7.0
 ```
-> **Note**: The `<local_dir>` should exist in your local machine (e.g., `tutorials` that was downloaded from this repo).
 
 Once the container is running, you can use one of the workflows below:
 
@@ -46,7 +45,7 @@ Once the container is running, you can use one of the workflows below:
 
         ``` shell
         docker exec -it <container_name> /bin/bash
-        # e.g., docker exec -it sptk_tutorials /bin/bash
+        # e.g., docker exec -it sptk /bin/bash
         ```
 
     2. **Start Jupyter**:
@@ -67,14 +66,14 @@ Once the container is running, you can use one of the workflows below:
 
         ``` shell
         docker exec -it <container_name> /bin/bash
-        # e.g., docker exec -it sptk_tutorials /bin/bash
+        # e.g., docker exec -it sptk /bin/bash
         ```
 
     2. **Run your script**:
 
         ``` shell
         python3 <script_name> <input_arguments>
-        # e.g., python3 tutorial4_MC_honeycomb.py --l 30 --J1 -1.0 --J2 1.5 --J3 0.5 --seed 0 --T 0.4 --T0 1.0 --max_sweeps 200000 --log_interval 50 --sweeps_per_dump 10000
+        # e.g., python3 honeycomb_Ising_MC.py --l 30 --J1 -1.0 --J2 1.5 --J3 0.5 --seed 0 --T 0.4 --T0 1.0 --max_sweeps 200000 --log_interval 50 --sweeps_per_dump 10000
         ```
 
     3. **Exit**: Type `exit` to leave the container.
@@ -99,9 +98,9 @@ If you do not want to maintain a running container, you can use `docker run --rm
         ``` shell
         docker run --rm -it \
                -p 8880:8880 \
-               -v ${PWD}/tutorials:/home/ubuntu/tutorials:z \
-               -w /home/ubuntu/tutorials \
-               spintoolkit:1.6.2 \
+               -v ${PWD}:/home/ubuntu/work:z \
+               -w /home/ubuntu/work \
+               spintoolkit:1.7.0 \
                jupyter-notebook --no-browser --ip=0.0.0.0 --port=8880 --allow-root
         ```
 
@@ -121,10 +120,10 @@ If you do not want to maintain a running container, you can use `docker run --rm
     e.g.,
     ``` shell
     docker run --rm -d \
-           -v ${PWD}/tutorials:/home/ubuntu/tutorials:z \
-           -w /home/ubuntu/tutorials \
-           spintoolkit:1.6.2 \
-           sh -c 'python3 /home/ubuntu/tutorials/tutorial4_MC_honeycomb.py --l 30 --J1 -1.0 --J2 1.5 --J3 0.5 --seed 0 --T 0.4 --T0 1.0 --max_sweeps 200000 --log_interval 50 --sweeps_per_dump 10000 > output.txt'
+           -v ${PWD}:/home/ubuntu/work:z \
+           -w /home/ubuntu/work \
+           spintoolkit:1.7.0 \
+           sh -c 'python3 /home/ubuntu/work/tutorials/honeycomb_Ising_MC.py --l 30 --J1 -1.0 --J2 1.5 --J3 0.5 --seed 0 --T 0.4 --T0 1.0 --max_sweeps 200000 --log_interval 50 --sweeps_per_dump 10000 > output.txt'
     ```
 
 ## Platform-Specific Notes
