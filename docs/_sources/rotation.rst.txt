@@ -1,13 +1,16 @@
 .. _rotation:
 
-.. automodule:: spintoolkit_py
+====================
+Rotation
+====================
+
+.. automodule:: spintoolkit
     :no-index:
 
-====================
 Class
-====================
+-----
 
-.. autoclass:: spintoolkit_py.Mat3_rotation
+.. autoclass:: spintoolkit.Mat3_rotation
     :members:
     :undoc-members:
     :show-inheritance:
@@ -17,12 +20,12 @@ Class
 
         Default constructor.
 
-    .. method:: __init__(self, *, omega: spintoolkit_py.Vec3, theta: float)
+    .. method:: __init__(self, *, omega: spintoolkit.Vec3, theta: float)
         :no-index:
 
         Construct from axis and angle, :math:`R(\theta \hat{\omega})`.
 
-        :param omega: Rotation axis.
+        :param omega: Rotation axis, nonzero and finite.
         :param theta: Rotation angle.
 
     .. method:: __init__(self, *, alpha: float, beta: float, gamma: float)
@@ -34,10 +37,10 @@ Class
         :param beta: The second rotation angle :math:`\beta` around the Y-axis. :math:`0\le \beta \le \pi`.
         :param gamma: The third rotation angle :math:`\gamma` around the Z-axis. :math:`0 \le \gamma \lt 2\pi`.
 
-    .. method:: __init__(self, *, vi: spintoolkit_py.Vec3, vf: spintoolkit_py.Vec3)
+    .. method:: __init__(self, *, vi: spintoolkit.Vec3, vf: spintoolkit.Vec3)
         :no-index:
 
         Construct from two vectors, :math:`R \, \vec{v}_i = \vec{v}_f`.
 
-        :param vi: The starting vector.
-        :param vf: The target vector.
+        :param vi: The starting vector, nonzero and finite.
+        :param vf: The target vector, nonzero and finite.

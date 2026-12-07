@@ -36,6 +36,12 @@ This is the documentation of Python API for the SpinToolkit library.
 
 .. toctree::
    :maxdepth: 2
+   :caption: Dynamics
+
+   dynamics
+
+.. toctree::
+   :maxdepth: 2
    :caption: Rotation
 
    rotation
@@ -45,6 +51,12 @@ This is the documentation of Python API for the SpinToolkit library.
    :caption: Crystal
 
    crystal
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Visualization
+
+   visualization
 
 .. toctree::
    :maxdepth: 2

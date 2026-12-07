@@ -1,13 +1,49 @@
 .. _crystal:
 
-.. automodule:: spintoolkit_py
+====================
+Crystal
+====================
+
+.. automodule:: spintoolkit
     :no-index:
 
-====================
-Classes
-====================
+Site-symmetry conventions
+-------------------------
 
-.. autoclass:: spintoolkit_py.BondRaw
+Wyckoff letters and oriented site-symmetry symbols are reported **in the frame of the cell the user
+supplied** — consistent with the axis assignment of the basis vectors and the symmetry operations
+the crystal was built from.
+
+A space group has several equally valid tabulated settings, which differ in how the axes
+:math:`\boldsymbol{a}`, :math:`\boldsymbol{b}`, :math:`\boldsymbol{c}` are assigned to the same
+physical directions. The oriented symbol names a direction by position — ``"m.."``, ``".m."`` and
+``"..m"`` are a mirror perpendicular to the first, second and third axis — so the same site carries
+a different string in each setting. Tables are printed for one setting per group, conventionally the
+standard one, and a string copied from such a table describes the standard axes rather than yours.
+
+SpinToolkit reports the string that matches your axes.
+
+* For an orthorhombic cell whose axes are not in the standardized length order, a mirror
+  perpendicular to :math:`\boldsymbol{a}` is reported as ``"m.."``, not as the length-sorted
+  ``".m."``.
+* For a cell given in an alternative setting, the symbol follows that setting. In a *Pbnm*-frame
+  cell of space group 62, the mirror of the 4c site is perpendicular to :math:`\boldsymbol{c}` and is
+  reported as ``"..m"``, while the standard *Pnma* tabulation of the same site reads ``".m."``. The
+  Wyckoff letter and the multiplicity are unchanged; only the orientation of the symbol differs.
+
+A symbol that disagrees with a table is expected whenever the cell is not in that table's
+setting, and the two describe the same site.
+
+For a non-orthorhombic cell, and for any frame matching no tabulated setting of its space group,
+the labels come from Spglib's standardized setting instead. That matters most for a **triclinic**
+cell, whose letter follows the standardized axis order rather than the input one: one and the same
+inversion center is reported as 1b or 1d according to which axis is called
+:math:`\boldsymbol{a}`; its multiplicity does not depend on that choice.
+
+Classes
+-------
+
+.. autoclass:: spintoolkit.BondRaw
     :members:
     :undoc-members:
     :show-inheritance:
@@ -17,7 +53,7 @@ Classes
 
         Default constructor.
 
-    .. method:: __init__(self, *, ri: list[float], rj: list[float])
+    .. method:: __init__(self, *, ri: spintoolkit.Vec3, rj: spintoolkit.Vec3)
         :no-index:
 
         Construct with two site positions.
@@ -25,7 +61,7 @@ Classes
         :param ri: Coordinate of site-i in units of the basis :math:`\boldsymbol{a}_j`.
         :param rj: Coordinate of site-j in units of the basis :math:`\boldsymbol{a}_j`.
 
-    .. method:: __init__(self, *, crystal: spintoolkit_py.Crystal, bond: spintoolkit_py.Bond)
+    .. method:: __init__(self, *, crystal: spintoolkit.Crystal, bond: spintoolkit.Bond)
         :no-index:
 
         Construct from a bond on crystal.
@@ -33,7 +69,7 @@ Classes
         :param crystal: Crystal object.
         :param bond: Bond object.
 
-.. autoclass:: spintoolkit_py.Bond
+.. autoclass:: spintoolkit.Bond
     :members:
     :undoc-members:
     :show-inheritance:
@@ -43,7 +79,7 @@ Classes
 
         Default constructor.
 
-    .. method:: __init__(self, *, i: int, j: int, G: list[int])
+    .. method:: __init__(self, *, i: int, j: int, G: Sequence[int])
         :no-index:
 
         Construct from site indices and displacement of unit cells.
@@ -52,15 +88,15 @@ Classes
         :param j: Index of site-j.
         :param G: Integer displacement of unit cells.
 
-    .. method:: __init__(self, *, crystal: spintoolkit_py.Crystal, bond_raw: spintoolkit_py.BondRaw)
+    .. method:: __init__(self, *, crystal: spintoolkit.Crystal, bond_raw: spintoolkit.BondRaw)
         :no-index:
 
         Construct from a raw bond on crystal.
 
         :param crystal: Crystal object.
-        :param bond_raw: BondRaw object.
+        :param bond_raw: BondRaw object, its coordinates finite and within :math:`10^9` cells of the origin.
 
-.. autoclass:: spintoolkit_py.SymOP
+.. autoclass:: spintoolkit.SymOP
     :members:
     :undoc-members:
     :show-inheritance:
@@ -70,7 +106,7 @@ Classes
 
         Default constructor.
 
-    .. method:: __init__(self, *, R: spintoolkit_py.Mat3, T: spintoolkit_py.Vec3)
+    .. method:: __init__(self, *, R: spintoolkit.Mat3, T: spintoolkit.Vec3)
         :no-index:
 
         Construct from a rotation matrix and a translation vector.
@@ -78,46 +114,37 @@ Classes
         :param R: Rotation matrix.
         :param T: Translation vector.
 
-.. autoclass:: spintoolkit_py.SiteSymmetry
+.. autoclass:: spintoolkit.SiteSymmetry
     :members:
     :undoc-members:
     :show-inheritance:
     :exclude-members: __init__
 
-    .. method:: __init__(self)
+    Read from :py:attr:`~spintoolkit.Crystal.sitesyms`; it has no constructor.
 
-        Default constructor.
-
-    .. method:: __init__(self, *, symbol: str, multiplicity: int, wyckoff: str)
-        :no-index:
-
-        Construct from site symmetry information.
-
-        :param symbol: Site symmetry symbol (point group).
-        :param multiplicity: Multiplicity.
-        :param wyckoff: Wyckoff index.
-
-.. autoclass:: spintoolkit_py.Crystal
+.. autoclass:: spintoolkit.Crystal
     :members:
     :undoc-members:
     :show-inheritance:
-    :exclude-members: __init__, displacement, distance, is_related_by_symmetry, is_coupling_valid
+    :exclude-members: __init__, displacement, distance, is_related_by_symmetry, is_coupling_valid,
+        basis_for_symmetry_allowed_couplings
 
     .. method:: __init__(self)
 
         Default constructor.
 
-    .. method:: __init__(self, *, basis_a: list[list[float]], pos_sub: list[list[float]], types: list[int] = [], symprec: float = 1e-05)
+    .. method:: __init__(self, *, basis_a: Sequence[Sequence[float]], pos_sub: Sequence[Sequence[float]], types: Sequence[str] = [], symprec: float = 1e-05)
         :no-index:
 
         Construct by inferring symmetry from basis vectors and site positions.
 
         :param basis_a: Real-space basis vectors :math:`[\boldsymbol{a}_0, \boldsymbol{a}_1, \ldots]`.
         :param pos_sub: List of sublattice coordinates in units of the basis :math:`\boldsymbol{a}_j`.
-        :param types: List of atom types (If list empty, all atoms are set to type 0). (Default: [])
-        :param symprec: Tolerance for symmetry checks. (Default: 1.0e-5)
+        :param types: Species label per site. Equal labels are one species, an empty list corresponds to one
+            unnamed species. (Default: ``[]``)
+        :param symprec: Tolerance for symmetry checks. (Default: ``1.0e-5``)
 
-    .. method:: __init__(self, *, basis_a: list[list[float]], pos_sub: list[list[float]], symbol: str, setting: str = '', types: list[int] = [], symprec: float = 1e-05)
+    .. method:: __init__(self, *, basis_a: Sequence[Sequence[float]], pos_sub: Sequence[Sequence[float]], symbol: str, setting: str = '', types: Sequence[str] = [], symprec: float = 1e-05)
         :no-index:
 
         Construct from a given space group symbol.
@@ -125,11 +152,12 @@ Classes
         :param basis_a: Real-space basis vectors :math:`[\boldsymbol{a}_0, \boldsymbol{a}_1, \ldots]`.
         :param pos_sub: List of sublattice coordinates in units of the basis :math:`\boldsymbol{a}_j`.
         :param symbol: Space group symbol (e.g., "P -1", "F d -3 m").
-        :param setting: Space group setting. (Default: "")
-        :param types: List of atom types (If list empty, all atoms are set to type 0). (Default: [])
-        :param symprec: Tolerance for symmetry checks. (Default: 1.0e-5)
+        :param setting: Space group setting. (Default: ``""``)
+        :param types: Species label per site. Equal labels are one species, an empty list corresponds to one
+            unnamed species. (Default: ``[]``)
+        :param symprec: Tolerance for symmetry checks. (Default: ``1.0e-5``)
 
-    .. method:: __init__(self, *, basis_a: list[list[float]], pos_sub: list[list[float]], spacegroup_number: int, setting: str = '', types: list[int] = [], symprec: float = 1e-05)
+    .. method:: __init__(self, *, basis_a: Sequence[Sequence[float]], pos_sub: Sequence[Sequence[float]], spacegroup_number: int, setting: str = '', types: Sequence[str] = [], symprec: float = 1e-05)
         :no-index:
 
         Construct from a given international space group number.
@@ -137,87 +165,89 @@ Classes
         :param basis_a: Real-space basis vectors :math:`[\boldsymbol{a}_0, \boldsymbol{a}_1, \ldots]`.
         :param pos_sub: List of sublattice coordinates in units of the basis :math:`\boldsymbol{a}_j`.
         :param spacegroup_number: International space group number.
-        :param setting: Space group setting. (Default: "")
-        :param types: List of atom types (If list empty, all atoms are set to type 0). (Default: [])
-        :param symprec: Tolerance for symmetry checks. (Default: 1.0e-5)
+        :param setting: Space group setting. (Default: ``""``)
+        :param types: Species label per site. Equal labels are one species, an empty list corresponds to one
+            unnamed species. (Default: ``[]``)
+        :param symprec: Tolerance for symmetry checks. (Default: ``1.0e-5``)
 
-    .. method:: __init__(self, *, name: str)
-        :no-index:
-
-        Construct from a common lattice name.
-
-        :param name: Name of the lattice. Choose from [cubic, fcc] (todo: update).
-
-    .. method:: displacement(self, *, bond_raw: spintoolkit_py.BondRaw) -> spintoolkit_py.Vec3
+    .. method:: displacement(self, *, bond_raw: spintoolkit.BondRaw) -> spintoolkit.Vec3
 
         Displacement vector :math:`\boldsymbol{r}_j-\boldsymbol{r}_i` in cartesian coordinates.
 
         :param bond_raw: BondRaw object.
-        :rtype: spintoolkit_py.Vec3
         :return: The displacement vector in Cartesian coordinates.
 
-    .. method:: displacement(self, *, bond: spintoolkit_py.Bond) -> spintoolkit_py.Vec3
+    .. method:: displacement(self, *, bond: spintoolkit.Bond) -> spintoolkit.Vec3
         :no-index:
 
         Displacement vector :math:`\boldsymbol{r}_j-\boldsymbol{r}_i` in cartesian coordinates,
         accounting for the integer offsets `b.G` between unit cells.
 
         :param bond: Bond object.
-        :rtype: spintoolkit_py.Vec3
         :return: The displacement vector in Cartesian coordinates.
 
-    .. method:: distance(self, *, bond_raw: spintoolkit_py.BondRaw) -> float
+    .. method:: distance(self, *, bond_raw: spintoolkit.BondRaw) -> float
 
         Distance between two sites measured in Cartesian coordinates.
 
         :param bond_raw: BondRaw object.
-        :rtype: float
 
-    .. method:: distance(self, *, bond: spintoolkit_py.Bond) -> float
+    .. method:: distance(self, *, bond: spintoolkit.Bond) -> float
         :no-index:
 
         Distance between two sites measured in Cartesian coordinates,
         accounting for the integer offsets `b.G` between unit cells.
 
         :param bond: Bond object.
-        :rtype: float
 
-    .. method:: is_related_by_symmetry(self, *, bond_raw1: spintoolkit_py.BondRaw, bond_raw2: spintoolkit_py.BondRaw) -> bool
+    .. method:: is_related_by_symmetry(self, *, bond_raw1: spintoolkit.BondRaw, bond_raw2: spintoolkit.BondRaw) -> bool
 
         Return true if there is a symmetry operation that transforms one bond into another or its reverse.
 
         :param bond_raw1: The first BondRaw object.
         :param bond_raw2: The second BondRaw object.
-        :rtype: bool
 
-    .. method:: is_related_by_symmetry(self, *, bond1: spintoolkit_py.Bond, bond2: spintoolkit_py.Bond) -> bool
+    .. method:: is_related_by_symmetry(self, *, bond1: spintoolkit.Bond, bond2: spintoolkit.Bond) -> bool
         :no-index:
 
         Return true if there is a symmetry operation that transforms one bond into another or its reverse.
 
         :param bond1: The first Bond object.
         :param bond2: The second Bond object.
-        :rtype: bool
 
-    .. method:: is_coupling_valid(self, *, bond_raw: spintoolkit_py.BondRaw, J: spintoolkit_py.Mat3) -> bool
+    .. method:: is_coupling_valid(self, *, bond_raw: spintoolkit.BondRaw, J: spintoolkit.Mat3) -> bool
 
         Return true if a coupling matrix J is consistent with symmetries of a bond.
 
         :param bond_raw: BondRaw object.
         :param J: The coupling matrix.
-        :rtype: bool
 
-    .. method:: is_coupling_valid(self, *, bond: spintoolkit_py.Bond, J: spintoolkit_py.Mat3) -> bool
+    .. method:: is_coupling_valid(self, *, bond: spintoolkit.Bond, J: spintoolkit.Mat3) -> bool
         :no-index:
 
         Return true if a coupling matrix J is consistent with symmetries of a bond.
 
         :param bond: Bond object
         :param J: The coupling matrix.
-        :rtype: bool
 
-====================
+    .. method:: basis_for_symmetry_allowed_couplings(self, *, bond_raw: spintoolkit.BondRaw) -> list[spintoolkit.Mat3]
+
+        Return a list of 3x3 matrices that form a linear basis for the symmetry-allowed coupling
+        matrices associated with a bond.
+
+        :param bond_raw: BondRaw object.
+        :return: A basis for the couplings the bond allows.
+
+    .. method:: basis_for_symmetry_allowed_couplings(self, *, bond: spintoolkit.Bond) -> list[spintoolkit.Mat3]
+        :no-index:
+
+        Return a list of 3x3 matrices that form a linear basis for the symmetry-allowed coupling
+        matrices associated with a bond.
+
+        :param bond: Bond object.
+        :return: A basis for the couplings the bond allows.
+
 Functions
-====================
-.. autofunction:: spintoolkit_py.lattice_basis2angle
-.. autofunction:: spintoolkit_py.lattice_angle2basis
+---------
+.. autofunction:: spintoolkit.lattice_basis2angle
+.. autofunction:: spintoolkit.lattice_angle2basis

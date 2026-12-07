@@ -1,0 +1,377 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamics &mdash; SpinToolkit v1.7.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0a9d345a" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f8b929d9"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Rotation" href="rotation.html" />
+    <link rel="prev" title="Classical Monte Carlo" href="mc_classical.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            SpinToolkit
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Indices and Tables</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="genindex.html">Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="py-modindex.html">Module Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="search.html">Search Page</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Lattice</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="lattice.html">Lattice</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Model</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="model_spin.html">Model</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Spin Wave</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="spinwave.html">Spin Wave</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Classical Monte Carlo</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="mc_classical.html">Classical Monte Carlo</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Dynamics</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Dynamics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#classes">Classes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#spintoolkit.dynamics"><code class="docutils literal notranslate"><span class="pre">dynamics</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.dynamics.__init__"><code class="docutils literal notranslate"><span class="pre">dynamics.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.dynamics.change_temperature"><code class="docutils literal notranslate"><span class="pre">dynamics.change_temperature()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.dynamics.save_state_dipole"><code class="docutils literal notranslate"><span class="pre">dynamics.save_state_dipole()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.dynamics.load_state_dipole"><code class="docutils literal notranslate"><span class="pre">dynamics.load_state_dipole()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.dynamics.step_Heun_SLL"><code class="docutils literal notranslate"><span class="pre">dynamics.step_Heun_SLL()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.dynamics.step_gBAOAB_Langevin"><code class="docutils literal notranslate"><span class="pre">dynamics.step_gBAOAB_Langevin()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.dynamics.step_RK4_LL"><code class="docutils literal notranslate"><span class="pre">dynamics.step_RK4_LL()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.dynamics.step_Adams_LL"><code class="docutils literal notranslate"><span class="pre">dynamics.step_Adams_LL()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.dynamics.T"><code class="docutils literal notranslate"><span class="pre">dynamics.T</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.dynamics.dt"><code class="docutils literal notranslate"><span class="pre">dynamics.dt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.dynamics.n_steps"><code class="docutils literal notranslate"><span class="pre">dynamics.n_steps</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.dynamics.dump_dir"><code class="docutils literal notranslate"><span class="pre">dynamics.dump_dir</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Rotation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="rotation.html">Rotation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Crystal</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="crystal.html">Crystal</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Visualization</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="visualization.html">Visualization</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Units</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="units.html">Units</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Linear Algebra</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="linear_algebra.html">Linear Algebra</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Miscellaneous Functions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="miscellaneous.html">Miscellaneous Functions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">SpinToolkit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Dynamics</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/dynamics.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="dynamics">
+<span id="id1"></span><h1>Dynamics<a class="headerlink" href="#dynamics" title="Link to this heading"></a></h1>
+<p>SpinToolkit python documentation</p>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="spintoolkit.dynamics">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spintoolkit.</span></span><span class="sig-name descname"><span class="pre">dynamics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spintoolkit.dynamics" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Time integrators for spin dynamics.</p>
+<p>Each spin dipole is <span class="math notranslate nohighlight">\(\vec{S}_i=S\vec{s}_i\)</span>, where <span class="math notranslate nohighlight">\(S\)</span> is the model spin magnitude and <span class="math notranslate nohighlight">\(|\vec{s}_i|=1\)</span>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.dynamics.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed_global</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seeds_local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ti</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dump_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'dump'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.dynamics.__init__" title="Link to this definition"></a></dt>
+<dd><p>Constructor.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>seed_global</strong> – Global random seed. Random sequences are guaranteed to be independent as long as the pair (seed_global, seed_local) is unique.</p></li>
+<li><p><strong>seeds_local</strong> – Local random seeds. Random sequences are guaranteed to be independent as long as the pair (seed_global, seed_local) is unique.</p></li>
+<li><p><strong>Ti</strong> – Initial temperature.</p></li>
+<li><p><strong>dt</strong> – Time step size, finite and positive.</p></li>
+<li><p><strong>dump_dir</strong> – Directory for saving/loading states. (Default: <code class="docutils literal notranslate"><span class="pre">&quot;dump&quot;</span></code>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.dynamics.change_temperature">
+<span class="sig-name descname"><span class="pre">change_temperature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.dynamics.change_temperature" title="Link to this definition"></a></dt>
+<dd><p>Set the simulation temperature.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>T</strong> – New temperature, finite and non-negative.</p></li>
+<li><p><strong>log</strong> – If true, write the new temperature to <code class="docutils literal notranslate"><span class="pre">kT.dat</span></code> in <code class="docutils literal notranslate"><span class="pre">dump_dir</span></code>. (Default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.dynamics.save_state_dipole">
+<span class="sig-name descname"><span class="pre">save_state_dipole</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">lattice</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="lattice.html#spintoolkit.lattice" title="spintoolkit.lattice"><span class="pre">spintoolkit.lattice</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.Vec3List" title="spintoolkit.Vec3List"><span class="pre">spintoolkit.Vec3List</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">E</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">steps_per_dump</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.dynamics.save_state_dipole" title="Link to this definition"></a></dt>
+<dd><p>Save a list of spin dipoles to a gzip file numbered by the integer quotient <code class="docutils literal notranslate"><span class="pre">n_steps</span> <span class="pre">/</span> <span class="pre">steps_per_dump</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lattice</strong> – Underlying lattice.</p></li>
+<li><p><strong>s</strong> – List of spin dipoles to be saved to file.</p></li>
+<li><p><strong>E</strong> – Current energy.</p></li>
+<li><p><strong>steps_per_dump</strong> – Number of steps per dump interval.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.dynamics.load_state_dipole">
+<span class="sig-name descname"><span class="pre">load_state_dipole</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">lattice</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="lattice.html#spintoolkit.lattice" title="spintoolkit.lattice"><span class="pre">spintoolkit.lattice</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.Vec3List" title="spintoolkit.Vec3List"><span class="pre">spintoolkit.Vec3List</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit.dynamics.load_state_dipole" title="Link to this definition"></a></dt>
+<dd><p>Restore the spin dipoles from the newest compatible snapshot in <code class="docutils literal notranslate"><span class="pre">dump_dir</span></code> without removing any files.
+On success, set <code class="docutils literal notranslate"><span class="pre">n_steps</span></code> to the step corresponding to the saved <code class="docutils literal notranslate"><span class="pre">time</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lattice</strong> – Underlying lattice.</p></li>
+<li><p><strong>s</strong> – List of spin dipoles to be loaded from file (modified in-place).
+A length-changing load raises <code class="docutils literal notranslate"><span class="pre">BufferError</span></code> while an element view or iterator is held.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>info</strong> (<em>int</em>) – Whether loading succeeded (0) or not (1; <code class="docutils literal notranslate"><span class="pre">s</span></code> is then untouched).</p></li>
+<li><p><strong>time</strong> (<em>float</em>) – Time from file; NaN if no snapshot loaded.</p></li>
+<li><p><strong>E</strong> (<em>float</em>) – Energy from file; NaN if no snapshot loaded.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.dynamics.step_Heun_SLL">
+<span class="sig-name descname"><span class="pre">step_Heun_SLL</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit.model_spin" title="spintoolkit.model_spin"><span class="pre">spintoolkit.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.Vec3List" title="spintoolkit.Vec3List"><span class="pre">spintoolkit.Vec3List</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma_G</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.dynamics.step_Heun_SLL" title="Link to this definition"></a></dt>
+<dd><p>Advance stochastic Landau-Lifshitz dynamics by one Heun step.</p>
+<p>The spin obeys the stochastic Landau-Lifshitz equation</p>
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm{d}\vec{S}_i}{\mathrm{d}t} = \gamma_{\mathrm{LL}}\,\vec{S}_i \times
+   \left[\vec{h}_i - \alpha\vec{s}_i \times \vec{h}_i\right], \qquad
+\vec{h}_i = -\frac{\partial E}{\partial \vec{S}_i}
+   + \sqrt{\frac{2\alpha T}{\gamma_{\mathrm{LL}} S(1+\alpha^2)\,\mathtt{dt}}}\,\vec{b}_i .\]</div>
+<p>When damping is active and <span class="math notranslate nohighlight">\(T &gt; 0\)</span>, it draws one independent standard normal vector <span class="math notranslate nohighlight">\(\vec{b}_i\)</span> per site and reuses it in both Heun stages.</p>
+<p>With <span class="math notranslate nohighlight">\(\gamma_{\mathrm{LL}}=\gamma_{\mathrm{G}}/(1+\alpha^2)\)</span>, the equivalent Gilbert equation is</p>
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm{d}\vec{S}_i}{\mathrm{d}t} = \gamma_{\mathrm{G}} \vec{S}_i \times \vec{h}_i
+    - \alpha \vec{s}_i \times \frac{\mathrm{d}\vec{S}_i}{\mathrm{d}t}.\]</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model</strong> – Underlying model.</p></li>
+<li><p><strong>s</strong> – List of spin dipoles (normalization <span class="math notranslate nohighlight">\(|\vec{s}_i| = 1\)</span> required and fulfilled) (modified in-place).</p></li>
+<li><p><strong>alpha</strong> – Dimensionless Gilbert damping parameter, finite and non-negative.</p></li>
+<li><p><strong>gamma_G</strong> – Finite, positive Gilbert precession coefficient. (Default: <code class="docutils literal notranslate"><span class="pre">1.0</span></code>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.dynamics.step_gBAOAB_Langevin">
+<span class="sig-name descname"><span class="pre">step_gBAOAB_Langevin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit.model_spin" title="spintoolkit.model_spin"><span class="pre">spintoolkit.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.Vec3List" title="spintoolkit.Vec3List"><span class="pre">spintoolkit.Vec3List</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.dynamics.step_gBAOAB_Langevin" title="Link to this definition"></a></dt>
+<dd><p>Advance kinetic Langevin dynamics on the unit spheres by one geodesic BAOAB step (B. Leimkuhler and C. Matthews, Proc. R. Soc. A 472, 20160138 (2016)).</p>
+<p>In sampler time <span class="math notranslate nohighlight">\(t\)</span>, the spin and its tangent velocity obey</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+  \mathrm{d}\vec{S}_i &amp;= \vec{v}_i\,\mathrm{d}t, \\
+  \mathrm{d}\vec{v}_i &amp;= \left(S^2 P_i\vec{f}_i - \frac{|\vec{v}_i|^2}{S^2}\vec{S}_i
+                     - \gamma\vec{v}_i\right)\mathrm{d}t + S\sqrt{2\gamma T}\,P_i\,\mathrm{d}\vec{W}_i .
+\end{aligned}\end{split}\]</div>
+<p>Here <span class="math notranslate nohighlight">\(P_i = I - \vec{S}_i\vec{S}_i^{\mathsf T}/S^2\)</span> projects onto the tangent plane,
+<span class="math notranslate nohighlight">\(\vec{f}_i = -\partial E/\partial\vec{S}_i\)</span>, and the <span class="math notranslate nohighlight">\(\vec{W}_i\)</span> are independent standard
+three-dimensional Wiener processes. Unit mass for each stored direction gives kinetic energy
+<span class="math notranslate nohighlight">\(|\vec{v}_i|^2/(2S^2)\)</span> per site.</p>
+<p>Start a fresh dynamics instance when switching or replacing the model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model</strong> – Underlying model.</p></li>
+<li><p><strong>s</strong> – List of spin dipoles (normalization <span class="math notranslate nohighlight">\(|\vec{s}_i| = 1\)</span> required and fulfilled) (modified in-place).</p></li>
+<li><p><strong>gamma</strong> – Finite, non-negative friction. Start near <span class="math notranslate nohighlight">\(\gamma\,\mathtt{dt} = 0.1\)</span> (roughly 0.05 to 0.5).</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.dynamics.step_RK4_LL">
+<span class="sig-name descname"><span class="pre">step_RK4_LL</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit.model_spin" title="spintoolkit.model_spin"><span class="pre">spintoolkit.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.Vec3List" title="spintoolkit.Vec3List"><span class="pre">spintoolkit.Vec3List</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.dynamics.step_RK4_LL" title="Link to this definition"></a></dt>
+<dd><p>Advance undamped Landau-Lifshitz precession (<span class="math notranslate nohighlight">\(\alpha=0\)</span>) by one time step
+with fourth-order Runge-Kutta.</p>
+<p>At any temperature the spins obey</p>
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm{d}\vec{S}_i}{\mathrm{d}t} = \vec{S}_i \times \vec{f}_i, \qquad
+\vec{f}_i = -\frac{\partial E}{\partial \vec{S}_i}.\]</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model</strong> – Underlying model.</p></li>
+<li><p><strong>s</strong> – List of spin dipoles (normalization <span class="math notranslate nohighlight">\(|\vec{s}_i| = 1\)</span> required and fulfilled) (modified in-place).</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.dynamics.step_Adams_LL">
+<span class="sig-name descname"><span class="pre">step_Adams_LL</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit.model_spin" title="spintoolkit.model_spin"><span class="pre">spintoolkit.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.Vec3List" title="spintoolkit.Vec3List"><span class="pre">spintoolkit.Vec3List</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.dynamics.step_Adams_LL" title="Link to this definition"></a></dt>
+<dd><p>Advance undamped Landau-Lifshitz precession (<span class="math notranslate nohighlight">\(\alpha=0\)</span>) by one time step
+with the fourth-order Adams predictor-corrector.</p>
+<p>At any temperature the spins obey</p>
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm{d}\vec{S}_i}{\mathrm{d}t} = \vec{S}_i \times \vec{f}_i, \qquad
+\vec{f}_i = -\frac{\partial E}{\partial \vec{S}_i}.\]</div>
+<p>Start a fresh dynamics instance when switching or replacing the model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model</strong> – Underlying model.</p></li>
+<li><p><strong>s</strong> – List of spin dipoles (normalization <span class="math notranslate nohighlight">\(|\vec{s}_i| = 1\)</span> required and fulfilled) (modified in-place).</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="spintoolkit.dynamics.T">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">T</span></span><a class="headerlink" href="#spintoolkit.dynamics.T" title="Link to this definition"></a></dt>
+<dd><p>Temperature.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="spintoolkit.dynamics.dt">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dt</span></span><a class="headerlink" href="#spintoolkit.dynamics.dt" title="Link to this definition"></a></dt>
+<dd><p>Time step size.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="spintoolkit.dynamics.n_steps">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">n_steps</span></span><a class="headerlink" href="#spintoolkit.dynamics.n_steps" title="Link to this definition"></a></dt>
+<dd><p>Step number.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="spintoolkit.dynamics.dump_dir">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dump_dir</span></span><a class="headerlink" href="#spintoolkit.dynamics.dump_dir" title="Link to this definition"></a></dt>
+<dd><p>Directory for saving/loading states.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mc_classical.html" class="btn btn-neutral float-left" title="Classical Monte Carlo" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="rotation.html" class="btn btn-neutral float-right" title="Rotation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, spintoolkit-dev.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

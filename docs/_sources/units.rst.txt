@@ -1,13 +1,16 @@
 .. _units:
 
-.. automodule:: spintoolkit_py
+====================
+Units
+====================
+
+.. automodule:: spintoolkit
     :no-index:
 
-====================
 Class
-====================
+-----
 
-.. autoclass:: spintoolkit_py.units
+.. autoclass:: spintoolkit.units
     :members:
     :undoc-members:
     :show-inheritance:

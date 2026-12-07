@@ -1,61 +1,164 @@
 .. _spinwave:
 
-.. automodule:: spintoolkit_py
+====================
+Spin Wave
+====================
+
+.. automodule:: spintoolkit
     :no-index:
 
-====================
 Classes
-====================
+-------
 
-.. autoclass:: spintoolkit_py.k_cut
+.. autoclass:: spintoolkit.k_cut
     :special-members: __init__
     :members:
     :undoc-members:
     :show-inheritance:
 
-.. autoclass:: spintoolkit_py.k_map
+.. autoclass:: spintoolkit.k_map
     :special-members: __init__
     :members:
     :undoc-members:
     :show-inheritance:
 
-====================
+Result Types
+------------
+
+.. autoclass:: spintoolkit.SSSFResult
+
+    .. autoproperty:: Sxx
+
+    .. autoproperty:: Syy
+
+    .. autoproperty:: Szz
+
+    .. autoproperty:: SxyPyx_R
+
+    .. autoproperty:: SyzPzy_R
+
+    .. autoproperty:: SzxPxz_R
+
+    .. autoproperty:: SxyMyx_I
+
+    .. autoproperty:: SyzMzy_I
+
+    .. autoproperty:: SzxMxz_I
+
+.. autoclass:: spintoolkit.DOSResult
+
+    .. autoproperty:: dos
+
+    .. autoproperty:: omega_min
+
+    .. autoproperty:: omega_max
+
+.. autoclass:: spintoolkit.DSSFResult
+
+    .. autoproperty:: disp
+
+    .. autoproperty:: Sxx
+
+    .. autoproperty:: Syy
+
+    .. autoproperty:: Szz
+
+    .. autoproperty:: SxyPyx_R
+
+    .. autoproperty:: SyzPzy_R
+
+    .. autoproperty:: SzxPxz_R
+
+    .. autoproperty:: SxyMyx_I
+
+    .. autoproperty:: SyzMzy_I
+
+    .. autoproperty:: SzxMxz_I
+
+Extension Functions
+-------------------
+
+.. autofunction:: spintoolkit.generate_lsw_mat
+.. autofunction:: spintoolkit.generate_glsw_mat
+.. autofunction:: spintoolkit.Bogoliubov
+.. autofunction:: spintoolkit.fourier_spin
+.. autofunction:: spintoolkit.fourier_spin_fft
+
 Core Functions
-====================
+--------------
 
+.. currentmodule:: spintoolkit
 
-.. autofunction:: spintoolkit_py.SSSF
-.. autofunction:: spintoolkit_py.DOS_LSW
-.. autofunction:: spintoolkit_py.DOS_GLSW
-.. autofunction:: spintoolkit_py.DSSF_GLSW
+.. function:: SSSF(*, model: spintoolkit.model_spin, s: spintoolkit.Vec3List, k: Sequence[float], sigma: float | None = None, eta: float | None = None, apply_g: bool = True) -> spintoolkit.SSSFResult
 
-.. currentmodule:: spintoolkit_py
-.. function:: DSSF_LSW(*,model: spintoolkit_py.model_spin, R: list[spintoolkit_py.Mat3_rotation], T: float, k: list[float], omega_list: list[float], eval_1magnon: bool, maxeval_2magnon: int, maxeval_3magnon: int, maxeval_0magnon: int, broadening: str, sigma_or_eta: float, epsilon: float) -> tuple[list[float], list[float], list[float], list[float], list[float], list[float], list[float], list[float], list[float], list[float]]
+    Calculate the static spin structure factor at a given :math:`\boldsymbol{k}`, using dipole mode.
+
+    .. math::
+
+       \mathcal{S}^{\mu\nu}(\boldsymbol{k})=O_{\boldsymbol{k}}^\mu O_{-\boldsymbol{k}}^\nu.
+
+    **Note:** Give at most one of ``sigma`` and ``eta``. An explicit width must be finite and at least :math:`10^{-16}`. Omit both for the discrete Fourier transform.
+
+    :param model: Underlying model.
+    :param s: List of spin dipoles: :math:`[\vec{s}_1,\ldots,\vec{s}_L]` (normalization :math:`|\vec{s}_i| = 1` required).
+    :param k: :math:`[k_0, k_1, \ldots]` that represents momentum :math:`\boldsymbol{k}= \sum_i k_i \boldsymbol{b}_i`.
+    :param sigma: Width :math:`\sigma` of a Gaussian broadening.
+    :param eta: Width :math:`\eta` of a Lorentzian broadening.
+    :param apply_g: If true, :math:`\hat{\boldsymbol{O}}_i\equiv \hat{\boldsymbol{m}}_i\equiv -g_i \hat{\boldsymbol{S}}_i`; If false, :math:`\hat{\boldsymbol{O}}_i\equiv \hat{\boldsymbol{S}}_i`. (Default: ``True``)
+    :returns: The nine components of :math:`\mathcal{S}^{\mu\nu}(\boldsymbol{k})` in the order listed in :class:`~spintoolkit.SSSFResult`.
+
+.. function:: SSSF(*, model: spintoolkit.model_spin, Z: spintoolkit.VecZList, k: Sequence[float], sigma: float | None = None, eta: float | None = None, apply_g: bool = True) -> spintoolkit.SSSFResult
+    :no-index:
+
+    Calculate the static spin structure factor at a given :math:`\boldsymbol{k}`, using SU(N) mode.
+
+    .. math::
+
+       \mathcal{S}^{\mu\nu}(\boldsymbol{k})=O_{\boldsymbol{k}}^\mu O_{-\boldsymbol{k}}^\nu.
+
+    **Note:** Give at most one of ``sigma`` and ``eta``. An explicit width must be finite and at least :math:`10^{-16}`. Omit both for the discrete Fourier transform.
+
+    :param model: Underlying model.
+    :param Z: List of SU(N) coherent states in complex numbers: :math:`[\vec{Z}_1, \ldots, \vec{Z}_L]` (normalization :math:`|\vec{Z}_i|=1` required).
+    :param k: :math:`[k_0, k_1, \ldots]` that represents momentum :math:`\boldsymbol{k}= \sum_i k_i \boldsymbol{b}_i`.
+    :param sigma: Width :math:`\sigma` of a Gaussian broadening.
+    :param eta: Width :math:`\eta` of a Lorentzian broadening.
+    :param apply_g: If true, :math:`\hat{\boldsymbol{O}}_i\equiv \hat{\boldsymbol{m}}_i\equiv -g_i \hat{\boldsymbol{S}}_i`; If false, :math:`\hat{\boldsymbol{O}}_i\equiv \hat{\boldsymbol{S}}_i`. (Default: ``True``)
+    :returns: The nine components of :math:`\mathcal{S}^{\mu\nu}(\boldsymbol{k})` in the order listed in :class:`~spintoolkit.SSSFResult`.
+
+.. autofunction:: spintoolkit.DOS_LSW
+
+.. currentmodule:: spintoolkit
+.. function:: DSSF_LSW(*, model: spintoolkit.model_spin, R: Sequence[spintoolkit.Mat3_rotation], T: float, k: Sequence[float], omega_list: Sequence[float], orders: dict = {1: True}, sigma: float | None = None, eta: float | None = None, apply_g: bool = True) -> spintoolkit.DSSFResult
 
     Calculate the dispersion :math:`\{\omega_{\boldsymbol{k},1}, \omega_{\boldsymbol{k},2}, \ldots\}` and the dynamic spin structure factor (DSSF) :math:`\mathcal{S}^{\mu\nu}(\boldsymbol{k},\omega)`, using dipole mode.
 
     .. math::
 
-       \mathcal{S}^{\mu\nu}(\boldsymbol{k},\omega) = \frac{1}{2\pi}\int_{-\infty}^{\infty}\text{d}t e^{i \omega t} \left( \langle \hat{S}_{\boldsymbol{k}}^\mu (t) \hat{S}_{-\boldsymbol{k}}^\nu (0) \rangle - \langle \hat{S}_{\boldsymbol{k}}^\mu \rangle \langle \hat{S}_{-\boldsymbol{k}}^\nu \rangle \right),
+       \mathcal{S}^{\mu\nu}(\boldsymbol{k},\omega) = \frac{1}{2\pi}\int_{-\infty}^{\infty}\mathrm{d}t\,e^{i\omega t}
+         \langle \hat{O}_{\boldsymbol{k}}^\mu(t) \hat{O}_{-\boldsymbol{k}}^\nu(0) \rangle_c,
 
     where
 
     .. math::
 
-       \hat{S}_{\boldsymbol{k}}^\mu = \frac{1}{\sqrt{N_\infty}} \sum_i e^{-i\boldsymbol{k}\cdot \boldsymbol{r}_i} \hat{S}_i^\mu .
+       \hat{O}_{\boldsymbol{k}}^\mu = \frac{1}{\sqrt{N_\infty}} \sum_i e^{-i\boldsymbol{k}\cdot \boldsymbol{r}_i} \hat{O}_i^\mu .
+
+    The connected correlator :math:`\langle \cdots \rangle_c` subtracts the product of the means.
+
+    **Note 1:** Give at most one of ``sigma`` and ``eta``. An explicit width must be finite and at least :math:`10^{-16}`. A requested continuum requires a broadening width. Omit both for the dispersion alone.
+
+    **Note 2:** The orders are NOT mutually exclusive -- whatever is active is added up in :math:`\mathcal{S}^{\mu\nu}(\boldsymbol{k},\omega)`.
 
     :param model: Underlying model.
     :param R: Rotation matrices of all sites in the magnetic unit cell.
     :param T: Temperature.
     :param k: :math:`[k_0, k_1, \ldots]` that represents momentum :math:`\boldsymbol{k}= \sum_i k_i \boldsymbol{b}_i`.
     :param omega_list: List of energies where :math:`\mathcal{S}^{\mu \nu}(\boldsymbol{k},\omega)` are calculated.
-    :param eval_1magnon: If true, the spectral weight of 1-magnon excitation :math:`\mathcal{S}_1^{\mu\nu}(\boldsymbol{k},\omega)` is included in :math:`\mathcal{S}^{\mu\nu}(\boldsymbol{k},\omega)`.
-    :param maxeval_2magnon: Number of integration steps for computing the 2-magnon DSSF. If >= 10000, the free 2-magnon continuum :math:`\mathcal{S}_2^{\mu\nu}(\boldsymbol{k},\omega)` is included in :math:`\mathcal{S}^{\mu\nu}(\boldsymbol{k},\omega)`.
-    :param maxeval_3magnon: Number of integration steps for computing the 3-magnon DSSF. If >= 10000, the free 3-magnon continuum :math:`\mathcal{S}_3^{\mu\nu}(\boldsymbol{k},\omega)` is included in :math:`\mathcal{S}^{\mu\nu}(\boldsymbol{k},\omega)`.
-    :param maxeval_0magnon: Number of integration steps for computing the 0-magnon DSSF (finite-T transition between excited states). If >= 10000 and T > 0, the free 0-magnon continuum :math:`\mathcal{S}_0^{\mu\nu}(\boldsymbol{k},\omega)` is included in :math:`\mathcal{S}^{\mu\nu}(\boldsymbol{k},\omega)`.
-    :param broadening: "Lorentzian" or "Gaussian".
-    :param sigma_or_eta: Broadening factor (:math:`\sigma` in Gaussian function, or :math:`\eta` in Lorentzian function). If sigma_or_eta<=0, then DSSF is skipped (only calculate dispersion).
-    :param epsilon: Shift :math:`H_{\tilde{\boldsymbol{k}}}` by a tiny positive number (:math:`H_{\tilde{\boldsymbol{k}}} \rightarrow H_{\tilde{\boldsymbol{k}}} + \epsilon \mathbb{1}`) to improve numerical stability.
+    :param orders: Which excitation orders to evaluate, as a dict. Key 1 takes a bool and includes the 1-magnon spectral weight :math:`\mathcal{S}_1^{\mu\nu}(\boldsymbol{k},\omega)`; keys 2, 3 and 0 take an integer number of integration steps (at least 10000) and include the free 2-magnon, 3-magnon and finite-temperature 0-magnon continua. An omitted key leaves that order out. Pass ``orders={}`` or ``orders={1: False}`` for the dispersion alone. With either spelling, each spectral component is zero at every energy in ``omega_list`` if a width is given, and empty otherwise. Example: ``orders={1: True, 2: 100000}``.
+    :param sigma: Width :math:`\sigma` of a Gaussian broadening.
+    :param eta: Width :math:`\eta` of a Lorentzian broadening.
+    :param apply_g: If true, :math:`\hat{\boldsymbol{O}}_i\equiv \hat{\boldsymbol{m}}_i\equiv -g_i \hat{\boldsymbol{S}}_i`; If false, :math:`\hat{\boldsymbol{O}}_i\equiv \hat{\boldsymbol{S}}_i`. (Default: ``True``)
 
     :Returns:
 
@@ -63,61 +166,55 @@ Core Functions
 
             <br>
 
-        * **disp** (*list[float]*) - The dispersion :math:`\{\omega_{\boldsymbol{k},1}, \omega_{\boldsymbol{k},2}, \ldots\}`.
-        * **Sxx** (*list[float]*) - :math:`\mathcal{S}^{xx}(\boldsymbol{k},\omega)`.
-        * **Syy** (*list[float]*) - :math:`\mathcal{S}^{yy}(\boldsymbol{k},\omega)`.
-        * **Szz** (*list[float]*) - :math:`\mathcal{S}^{zz}(\boldsymbol{k},\omega)`.
-        * **SxyPyx_R** (*list[float]*) - :math:`\mathcal{S}^{xy}(\boldsymbol{k},\omega) + \mathcal{S}^{yx}(\boldsymbol{k},\omega)`.
-        * **SyzPzy_R** (*list[float]*) - :math:`\mathcal{S}^{yz}(\boldsymbol{k},\omega) + \mathcal{S}^{zy}(\boldsymbol{k},\omega)`.
-        * **SzxPxz_R** (*list[float]*) - :math:`\mathcal{S}^{zx}(\boldsymbol{k},\omega) + \mathcal{S}^{xz}(\boldsymbol{k},\omega)`.
-        * **SxyMyx_I** (*list[float]*) - :math:`\left(\mathcal{S}^{xy}(\boldsymbol{k},\omega) - \mathcal{S}^{yx}(\boldsymbol{k},\omega)\right)/i`, i.e., imaginary part of :math:`\mathcal{S}^{xy}(\boldsymbol{k},\omega) - \mathcal{S}^{yx}(\boldsymbol{k},\omega)`.
-        * **SyzMzy_I** (*list[float]*) - :math:`\left(\mathcal{S}^{yz}(\boldsymbol{k},\omega) - \mathcal{S}^{zy}(\boldsymbol{k},\omega)\right)/i`, i.e., imaginary part of :math:`\mathcal{S}^{yz}(\boldsymbol{k},\omega) - \mathcal{S}^{zy}(\boldsymbol{k},\omega)`.
-        * **SzxMxz_I** (*list[float]*) - :math:`\left(\mathcal{S}^{zx}(\boldsymbol{k},\omega) - \mathcal{S}^{xz}(\boldsymbol{k},\omega)\right)/i`, i.e., imaginary part of :math:`\mathcal{S}^{zx}(\boldsymbol{k},\omega) - \mathcal{S}^{xz}(\boldsymbol{k},\omega)`.
+        The dispersion and the nine components of :math:`\mathcal{S}^{\mu\nu}(\boldsymbol{k},\omega)`, which also unpack positionally as ``disp, Sxx, Syy, Szz, SxyPyx_R, SyzPzy_R, SzxPxz_R, SxyMyx_I, SyzMzy_I, SzxMxz_I``.
 
-.. currentmodule:: spintoolkit_py
-.. function:: DSSF_LSW(*,model: spintoolkit_py.model_spin, k_cut: spintoolkit_py.k_cut, omega_min: float, omega_max: float, dt: float, maxtime: float, dump_dir: str, filename_prefix: str = 'DSSF')
+.. currentmodule:: spintoolkit
+.. function:: DSSF_LSW(*, model: spintoolkit.model_spin, k_cut: spintoolkit.k_cut, omega_min: float, omega_max: float, dt: float, maxtime: float, dump_dir: str, filename_prefix: str = 'DSSF', apply_g: bool = True) -> None
     :no-index:
 
     Calculate the dynamic spin structure factor (DSSF) :math:`\mathcal{S}_\text{quantum}^{\mu\nu}(\boldsymbol{k},\omega)` by equation of motion (EOM), using dipole mode.
 
+    For a lattice of :math:`L` sites, the quantum and classical connected spectra are
+
     .. math::
 
-       \mathcal{S}^{\mu\nu}_\text{quantum}(\boldsymbol{k},\omega) = \frac{1}{2\pi}\int_{-\infty}^{\infty}\text{d}t e^{i \omega t} \left( \langle \hat{S}_{\boldsymbol{k}}^\mu (t) \hat{S}_{-\boldsymbol{k}}^\nu (0) \rangle - \langle \hat{S}_{\boldsymbol{k}}^\mu \rangle \langle \hat{S}_{-\boldsymbol{k}}^\nu \rangle \right),
+       \begin{aligned}
+         \mathcal S^{\mu\nu}_{\rm quantum}(\boldsymbol k,\omega)
+           &= \frac{1}{2\pi}\int_{-\infty}^{\infty}\mathrm dt\,e^{i\omega t}
+              \langle\hat O^\mu_{\boldsymbol k}(t)\hat O^\nu_{-\boldsymbol k}(0)\rangle_c ,\\
+         \mathcal S^{\mu\nu}_{\rm classical}(\boldsymbol k,\omega)
+           &= \frac{1}{2\pi}\int_{-\infty}^{\infty}\mathrm dt\,e^{i\omega t}
+              \langle O^\mu_{\boldsymbol k}(t)O^\nu_{-\boldsymbol k}(0)\rangle_c ,
+       \end{aligned}
 
     where
 
     .. math::
 
-       \hat{S}_{\boldsymbol{k}}^\mu = \frac{1}{\sqrt{L}} \sum_i e^{-i\boldsymbol{k}\cdot \boldsymbol{r}_i} \hat{S}_i^\mu .
+       \hat{O}^\mu_{\boldsymbol k}=\frac{1}{\sqrt{L}}\sum_i e^{-i\boldsymbol k\cdot\boldsymbol r_i}\hat{O}_i^\mu.
 
-    To compare with quantum mechanical results, we have multiplied the final intensities by :math:`\beta \omega` (valid for :math:`\beta \omega \gg 1`):
+    The connected correlator :math:`\langle \cdots \rangle_c` subtracts the product of the means.
 
-    .. math::
-
-       \mathcal{S}^{\mu\nu}_\text{quantum}(\boldsymbol{k},\omega) = \beta \omega \mathcal{S}^{\mu\nu}_\text{classical}(\boldsymbol{k},\omega).
-
-    Note: for Hamiltonian which conserves magnetization in EOM, when :math:`\mathrm{d}t \rightarrow 0` (exactly solving),
-    there should be nothing at finite-omega at :math:`\boldsymbol{k}=0` (just fourier transforming a constant).
-    So, the tiny numbers at :math:`\boldsymbol{k}=0` for small :math:`\omega` are artifacts of the numerics with finite :math:`\mathrm{d}t`.
-    In fact, with small :math:`\mathrm{d}t`, the weight at finite :math:`\omega` and :math:`\boldsymbol{k}=0` is indeed negligible;
-    To fully suppress the weight, should use integrator which conserves magnetization in the future.
-
+    The output weights the classical spectrum by :math:`\omega/T` for comparison with the positive-frequency quantum spectrum when :math:`\omega/T \gg 1`.
 
     :param model: Underlying model.
     :param k_cut: k-space trajectory for computing :math:`\mathcal{S}^{\mu\nu}(\boldsymbol{k},\omega)`.
     :param omega_min: Lower bound of the energy window for computing :math:`\mathcal{S}^{\mu\nu}(\boldsymbol{k},\omega)`.
-    :param omega_max: Upper bound of the energy window for computing :math:`\mathcal{S}^{\mu\nu}(\boldsymbol{k},\omega)`.
-    :param dt: Time step size used in EOM.
+    :param omega_max: Upper energy bound. Keep it below the Nyquist frequency :math:`\pi/\mathtt{dt}` to avoid aliasing.
+    :param dt: Time step size, at least :math:`10^{-12}`.
     :param maxtime: Total integration time.
-    :param dump_dir: The location where the initial equilibrium spin configuration should be prepared; also the location where the final output will be written to.
-    :param filename_prefix: Prefix of the output files ("xxx_half.dat" and "xxx_full.dat"). (Default: "DSSF")
+    :param dump_dir: The location where the initial equilibrium spin configuration should be prepared; also the location where the final output will be written to. File ``kT.dat`` must be present in ``dump_dir`` which records the temperature of the equilibrium spin configuration.
+    :param filename_prefix: Prefix of the output files (``xxx_half.dat`` and ``xxx_full.dat``). (Default: ``"DSSF"``)
+    :param apply_g: If true, :math:`\hat{\boldsymbol{O}}_i\equiv \hat{\boldsymbol{m}}_i\equiv -g_i \hat{\boldsymbol{S}}_i`; If false, :math:`\hat{\boldsymbol{O}}_i\equiv \hat{\boldsymbol{S}}_i`. (Default: ``True``)
 
-====================
-Extension Functions
-====================
+.. autofunction:: spintoolkit.DOS_GLSW
+.. autofunction:: spintoolkit.DSSF_GLSW
 
-.. autofunction:: spintoolkit_py.generate_lsw_mat
-.. autofunction:: spintoolkit_py.generate_glsw_mat
-.. autofunction:: spintoolkit_py.Bogoliubov
-.. autofunction:: spintoolkit_py.fourier_spin
-.. autofunction:: spintoolkit_py.fourier_spin_fft
+Inelastic neutron scattering
+----------------------------
+
+.. autoclass:: spintoolkit.MagneticFormFactor
+    :members:
+    :special-members: __init__, __call__, __repr__
+
+.. autofunction:: spintoolkit.INS_intensity

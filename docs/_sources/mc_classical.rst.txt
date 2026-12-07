@@ -1,13 +1,16 @@
 .. _mc_classical:
 
-.. automodule:: spintoolkit_py
+=====================
+Classical Monte Carlo
+=====================
+
+.. automodule:: spintoolkit
     :no-index:
 
-====================
 Classes
-====================
+-------
 
-.. autoclass:: spintoolkit_py.mc_base
+.. autoclass:: spintoolkit.mc_base
     :members:
     :undoc-members:
     :show-inheritance:
@@ -25,9 +28,9 @@ Classes
         :param seed_global: Global random seed. Random sequences are guaranteed to be independent as long as the pair (seed_global, seed_local) is unique.
         :param seed_local: Local random seed. Random sequences are guaranteed to be independent as long as the pair (seed_global, seed_local) is unique.
         :param Ti: Initial temperature.
-        :param dump_dir: Directory for saving/loading states. (Default: "dump")
+        :param dump_dir: Directory for saving/loading states. (Default: ``"dump"``)
 
-.. autoclass:: spintoolkit_py.mc_Ising
+.. autoclass:: spintoolkit.mc_Ising
     :members:
     :undoc-members:
     :show-inheritance:
@@ -45,9 +48,9 @@ Classes
         :param seed_global: Global random seed. Random sequences are guaranteed to be independent as long as the pair (seed_global, seed_local) is unique.
         :param seed_local: Local random seed. Random sequences are guaranteed to be independent as long as the pair (seed_global, seed_local) is unique.
         :param Ti: Initial temperature.
-        :param dump_dir: Directory for saving/loading states. (Default: "dump")
+        :param dump_dir: Directory for saving/loading states. (Default: ``"dump"``)
 
-.. autoclass:: spintoolkit_py.mc_dipole
+.. autoclass:: spintoolkit.mc_dipole
     :members:
     :undoc-members:
     :show-inheritance:
@@ -65,9 +68,9 @@ Classes
         :param seed_global: Global random seed. Random sequences are guaranteed to be independent as long as the pair (seed_global, seed_local) is unique.
         :param seed_local: Local random seed. Random sequences are guaranteed to be independent as long as the pair (seed_global, seed_local) is unique.
         :param Ti: Initial temperature.
-        :param dump_dir: Directory for saving/loading states. (Default: "dump")
+        :param dump_dir: Directory for saving/loading states. (Default: ``"dump"``)
 
-.. autoclass:: spintoolkit_py.mc_SUN
+.. autoclass:: spintoolkit.mc_SUN
     :members:
     :undoc-members:
     :show-inheritance:
@@ -85,4 +88,9 @@ Classes
         :param seed_global: Global random seed. Random sequences are guaranteed to be independent as long as the pair (seed_global, seed_local) is unique.
         :param seed_local: Local random seed. Random sequences are guaranteed to be independent as long as the pair (seed_global, seed_local) is unique.
         :param Ti: Initial temperature.
-        :param dump_dir: Directory for saving/loading states. (Default: "dump")
+        :param dump_dir: Directory for saving/loading states. (Default: ``"dump"``)
+
+Functions
+---------
+
+.. autofunction:: spintoolkit.tune_metropolis_step_size

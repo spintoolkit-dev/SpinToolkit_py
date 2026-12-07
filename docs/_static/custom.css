@@ -24,3 +24,29 @@
 .rst-content dl.py dt {
     float: none !important;
 }
+
+.rst-content table.form-factor-parameter-table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.rst-content table.form-factor-parameter-table th,
+.rst-content table.form-factor-parameter-table td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+    /* Reclaim the nested parameter indents when the page or sidebar leaves little space. */
+    html.writer-html5 .rst-content dl.field-list:has(.form-factor-parameter-table) {
+        display: block;
+    }
+
+    .rst-content dd:has(.form-factor-parameter-table) {
+        margin-inline-start: 0;
+    }
+
+    .rst-content table.form-factor-parameter-table :is(th, td) {
+        padding-inline: 4px;
+    }
+}

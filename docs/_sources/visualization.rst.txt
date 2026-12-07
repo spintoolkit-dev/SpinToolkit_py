@@ -1,0 +1,147 @@
+.. _visualization:
+
+====================
+Visualization
+====================
+
+Functions
+---------
+
+.. autofunction:: spintoolkit.vis.plot_lattice
+.. autofunction:: spintoolkit.vis.plot_crystal
+
+Interactive examples
+--------------------
+
+Drag a figure to rotate it, scroll to zoom, and hover over sites or bonds for their symmetry information.
+
+Yb₂Ti₂O₇ crystal
+~~~~~~~~~~~~~~~~
+
+.. literalinclude:: ../generate_visualization.py
+    :language: python
+    :start-after: # BEGIN YTTERBIUM_CRYSTAL
+    :end-before: # END YTTERBIUM_CRYSTAL
+    :dedent: 4
+    :prepend: import spintoolkit as sptk
+
+.. raw:: html
+
+    <iframe src="_static/visualization/01_Yb2Ti2O7.html"
+            title="Interactive Yb2Ti2O7 crystal with two neighbor shells"
+            width="100%" height="630" loading="lazy" style="border: none;"></iframe>
+
+Na₂Ba(NiPO₄)₂ crystal
+~~~~~~~~~~~~~~~~~~~~~
+
+.. literalinclude:: ../generate_visualization.py
+    :language: python
+    :start-after: # BEGIN NICKEL_CRYSTAL
+    :end-before: # END NICKEL_CRYSTAL
+    :dedent: 4
+    :prepend: import spintoolkit as sptk
+
+.. raw:: html
+
+    <iframe src="_static/visualization/02_Na2Ba_NiPO4_2.html"
+            title="Interactive Na2Ba(NiPO4)2 crystal with three neighbor shells"
+            width="100%" height="630" loading="lazy" style="border: none;"></iframe>
+
+Triangular lattice (:math:`3\times 3 \times 1`) from the Ni crystal
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. literalinclude:: ../generate_visualization.py
+    :language: python
+    :start-after: # BEGIN NICKEL_LATTICE
+    :end-before: # END NICKEL_LATTICE
+    :dedent: 4
+    :prepend: import spintoolkit as sptk
+
+.. raw:: html
+
+    <iframe src="_static/visualization/03_Na2Ba_NiPO4_2_triangular.html"
+            title="Interactive 3 by 3 by 1 Ni triangular lattice with three neighbor shells"
+            width="100%" height="630" loading="lazy" style="border: none;"></iframe>
+
+Triangular lattice (:math:`3\times 3`) without symmetry
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. literalinclude:: ../generate_visualization.py
+    :language: python
+    :start-after: # BEGIN TL_WITHOUT_SYMMETRY_3x3
+    :end-before: # END TL_WITHOUT_SYMMETRY_3x3
+    :dedent: 4
+    :prepend: import spintoolkit as sptk
+
+.. raw:: html
+
+    <iframe src="_static/visualization/04_triangular_without_symmetry.html"
+            title="Interactive 3 by 3 triangular lattice without symmetry with two neighbor shells"
+            width="100%" height="630" loading="lazy" style="border: none;"></iframe>
+
+Triangular lattice (:math:`3\times 3`) with inferred symmetry
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. literalinclude:: ../generate_visualization.py
+    :language: python
+    :start-after: # BEGIN TL_3x3
+    :end-before: # END TL_3x3
+    :dedent: 4
+    :prepend: import spintoolkit as sptk
+
+.. raw:: html
+
+    <iframe src="_static/visualization/05_triangular.html"
+            title="Interactive 3 by 3 triangular lattice with two neighbor shells"
+            width="100%" height="630" loading="lazy" style="border: none;"></iframe>
+
+Triangular lattice (:math:`\sqrt{3}\times \sqrt{3}`) with imposed symmetry
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. literalinclude:: ../generate_visualization.py
+    :language: python
+    :start-after: # BEGIN TL_sqrt3xsqrt3
+    :end-before: # END TL_sqrt3xsqrt3
+    :dedent: 4
+    :prepend: import spintoolkit as sptk
+
+.. raw:: html
+
+    <iframe src="_static/visualization/06_triangular_sqrt3.html"
+            title="Interactive sqrt(3) by sqrt(3) triangular lattice with P -3 m 1 symmetry"
+            width="100%" height="630" loading="lazy" style="border: none;"></iframe>
+
+Triangular lattice (:math:`\sqrt{3}\times \sqrt{3}`, customized 0th magnetic unit cell) with imposed symmetry
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The file ``lattices/triangular_K.toml`` chooses the crystal cells ``[0, 0]``, ``[1, 0]``, and
+``[1, 1]``, so the three sites form a triangle.
+
+.. literalinclude:: ../generate_visualization.py
+    :language: python
+    :start-after: # BEGIN TRIANGULAR
+    :end-before: # END TRIANGULAR
+    :dedent: 4
+    :prepend: import spintoolkit as sptk
+
+.. raw:: html
+
+    <iframe src="_static/visualization/07_triangular_tilted.html"
+            title="Interactive sqrt(3) by sqrt(3) triangular lattice with P -3 m 1 symmetry and a customized 0th magnetic unit cell"
+            width="100%" height="630" loading="lazy" style="border: none;"></iframe>
+
+Kagome lattice (:math:`2\times 2`) with inferred symmetry
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. literalinclude:: ../generate_visualization.py
+    :language: python
+    :start-after: # BEGIN KAGOME
+    :end-before: # END KAGOME
+    :dedent: 4
+    :prepend: import spintoolkit as sptk
+
+.. raw:: html
+
+    <iframe src="_static/visualization/08_kagome.html"
+            title="Interactive kagome lattice with three neighbor shells"
+            width="100%" height="630" loading="lazy" style="border: none;"></iframe>

@@ -1,17 +1,20 @@
 .. _miscellaneous:
 
-.. automodule:: spintoolkit_py
+=======================
+Miscellaneous Functions
+=======================
+
+.. automodule:: spintoolkit
     :no-index:
 
-====================
 Functions
-====================
+---------
 
-.. autofunction:: spintoolkit_py.date_and_time
-.. autofunction:: spintoolkit_py.total_omp_threads
-.. autofunction:: spintoolkit_py.print_system_info
-.. autofunction:: spintoolkit_py.round2int
-.. autofunction:: spintoolkit_py.save_state_dipole
-.. autofunction:: spintoolkit_py.save_state_SUN
-.. autofunction:: spintoolkit_py.load_state_dipole
-.. autofunction:: spintoolkit_py.load_state_SUN
+.. autofunction:: spintoolkit.date_and_time
+.. autofunction:: spintoolkit.total_omp_threads
+.. autofunction:: spintoolkit.print_system_info
+.. autofunction:: spintoolkit.round2int
+.. autofunction:: spintoolkit.save_state_dipole
+.. autofunction:: spintoolkit.save_state_SUN
+.. autofunction:: spintoolkit.load_state_dipole
+.. autofunction:: spintoolkit.load_state_SUN

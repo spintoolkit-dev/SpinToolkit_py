@@ -1,39 +1,65 @@
 .. _model_spin:
 
-.. automodule:: spintoolkit_py
+====================
+Model
+====================
+
+.. automodule:: spintoolkit
     :no-index:
 
-====================
-Class
-====================
+Classes
+-------
 
-.. autoclass:: spintoolkit_py.model_spin
+.. autoclass:: spintoolkit.model_spin
     :members:
     :undoc-members:
     :show-inheritance:
-    :exclude-members: __init__
+    :exclude-members: __init__, magnetization
 
     .. method:: __init__(self)
 
         Default constructor.
 
-    .. method:: __init__(self, S: float, mode: str, lattice: spintoolkit_py.lattice, verbose: bool = True)
+    .. method:: __init__(self, *, S: float, mode: str, lattice: spintoolkit.lattice, verbose: bool = True)
         :no-index:
 
-        Construct from spin magnitude，mode and lattice.
+        Construct from spin magnitude, mode and lattice.
 
         :param S: Magnitude of the spins.
-        :param mode: Choose from {"dipole", "SU(N)", "RPA"}.
-        :param lattice: Underlying lattice.
-        :param verbose: If true, print detailed info in console. (Default: True)
+        :param mode: Choose from {"dipole", "SU(N)"}.
+        :param lattice: Underlying lattice, with at least one site.
+        :param verbose: If true, print detailed info in console. (Default: ``True``)
 
+    .. method:: magnetization(self, *, s: spintoolkit.Vec3List, apply_g: bool = True) -> tuple[float, float, float]
 
-====================
+        Compute the mean magnetization per site in dipole mode.
+
+        :param s: List of spin dipoles: :math:`[\vec{s}_1,\ldots,\vec{s}_L]` (normalization :math:`|\vec{s}_i| = 1` required).
+        :param apply_g: Measure :math:`\frac{1}{L}\sum_i \vec{m}_i` if true or :math:`\frac{1}{L}\sum_i \vec{S}_i` if false,
+            where :math:`\vec{m}_i\equiv -g_i \vec{S}_i` and :math:`\vec{S}_i=S\vec{s}_i`.
+        :returns: Cartesian components ``(mx, my, mz)`` of the mean magnetization.
+
+    .. method:: magnetization(self, *, Z: spintoolkit.VecZList, apply_g: bool = True) -> tuple[float, float, float]
+        :no-index:
+
+        Compute the mean magnetization per site in SU(N) mode.
+
+        :param Z: List of SU(N) coherent states in complex numbers: :math:`[\vec{Z}_1, \ldots, \vec{Z}_L]` (normalization :math:`|\vec{Z}_i|=1` required).
+        :param apply_g: Measure :math:`\frac{1}{L}\sum_i \langle\hat{\boldsymbol{m}}_i\rangle` if true
+            or :math:`\frac{1}{L}\sum_i \langle\hat{\boldsymbol{S}}_i\rangle` if false,
+            where :math:`\hat{\boldsymbol{m}}_i\equiv -g_i \hat{\boldsymbol{S}}_i`.
+        :returns: Cartesian components ``(mx, my, mz)`` of the mean magnetization.
+
+.. autoclass:: spintoolkit.ModeType
+    :members:
+    :undoc-members:
+    :show-inheritance:
+
 Functions
-====================
+---------
 
-.. currentmodule:: spintoolkit_py
-.. function:: spin_cart2spherical(*, s: list[float]) -> tuple[float, float]
+.. currentmodule:: spintoolkit
+.. function:: spin_cart2spherical(*, s: Sequence[float]) -> tuple[float, float]
 
     Convert spin dipole from Cartesian representation to spherical angles.
 
@@ -43,18 +69,33 @@ Functions
        = r
        \begin{pmatrix} \sin \theta \cos \phi \\ \sin \theta \sin \phi \\ \cos \theta \end{pmatrix}.
 
-    :param s: :math:`[s^x, s^y, s^z]`.
+    :param s: :math:`[s^x, s^y, s^z]`, nonzero and finite.
     :Returns:
 
         .. raw:: html
 
             <br>
 
-        * **theta** (*float*) - Polar angle.
-        * **phi** (*float*) - Azimuthal angle.
+        * **theta** (*float*) - Polar angle, :math:`0 \le \theta \le \pi`.
+        * **phi** (*float*) - Azimuthal angle, :math:`0 \le \phi < 2\pi`.
 
-.. currentmodule:: spintoolkit_py
-.. function:: spin_cart2spherical(*, Z: list[complex]) -> list[float]
+.. currentmodule:: spintoolkit
+.. function:: spin_spherical2cart(*, theta: float, phi: float) -> list[float]
+
+    Convert spin dipole from spherical angles to Cartesian representation.
+
+    .. math::
+
+       \begin{pmatrix} s^x \\ s^y \\ s^z \end{pmatrix}
+       =
+       \begin{pmatrix} \sin \theta \cos \phi \\ \sin \theta \sin \phi \\ \cos \theta \end{pmatrix}.
+
+    :param theta: Polar angle.
+    :param phi: Azimuthal angle.
+    :return: :math:`[s^x, s^y, s^z]`.
+
+.. currentmodule:: spintoolkit
+.. function:: spin_cart2spherical(*, Z: Sequence[complex]) -> list[float]
     :no-index:
 
     Convert SU(N) coherent state from complex numbers to Euler angles.
@@ -77,28 +118,13 @@ Functions
          \cos\theta^{1}
        \end{pmatrix}.
 
-    :param Z: Length-N list of SU(N) coherent state in complex numbers: :math:`[Z^0,Z^1,\ldots,Z^{N-1}]`  (normalization :math:`|\vec{Z}|=1` required).
-    :rtype: list[float]
-    :return: Length-(2N-2) list of SU(N) coherent state in Euler angles: :math:`[\theta^1,\theta^2,\ldots,\theta^{N-1},\phi^1,\phi^2,\ldots,\phi^{N-1}]`.
+    The angles describe :math:`e^{-i\phi^0}\vec{Z}`, with :math:`\phi^0=\arg Z^{N-1}` for :math:`Z^{N-1}\ne 0` and :math:`\phi^0=0` otherwise.
 
-.. currentmodule:: spintoolkit_py
-.. function:: spin_spherical2cart(*, theta: float, phi: float) -> list[float]
+    :param Z: Length-N list of SU(N) coherent state in complex numbers: :math:`[Z^0,Z^1,\ldots,Z^{N-1}]`  (:math:`|\vec{Z}|=1` required).
+    :return: Length-(2N-2) list of SU(N) coherent state in Euler angles: :math:`[\theta^1,\theta^2,\ldots,\theta^{N-1},\phi^1,\phi^2,\ldots,\phi^{N-1}]`, with :math:`0\le\theta^i\le\pi/2` and :math:`-\pi\le\phi^i\le\pi`.
 
-    Convert spin dipole from spherical angles to Cartesian representation.
-
-    .. math::
-
-       \begin{pmatrix} s^x \\ s^y \\ s^z \end{pmatrix}
-       =
-       \begin{pmatrix} \sin \theta \cos \phi \\ \sin \theta \sin \phi \\ \cos \theta \end{pmatrix}.
-
-    :param theta: Polar angle.
-    :param phi: Azimuthal angle.
-    :rtype: list[float]
-    :return: :math:`[s^x, s^y, s^z]`.
-
-.. currentmodule:: spintoolkit_py
-.. function:: spin_spherical2cart(*, theta_phi: list[float]) -> list[complex]
+.. currentmodule:: spintoolkit
+.. function:: spin_spherical2cart(*, theta_phi: Sequence[float]) -> list[complex]
     :no-index:
 
     Convert SU(N) coherent state from Euler angles to complex numbers.
@@ -122,44 +148,8 @@ Functions
        \end{pmatrix}.
 
     :param theta_phi: Length-(2N-2) list of SU(N) coherent state in Euler angles: :math:`[\theta^1,\theta^2,\ldots,\theta^{N-1},\phi^1,\phi^2,\ldots,\phi^{N-1}]`.
-    :rtype: list[complex]
     :return: Length-N list of SU(N) coherent state in complex numbers: :math:`[Z^0,Z^1,\ldots,Z^{N-1}]`.
 
-.. autofunction:: spintoolkit_py.set_Ising_random
-.. autofunction:: spintoolkit_py.set_dipole_random
-.. autofunction:: spintoolkit_py.set_SUN_random
-.. autofunction:: spintoolkit_py.set_RPA_random
-
-.. currentmodule:: spintoolkit_py
-.. function:: spins_magnetization(*, s: list[spintoolkit_py.Vec3], S: float) -> tuple[float, float, float]
-
-    Compute average magnetization of spin dipoles.
-
-    :param s: List of spin dipoles (normalization :math:`|\vec{s}_i|=1` required).
-    :param S: Magnitude of the spins.
-    :Returns:
-
-        .. raw:: html
-
-            <br>
-
-        * **mx** (*float*) - Average magnetization along x-direction.
-        * **my** (*float*) - Average magnetization along y-direction.
-        * **mz** (*float*) - Average magnetization along z-direction.
-
-.. currentmodule:: spintoolkit_py
-.. function:: spins_magnetization(*, Z: list[list[complex]]) -> tuple[float, float, float]
-    :no-index:
-
-    Compute average magnetization of SU(N) coherent states.
-
-    :param Z: List of SU(N) coherent states (normalization :math:`|\vec{Z}_i|=1` required).
-    :Returns:
-
-        .. raw:: html
-
-            <br>
-
-        * **mx** (*float*) - Average magnetization along x-direction.
-        * **my** (*float*) - Average magnetization along y-direction.
-        * **mz** (*float*) - Average magnetization along z-direction.
+.. autofunction:: spintoolkit.set_Ising_random
+.. autofunction:: spintoolkit.set_dipole_random
+.. autofunction:: spintoolkit.set_SUN_random

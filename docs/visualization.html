@@ -1,0 +1,362 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visualization &mdash; SpinToolkit v1.7.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0a9d345a" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f8b929d9"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Units" href="units.html" />
+    <link rel="prev" title="Crystal" href="crystal.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            SpinToolkit
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Indices and Tables</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="genindex.html">Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="py-modindex.html">Module Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="search.html">Search Page</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Lattice</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="lattice.html">Lattice</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Model</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="model_spin.html">Model</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Spin Wave</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="spinwave.html">Spin Wave</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Classical Monte Carlo</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="mc_classical.html">Classical Monte Carlo</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Dynamics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="dynamics.html">Dynamics</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Rotation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="rotation.html">Rotation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Crystal</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="crystal.html">Crystal</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Visualization</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Visualization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#functions">Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#spintoolkit.vis.plot_lattice"><code class="docutils literal notranslate"><span class="pre">plot_lattice()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spintoolkit.vis.plot_crystal"><code class="docutils literal notranslate"><span class="pre">plot_crystal()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#interactive-examples">Interactive examples</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#yb2ti2o7-crystal">Yb₂Ti₂O₇ crystal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#na2ba-nipo4-2-crystal">Na₂Ba(NiPO₄)₂ crystal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#triangular-lattice-3-times-3-times-1-from-the-ni-crystal">Triangular lattice (<span class="math notranslate nohighlight">\(3\times 3 \times 1\)</span>) from the Ni crystal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#triangular-lattice-3-times-3-without-symmetry">Triangular lattice (<span class="math notranslate nohighlight">\(3\times 3\)</span>) without symmetry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#triangular-lattice-3-times-3-with-inferred-symmetry">Triangular lattice (<span class="math notranslate nohighlight">\(3\times 3\)</span>) with inferred symmetry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#triangular-lattice-sqrt-3-times-sqrt-3-with-imposed-symmetry">Triangular lattice (<span class="math notranslate nohighlight">\(\sqrt{3}\times \sqrt{3}\)</span>) with imposed symmetry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#triangular-lattice-sqrt-3-times-sqrt-3-customized-0th-magnetic-unit-cell-with-imposed-symmetry">Triangular lattice (<span class="math notranslate nohighlight">\(\sqrt{3}\times \sqrt{3}\)</span>, customized 0th magnetic unit cell) with imposed symmetry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#kagome-lattice-2-times-2-with-inferred-symmetry">Kagome lattice (<span class="math notranslate nohighlight">\(2\times 2\)</span>) with inferred symmetry</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Units</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="units.html">Units</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Linear Algebra</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="linear_algebra.html">Linear Algebra</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Miscellaneous Functions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="miscellaneous.html">Miscellaneous Functions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">SpinToolkit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Visualization</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/visualization.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="visualization">
+<span id="id1"></span><h1>Visualization<a class="headerlink" href="#visualization" title="Link to this heading"></a></h1>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="spintoolkit.vis.plot_lattice">
+<span class="sig-prename descclassname"><span class="pre">spintoolkit.vis.</span></span><span class="sig-name descname"><span class="pre">plot_lattice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lattice</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_dist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_neighbors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ghosts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">site_labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(900,</span> <span class="pre">720)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spintoolkit.vis.plot_lattice" title="Link to this definition"></a></dt>
+<dd><p>Draw a lattice as an interactive figure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lattice</strong> – Input: the lattice to draw. If it carries a crystal, bonds are grouped by symmetry;
+otherwise they are grouped by length alone.</p></li>
+<li><p><strong>max_dist</strong> – Input: draw bonds no longer than this, with an additonal tolerance of <span class="math notranslate nohighlight">\(0.001\%\)</span> of the shortest bond.
+Mutually exclusive with <code class="docutils literal notranslate"><span class="pre">n_neighbors</span></code>.</p></li>
+<li><p><strong>n_neighbors</strong> – Input: draw bonds out to this many <strong>distinct lengths</strong>, at most 15. Mutually exclusive with
+<code class="docutils literal notranslate"><span class="pre">max_dist</span></code>; when neither is given, 3 is used.</p></li>
+<li><p><strong>ghosts</strong> – Input: If True, draw a bond that leaves the magnetic cell as two half bonds ending on
+translucent periodic images. (Default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></li>
+<li><p><strong>site_labels</strong> – Input: show site indices with <code class="docutils literal notranslate"><span class="pre">True</span></code> or hide them with <code class="docutils literal notranslate"><span class="pre">False</span></code>. With <code class="docutils literal notranslate"><span class="pre">None</span></code>,
+show them for at most 200 sites and hide them otherwise. (Default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></li>
+<li><p><strong>size</strong> – Input: figure width and height in pixels, at least 600 by 520. (Default: <code class="docutils literal notranslate"><span class="pre">(900,</span> <span class="pre">720)</span></code>)</p></li>
+<li><p><strong>file</strong> – Input: also write the figure to this path, e.g., <code class="docutils literal notranslate"><span class="pre">lattice1.html</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The figure. In a Jupyter notebook, leave it as the last expression of a cell to display it;
+from a script, pass <code class="docutils literal notranslate"><span class="pre">file</span></code> and open the result in a browser – nothing here opens a window.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>plotly.graph_objects.Figure</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="spintoolkit.vis.plot_crystal">
+<span class="sig-prename descclassname"><span class="pre">spintoolkit.vis.</span></span><span class="sig-name descname"><span class="pre">plot_crystal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">crystal</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_dist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_neighbors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ghosts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">site_labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(900,</span> <span class="pre">720)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spintoolkit.vis.plot_crystal" title="Link to this definition"></a></dt>
+<dd><p>Draw a crystal unit cell as an interactive figure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>crystal</strong> – Input: the crystal to draw.</p></li>
+<li><p><strong>max_dist</strong> – Input: draw bonds no longer than this, with an additonal tolerance of <span class="math notranslate nohighlight">\(0.001\%\)</span> of the shortest bond.
+Mutually exclusive with <code class="docutils literal notranslate"><span class="pre">n_neighbors</span></code>.</p></li>
+<li><p><strong>n_neighbors</strong> – Input: draw bonds out to this many <strong>distinct lengths</strong>, at most 15. Mutually exclusive with
+<code class="docutils literal notranslate"><span class="pre">max_dist</span></code>; when neither is given, 3 is used.</p></li>
+<li><p><strong>ghosts</strong> – Input: If True, draw a bond that leaves the cell as two half bonds ending on
+translucent periodic images. (Default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></li>
+<li><p><strong>site_labels</strong> – Input: show site indices with <code class="docutils literal notranslate"><span class="pre">True</span></code> or hide them with <code class="docutils literal notranslate"><span class="pre">False</span></code>. With <code class="docutils literal notranslate"><span class="pre">None</span></code>,
+show them regardless of the number of sites. (Default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></li>
+<li><p><strong>size</strong> – Input: figure width and height in pixels, at least 600 by 520. (Default: <code class="docutils literal notranslate"><span class="pre">(900,</span> <span class="pre">720)</span></code>)</p></li>
+<li><p><strong>file</strong> – Input: also write the figure to this path, e.g., <code class="docutils literal notranslate"><span class="pre">crystal1.html</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The figure. In a Jupyter notebook, leave it as the last expression of a cell to display it;
+from a script, pass <code class="docutils literal notranslate"><span class="pre">file</span></code> and open the result in a browser – nothing here opens a window.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>plotly.graph_objects.Figure</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="interactive-examples">
+<h2>Interactive examples<a class="headerlink" href="#interactive-examples" title="Link to this heading"></a></h2>
+<p>Drag a figure to rotate it, scroll to zoom, and hover over sites or bonds for their symmetry information.</p>
+<section id="yb2ti2o7-crystal">
+<h3>Yb₂Ti₂O₇ crystal<a class="headerlink" href="#yb2ti2o7-crystal" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">spintoolkit</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sptk</span>
+<span class="n">cryst</span> <span class="o">=</span> <span class="n">sptk</span><span class="o">.</span><span class="n">Crystal</span><span class="p">(</span>
+    <span class="n">basis_a</span><span class="o">=</span><span class="p">[[</span><span class="mf">10.026</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">10.026</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">10.026</span><span class="p">]],</span>
+    <span class="n">pos_sub</span><span class="o">=</span><span class="p">[[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]],</span>
+    <span class="n">spacegroup_number</span><span class="o">=</span><span class="mi">227</span><span class="p">,</span>
+    <span class="n">types</span><span class="o">=</span><span class="p">[</span><span class="s2">"Yb3+"</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">crystal_fig</span> <span class="o">=</span> <span class="n">sptk</span><span class="o">.</span><span class="n">vis</span><span class="o">.</span><span class="n">plot_crystal</span><span class="p">(</span><span class="n">cryst</span><span class="p">,</span> <span class="n">n_neighbors</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">640</span><span class="p">,</span> <span class="mi">600</span><span class="p">))</span>
+</pre></div>
+</div>
+<iframe src="_static/visualization/01_Yb2Ti2O7.html"
+        title="Interactive Yb2Ti2O7 crystal with two neighbor shells"
+        width="100%" height="630" loading="lazy" style="border: none;"></iframe></section>
+<section id="na2ba-nipo4-2-crystal">
+<h3>Na₂Ba(NiPO₄)₂ crystal<a class="headerlink" href="#na2ba-nipo4-2-crystal" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">spintoolkit</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sptk</span>
+<span class="n">cryst</span> <span class="o">=</span> <span class="n">sptk</span><span class="o">.</span><span class="n">Crystal</span><span class="p">(</span>
+    <span class="n">basis_a</span><span class="o">=</span><span class="n">sptk</span><span class="o">.</span><span class="n">lattice_angle2basis</span><span class="p">(</span>
+        <span class="n">a</span><span class="o">=</span><span class="mf">5.281</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mf">5.281</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="mf">6.959</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">pos_sub</span><span class="o">=</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]],</span>
+    <span class="n">symbol</span><span class="o">=</span><span class="s2">"P -3 m 1"</span><span class="p">,</span>
+    <span class="n">types</span><span class="o">=</span><span class="p">[</span><span class="s2">"Ni2+"</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">crystal_fig</span> <span class="o">=</span> <span class="n">sptk</span><span class="o">.</span><span class="n">vis</span><span class="o">.</span><span class="n">plot_crystal</span><span class="p">(</span><span class="n">cryst</span><span class="p">,</span> <span class="n">n_neighbors</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">640</span><span class="p">,</span> <span class="mi">600</span><span class="p">))</span>
+</pre></div>
+</div>
+<iframe src="_static/visualization/02_Na2Ba_NiPO4_2.html"
+        title="Interactive Na2Ba(NiPO4)2 crystal with three neighbor shells"
+        width="100%" height="630" loading="lazy" style="border: none;"></iframe></section>
+<section id="triangular-lattice-3-times-3-times-1-from-the-ni-crystal">
+<h3>Triangular lattice (<span class="math notranslate nohighlight">\(3\times 3 \times 1\)</span>) from the Ni crystal<a class="headerlink" href="#triangular-lattice-3-times-3-times-1-from-the-ni-crystal" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">spintoolkit</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sptk</span>
+<span class="n">cryst</span> <span class="o">=</span> <span class="n">sptk</span><span class="o">.</span><span class="n">Crystal</span><span class="p">(</span>
+    <span class="n">basis_a</span><span class="o">=</span><span class="n">sptk</span><span class="o">.</span><span class="n">lattice_angle2basis</span><span class="p">(</span>
+        <span class="n">a</span><span class="o">=</span><span class="mf">5.281</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mf">5.281</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="mf">6.959</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">pos_sub</span><span class="o">=</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]],</span>
+    <span class="n">symbol</span><span class="o">=</span><span class="s2">"P -3 m 1"</span><span class="p">,</span>
+    <span class="n">types</span><span class="o">=</span><span class="p">[</span><span class="s2">"Ni2+"</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">latt</span> <span class="o">=</span> <span class="n">sptk</span><span class="o">.</span><span class="n">lattice</span><span class="p">(</span>
+    <span class="n">crystal</span><span class="o">=</span><span class="n">cryst</span><span class="p">,</span>
+    <span class="n">basis_A</span><span class="o">=</span><span class="p">[[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]],</span>
+    <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">lattice_fig</span> <span class="o">=</span> <span class="n">sptk</span><span class="o">.</span><span class="n">vis</span><span class="o">.</span><span class="n">plot_lattice</span><span class="p">(</span><span class="n">latt</span><span class="p">,</span> <span class="n">n_neighbors</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">640</span><span class="p">,</span> <span class="mi">600</span><span class="p">))</span>
+</pre></div>
+</div>
+<iframe src="_static/visualization/03_Na2Ba_NiPO4_2_triangular.html"
+        title="Interactive 3 by 3 by 1 Ni triangular lattice with three neighbor shells"
+        width="100%" height="630" loading="lazy" style="border: none;"></iframe></section>
+<section id="triangular-lattice-3-times-3-without-symmetry">
+<h3>Triangular lattice (<span class="math notranslate nohighlight">\(3\times 3\)</span>) without symmetry<a class="headerlink" href="#triangular-lattice-3-times-3-without-symmetry" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">spintoolkit</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sptk</span>
+<span class="n">latt</span> <span class="o">=</span> <span class="n">sptk</span><span class="o">.</span><span class="n">lattice</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"triangular"</span><span class="p">,</span> <span class="n">basis_A</span><span class="o">=</span><span class="p">[[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">]],</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">lattice_fig</span> <span class="o">=</span> <span class="n">sptk</span><span class="o">.</span><span class="n">vis</span><span class="o">.</span><span class="n">plot_lattice</span><span class="p">(</span><span class="n">latt</span><span class="p">,</span> <span class="n">n_neighbors</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">640</span><span class="p">,</span> <span class="mi">600</span><span class="p">))</span>
+</pre></div>
+</div>
+<iframe src="_static/visualization/04_triangular_without_symmetry.html"
+        title="Interactive 3 by 3 triangular lattice without symmetry with two neighbor shells"
+        width="100%" height="630" loading="lazy" style="border: none;"></iframe></section>
+<section id="triangular-lattice-3-times-3-with-inferred-symmetry">
+<h3>Triangular lattice (<span class="math notranslate nohighlight">\(3\times 3\)</span>) with inferred symmetry<a class="headerlink" href="#triangular-lattice-3-times-3-with-inferred-symmetry" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">spintoolkit</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sptk</span>
+<span class="n">latt</span> <span class="o">=</span> <span class="n">sptk</span><span class="o">.</span><span class="n">lattice</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"triangular"</span><span class="p">,</span> <span class="n">basis_A</span><span class="o">=</span><span class="p">[[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">]],</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">latt</span><span class="o">.</span><span class="n">detect_crystal</span><span class="p">()</span>
+<span class="n">lattice_fig</span> <span class="o">=</span> <span class="n">sptk</span><span class="o">.</span><span class="n">vis</span><span class="o">.</span><span class="n">plot_lattice</span><span class="p">(</span><span class="n">latt</span><span class="p">,</span> <span class="n">n_neighbors</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">640</span><span class="p">,</span> <span class="mi">600</span><span class="p">))</span>
+</pre></div>
+</div>
+<iframe src="_static/visualization/05_triangular.html"
+        title="Interactive 3 by 3 triangular lattice with two neighbor shells"
+        width="100%" height="630" loading="lazy" style="border: none;"></iframe></section>
+<section id="triangular-lattice-sqrt-3-times-sqrt-3-with-imposed-symmetry">
+<h3>Triangular lattice (<span class="math notranslate nohighlight">\(\sqrt{3}\times \sqrt{3}\)</span>) with imposed symmetry<a class="headerlink" href="#triangular-lattice-sqrt-3-times-sqrt-3-with-imposed-symmetry" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">spintoolkit</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sptk</span>
+<span class="n">latt</span> <span class="o">=</span> <span class="n">sptk</span><span class="o">.</span><span class="n">lattice</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"triangular"</span><span class="p">,</span> <span class="n">basis_A</span><span class="o">=</span><span class="p">[[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]],</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">latt</span><span class="o">.</span><span class="n">detect_crystal</span><span class="p">(</span><span class="n">symbol</span><span class="o">=</span><span class="s2">"P -3 m 1"</span><span class="p">)</span>
+<span class="n">lattice_fig</span> <span class="o">=</span> <span class="n">sptk</span><span class="o">.</span><span class="n">vis</span><span class="o">.</span><span class="n">plot_lattice</span><span class="p">(</span><span class="n">latt</span><span class="p">,</span> <span class="n">n_neighbors</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">640</span><span class="p">,</span> <span class="mi">600</span><span class="p">))</span>
+</pre></div>
+</div>
+<iframe src="_static/visualization/06_triangular_sqrt3.html"
+        title="Interactive sqrt(3) by sqrt(3) triangular lattice with P -3 m 1 symmetry"
+        width="100%" height="630" loading="lazy" style="border: none;"></iframe></section>
+<section id="triangular-lattice-sqrt-3-times-sqrt-3-customized-0th-magnetic-unit-cell-with-imposed-symmetry">
+<h3>Triangular lattice (<span class="math notranslate nohighlight">\(\sqrt{3}\times \sqrt{3}\)</span>, customized 0th magnetic unit cell) with imposed symmetry<a class="headerlink" href="#triangular-lattice-sqrt-3-times-sqrt-3-customized-0th-magnetic-unit-cell-with-imposed-symmetry" title="Link to this heading"></a></h3>
+<p>The file <code class="docutils literal notranslate"><span class="pre">lattices/triangular_K.toml</span></code> chooses the crystal cells <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">0]</span></code>, <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">0]</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">1]</span></code>, so the three sites form a triangle.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">spintoolkit</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sptk</span>
+<span class="n">latt</span> <span class="o">=</span> <span class="n">sptk</span><span class="o">.</span><span class="n">lattice</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s2">"lattices/triangular_K.toml"</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">latt</span><span class="o">.</span><span class="n">detect_crystal</span><span class="p">(</span><span class="n">symbol</span><span class="o">=</span><span class="s2">"P -3 m 1"</span><span class="p">)</span>
+<span class="n">lattice_fig</span> <span class="o">=</span> <span class="n">sptk</span><span class="o">.</span><span class="n">vis</span><span class="o">.</span><span class="n">plot_lattice</span><span class="p">(</span><span class="n">latt</span><span class="p">,</span> <span class="n">n_neighbors</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">640</span><span class="p">,</span> <span class="mi">600</span><span class="p">))</span>
+</pre></div>
+</div>
+<iframe src="_static/visualization/07_triangular_tilted.html"
+        title="Interactive sqrt(3) by sqrt(3) triangular lattice with P -3 m 1 symmetry and a customized 0th magnetic unit cell"
+        width="100%" height="630" loading="lazy" style="border: none;"></iframe></section>
+<section id="kagome-lattice-2-times-2-with-inferred-symmetry">
+<h3>Kagome lattice (<span class="math notranslate nohighlight">\(2\times 2\)</span>) with inferred symmetry<a class="headerlink" href="#kagome-lattice-2-times-2-with-inferred-symmetry" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">spintoolkit</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sptk</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">sqrt</span>
+
+<span class="n">latt</span> <span class="o">=</span> <span class="n">sptk</span><span class="o">.</span><span class="n">lattice</span><span class="p">(</span>
+    <span class="n">basis_a</span><span class="o">=</span><span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">sqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">]],</span>
+    <span class="n">pos_sub</span><span class="o">=</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span>
+    <span class="n">basis_A</span><span class="o">=</span><span class="p">[[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]],</span>
+    <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">latt</span><span class="o">.</span><span class="n">detect_crystal</span><span class="p">()</span>
+<span class="n">lattice_fig</span> <span class="o">=</span> <span class="n">sptk</span><span class="o">.</span><span class="n">vis</span><span class="o">.</span><span class="n">plot_lattice</span><span class="p">(</span><span class="n">latt</span><span class="p">,</span> <span class="n">n_neighbors</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">640</span><span class="p">,</span> <span class="mi">600</span><span class="p">))</span>
+</pre></div>
+</div>
+<iframe src="_static/visualization/08_kagome.html"
+        title="Interactive kagome lattice with three neighbor shells"
+        width="100%" height="630" loading="lazy" style="border: none;"></iframe></section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="crystal.html" class="btn btn-neutral float-left" title="Crystal" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="units.html" class="btn btn-neutral float-right" title="Units" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, spintoolkit-dev.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

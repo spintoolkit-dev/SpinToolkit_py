@@ -33,6 +33,7 @@
 bin
 build
 dump
+tests
 xbuild
 .idea
 .ipynb_checkpoints
@@ -44,3 +45,7 @@ xbuild
 *.dat
 *~
 *pycharm*
+
+# Agent files
+AGENTS.md
+CLAUDE.md

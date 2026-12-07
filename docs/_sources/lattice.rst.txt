@@ -1,65 +1,77 @@
 .. _lattice:
 
-.. automodule:: spintoolkit_py
+====================
+Lattice
+====================
+
+.. automodule:: spintoolkit
     :no-index:
 
-====================
 Class
-====================
+-----
 
-.. autoclass:: spintoolkit_py.lattice
+.. autoclass:: spintoolkit.lattice
     :members:
     :undoc-members:
     :show-inheritance:
-    :exclude-members: __init__, coor2cart, all_bonds_on_lattice
+    :exclude-members: __init__, coor2cart, all_bonds_on_lattice, detect_crystal
 
     .. method:: __init__(self)
 
         Default constructor.
 
-    .. method:: __init__(self, *, basis_a: list[list[float]], pos_sub: list[list[float]], l: list[int])
+    .. method:: __init__(self, *, basis_a: Sequence[Sequence[float]], pos_sub: Sequence[Sequence[float]], basis_A: Sequence[Sequence[int]], verbose: bool = True)
         :no-index:
 
-        Construct an untilted lattice (:math:`\boldsymbol{A}_j \parallel \boldsymbol{a}_j`) from a given basis.
+        Construct a lattice from a given crystal basis :math:`\{\boldsymbol{a}_j\}` and
+        a general superlattice basis :math:`\{\boldsymbol{A}_j\}`, where the cell is the
+        parallelepiped spanned by :math:`\{\boldsymbol{A}_j\}`.
 
-        :param basis_a: Real-space basis vectors :math:`[\boldsymbol{a}_0, \boldsymbol{a}_1, \ldots]`.
+        :param basis_a: Real-space crystal basis vectors :math:`[\boldsymbol{a}_0, \boldsymbol{a}_1, \ldots]`.
         :param pos_sub: List of sublattice coordinates in units of the basis :math:`\boldsymbol{a}_j`.
-        :param l: List of linear dimensions along each basis direction.
+        :param basis_A: Superlattice basis vectors :math:`[\boldsymbol{A}_0, \boldsymbol{A}_1, \ldots]`, where :math:`\boldsymbol{A}_j = \sum_i A_{ij} \boldsymbol{a}_i`.
+        :param verbose: If True, print the lattice info to the console. (Default: ``True``)
 
-    .. method:: __init__(self, *, name: str, l: list[int])
+    .. method:: __init__(self, *, name: str, basis_A: Sequence[Sequence[int]], verbose: bool = True)
         :no-index:
 
-        Construct an untilted lattice (:math:`\boldsymbol{A}_j \parallel \boldsymbol{a}_j`) from a built-in name.
+        Construct a lattice from a built-in name (crystal basis :math:`\{\boldsymbol{a}_j\}` fixed) and
+        a general superlattice basis :math:`\{\boldsymbol{A}_j\}`, where the cell is the
+        parallelepiped spanned by :math:`\{\boldsymbol{A}_j\}`.
 
         :param name: Name of the lattice. Choose from [chain, square, triangular, kagome, honeycomb, cubic, fcc, triangular-stacked, pyrochlore, pyrochlore-16, pyrochlore-111].
-        :param l: List of linear dimensions along each basis direction.
+        :param basis_A: Superlattice basis vectors :math:`[\boldsymbol{A}_0, \boldsymbol{A}_1, \ldots]`, where :math:`\boldsymbol{A}_j = \sum_i A_{ij} \boldsymbol{a}_i`.
+        :param verbose: If True, print the lattice info to the console. (Default: ``True``)
 
-    .. method:: __init__(self, *, filename: str)
+    .. method:: __init__(self, *, filename: str, verbose: bool = True)
         :no-index:
 
-        Construct a general lattice from a user-defined TOML file.
+        Construct a lattice with maximal flexibility by using a toml file.
+        Use this constructor when a parallelepiped-shape cell no longer suffices (e.g., in CGLSW).
 
         :param filename: Name of the toml file.
+        :param verbose: If True, print the lattice info to the console. (Default: ``True``)
 
         .. rubric:: Notes
 
         The TOML file must specify the lattice geometry and sublattice structure with the following fields:
 
         - ``dim`` : Spatial dimension (1, 2, or 3).
-        - ``a0``, ``a1``, ``a2`` : Basis vectors :math:`\boldsymbol{a}_j` as floating-point arrays.
-        - ``A0``, ``A1``, ``A2`` : Superlattice basis vectors :math:`\boldsymbol{A}_j` expressed as integer coefficients of the crystal basis.
+        - ``a0``, ``a1``, ``a2`` : Real-space crystal basis vectors :math:`\boldsymbol{a}_j` as floating-point arrays.
+        - ``A0``, ``A1``, ``A2`` : Superlattice basis vectors :math:`[\boldsymbol{A}_0, \boldsymbol{A}_1, \ldots]`, where :math:`\boldsymbol{A}_j = \sum_i A[j][i] \boldsymbol{a}_i`.
         - ``num_sub`` : Number of sublattices.
         - ``pos_sub0``, ``pos_sub1``, ... : Sublattice coordinates in units of the basis :math:`\boldsymbol{a}_j`.
-        - ``[[sub0]]``, ``[[sub1]]``, ... : Arrays of sublattice sites, where each entry contains a ``site`` field
-          with integer coordinates specifying the position within the superlattice.
-
-        The superlattice basis vectors :math:`\boldsymbol{A}_j` are not required to be parallel to the crystal
-        basis vectors :math:`\boldsymbol{a}_j`, allowing for flexible magnetic unit cell definitions compatible
-        with various ordering wave vectors.
+        - ``cells`` : A list of crystal cells that form the magnetic unit cell.
+          The length of the list must be :math:`|\det \boldsymbol{A}|`.
+          Each element is a list of integer coordinates :math:`[m_0, m_1, \ldots]` for the cell at :math:`\sum_i m_i \boldsymbol{a}_i`.
 
         .. rubric:: Example
 
-        Triangular lattice with 120° ordering (K-point):
+        Triangular lattice with a :math:`\sqrt{3}\times \sqrt{3}` magnetic unit cell.
+
+        When using other constructors, the three sites in the first magnetic unit cell sit inside the parallelogram spanned by :math:`\{\boldsymbol{A}_0, \boldsymbol{A}_1\}`.
+
+        In this example, the three sites form a triangle by design.
 
         .. code-block:: toml
 
@@ -74,22 +86,84 @@ Class
             num_sub = 1
             pos_sub0 = [ 0.0, 0.0 ]
 
-            [[sub0]]
-            site = [ 0, 0 ]
-            [[sub0]]
-            site = [ 1, 0 ]
-            [[sub0]]
-            site = [ 1, 1 ]
+            cells = [
+                [ 0, 0 ],
+                [ 1, 0 ],
+                [ 1, 1 ],
+            ]
 
-    .. method:: coor2cart(self, *, coor: list[int]) -> list[float]
+    .. method:: __init__(self, *, crystal: spintoolkit.Crystal, basis_A: Sequence[Sequence[int]], verbose: bool = True)
+        :no-index:
+
+        Construct a three-dimensional lattice from a crystal (every crystal site becomes a spin site) and
+        a general superlattice basis :math:`\{\boldsymbol{A}_j\}`, where the cell is the
+        parallelepiped spanned by :math:`\{\boldsymbol{A}_j\}`.
+
+        :param crystal: Crystal object, kept as a copy by the lattice.
+        :param basis_A: Superlattice basis vectors :math:`[\boldsymbol{A}_0, \boldsymbol{A}_1, \ldots]`, where :math:`\boldsymbol{A}_j = \sum_i A_{ij} \boldsymbol{a}_i`.
+        :param verbose: If True, print the lattice info to the console. (Default: ``True``)
+
+    .. method:: detect_crystal(self, *, types: Sequence[str] = [], symprec: float = 1e-05, dummy_length: float = 0.0) -> None
+
+        Infer the symmetry of the lattice, and keep the resulting three-dimensional crystal.
+
+        **Note 1:** You don't need to call this function, unless symmetry analysis or propagation of interactions is needed.
+
+        **Note 2:** The detected symmetry could be higher than desired -- use space group to further constrain the symmetry
+        (see the :ref:`symbol <lattice-detect-crystal-symbol>` and :ref:`spacegroup_number <lattice-detect-crystal-number>` overloads).
+
+        :param types: Species label per sublattice. Equal labels are one species, and an empty list gives one unnamed species. (Default: ``[]``)
+        :param symprec: Tolerance for symmetry checks. (Default: ``1.0e-5``)
+        :param dummy_length: Length scale :math:`c` of the orthogonal directions added when ``dim`` < 3
+            (for 1D, the dummy axes will be of length :math:`c` and :math:`2c`).
+            Zero selects the default, ten times the longest basis vector. (Default: ``0.0``)
+
+    .. _lattice-detect-crystal-symbol:
+
+    .. method:: detect_crystal(self, *, symbol: str, setting: str = '', types: Sequence[str] = [], symprec: float = 1e-05, dummy_length: float = 0.0) -> None
+        :no-index:
+
+        Impose a space group on the lattice, given by symbol, and keep the resulting three-dimensional crystal.
+
+        **Note 1:** You don't need to call this function, unless symmetry analysis or propagation of interactions is needed.
+
+        **Note 2:** The symmetry is taken from the space group rather than inferred, which is how a lattice is given less symmetry than its geometry alone would suggest.
+
+        :param symbol: Space group symbol (e.g., "P -1", "F d -3 m").
+        :param setting: Space group setting. (Default: ``""``)
+        :param types: Species label per sublattice. Equal labels are one species, and an empty list gives one unnamed species. (Default: ``[]``)
+        :param symprec: Tolerance for symmetry checks. (Default: ``1.0e-5``)
+        :param dummy_length: Length scale :math:`c` of the orthogonal directions added when ``dim`` < 3
+            (for 1D, the dummy axes will be of length :math:`c` and :math:`2c`).
+            Zero selects the default, ten times the longest basis vector. (Default: ``0.0``)
+
+    .. _lattice-detect-crystal-number:
+
+    .. method:: detect_crystal(self, *, spacegroup_number: int, setting: str = '', types: Sequence[str] = [], symprec: float = 1e-05, dummy_length: float = 0.0) -> None
+        :no-index:
+
+        Impose a space group on the lattice, given by international number, and keep the resulting three-dimensional crystal.
+
+        **Note 1:** You don't need to call this function, unless symmetry analysis or propagation of interactions is needed.
+
+        **Note 2:** The symmetry is taken from the space group rather than inferred, which is how a lattice is given less symmetry than its geometry alone would suggest.
+
+        :param spacegroup_number: International space group number.
+        :param setting: Space group setting. (Default: ``""``)
+        :param types: Species label per sublattice. Equal labels are one species, and an empty list gives one unnamed species. (Default: ``[]``)
+        :param symprec: Tolerance for symmetry checks. (Default: ``1.0e-5``)
+        :param dummy_length: Length scale :math:`c` of the orthogonal directions added when ``dim`` < 3
+            (for 1D, the dummy axes will be of length :math:`c` and :math:`2c`).
+            Zero selects the default, ten times the longest basis vector. (Default: ``0.0``)
+
+    .. method:: coor2cart(self, *, coor: Sequence[int]) -> list[float]
 
         Calculate Cartesian coordinate :math:`[x,y,z]= \sum_i m_i \boldsymbol{a}_i` with given coordinate :math:`m_i`.
 
         :param coor: Coordinate :math:`[m_0, m_1, \ldots]`.
-        :rtype: list[float]
         :return: Cartesian coordinate :math:`[x,y,z]`.
 
-    .. method:: coor2cart(self, *, coor: list[int], sub: int) -> list[float]
+    .. method:: coor2cart(self, *, coor: Sequence[int], sub: int) -> list[float]
         :no-index:
 
         Calculate Cartesian coordinates :math:`[x,y,z]= \sum_i m_i \boldsymbol{a}_i + \vec{d}` with
@@ -97,12 +171,11 @@ Class
 
         :param coor: Coordinate :math:`[m_0, m_1, \ldots]`.
         :param sub: Index of sublattice.
-        :rtype: list[float]
         :return: Cartesian coordinate :math:`[x,y,z]`.
 
-    .. method:: all_bonds_on_lattice(self, *, min_len: float, max_len: float, tol_rel: float) -> list[tuple[float, list[tuple[list[int], list[int]]]]]
+    .. method:: all_bonds_on_lattice(self, *, min_dist: float, max_dist: float, tol_rel: float) -> list[tuple[float, list[tuple[list[int], list[int]]]]]
 
-        Generate a list of bonds with length in range [min_len, max_len] on the lattice.
+        Generate a list of bonds with length in range [min_dist, max_dist] on the lattice.
 
         Each element in the list is <len, bond_list> for a list of bonds of the same length.
 
@@ -112,12 +185,13 @@ Class
 
         .. math::
 
-           \tilde{\boldsymbol{r}}_i - \tilde{\boldsymbol{r}}_j = \sum_n \tilde{r}_{ij}^n \boldsymbol{A}_n.
+           \tilde{\boldsymbol{r}}_j - \tilde{\boldsymbol{r}}_i = \sum_n \tilde{r}_{ij}^n \boldsymbol{A}_n.
 
-        :param min_len: Minimal bond length to be considered.
-        :param max_len: Maximal bond length to be considered.
+        **Note:** "bonds of equal length" is **NOT** the same thing as "a set of symmetry equivalent bonds".
+
+        :param min_dist: Minimal bond length to be considered.
+        :param max_dist: Maximal bond length to be considered.
         :param tol_rel: Tolerance for checking distance.
-        :rtype: list[tuple[float, list[tuple[list[int], list[int]]]]]
         :return: list[<len, list[<[site_i, site_j], :math:`\tilde{\boldsymbol{r}}_{ij}`>]>].
 
     .. method:: all_bonds_on_lattice(self, *, n_neighbors: int, tol_rel: float) -> list[tuple[float, list[tuple[list[int], list[int]]]]]
@@ -133,9 +207,10 @@ Class
 
         .. math::
 
-           \tilde{\boldsymbol{r}}_i - \tilde{\boldsymbol{r}}_j = \sum_n \tilde{r}_{ij}^n \boldsymbol{A}_n.
+           \tilde{\boldsymbol{r}}_j - \tilde{\boldsymbol{r}}_i = \sum_n \tilde{r}_{ij}^n \boldsymbol{A}_n.
 
-        :param n_neighbors: Number of coordination shells (number of neighbors) to extract.
+        **Note:** "bonds of equal length" is **NOT** the same thing as "a set of symmetry equivalent bonds".
+
+        :param n_neighbors: Number of neighbors to extract.
         :param tol_rel: Tolerance for checking distance.
-        :rtype: list[tuple[float, list[tuple[list[int], list[int]]]]]
         :return: list[<len, list[<[site_i, site_j], :math:`\tilde{\boldsymbol{r}}_{ij}`>]>].

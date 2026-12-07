@@ -1,26 +1,27 @@
+
+
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" data-content_root="./">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Class &mdash; SpinToolkit v1.6.2 documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=86f27845" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=08c4138a" />
+  <title>Lattice &mdash; SpinToolkit v1.7.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0a9d345a" />
 
   
-  
-        <script src="_static/jquery.js?v=8dae8fb0"></script>
-        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="_static/documentation_options.js?v=1aec6df3"></script>
-        <script src="_static/doctools.js?v=888ff710"></script>
-        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
-        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f8b929d9"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Class" href="model_spin.html" /> 
+    <link rel="next" title="Model" href="model_spin.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -50,30 +51,40 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Lattice</span></p>
 <ul class="current">
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Class</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#spintoolkit_py.lattice"><code class="docutils literal notranslate"><span class="pre">lattice</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.lattice.__init__"><code class="docutils literal notranslate"><span class="pre">lattice.__init__()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.lattice.coor2cart"><code class="docutils literal notranslate"><span class="pre">lattice.coor2cart()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.lattice.all_bonds_on_lattice"><code class="docutils literal notranslate"><span class="pre">lattice.all_bonds_on_lattice()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.lattice.all_bonds_for_site"><code class="docutils literal notranslate"><span class="pre">lattice.all_bonds_for_site()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.lattice.bond_length_min"><code class="docutils literal notranslate"><span class="pre">lattice.bond_length_min()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.lattice.coor2site"><code class="docutils literal notranslate"><span class="pre">lattice.coor2site()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.lattice.k2superlattice"><code class="docutils literal notranslate"><span class="pre">lattice.k2superlattice()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.lattice.l0"><code class="docutils literal notranslate"><span class="pre">lattice.l0()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.lattice.l1"><code class="docutils literal notranslate"><span class="pre">lattice.l1()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.lattice.l2"><code class="docutils literal notranslate"><span class="pre">lattice.l2()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.lattice.polarization_matrix"><code class="docutils literal notranslate"><span class="pre">lattice.polarization_matrix()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.lattice.q_tilted"><code class="docutils literal notranslate"><span class="pre">lattice.q_tilted()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.lattice.r2superlattice"><code class="docutils literal notranslate"><span class="pre">lattice.r2superlattice()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.lattice.site2coor"><code class="docutils literal notranslate"><span class="pre">lattice.site2coor()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.lattice.total_sites"><code class="docutils literal notranslate"><span class="pre">lattice.total_sites()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.lattice.basis_A"><code class="docutils literal notranslate"><span class="pre">lattice.basis_A</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.lattice.basis_B"><code class="docutils literal notranslate"><span class="pre">lattice.basis_B</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.lattice.basis_a"><code class="docutils literal notranslate"><span class="pre">lattice.basis_a</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.lattice.basis_b"><code class="docutils literal notranslate"><span class="pre">lattice.basis_b</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.lattice.dim"><code class="docutils literal notranslate"><span class="pre">lattice.dim</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.lattice.num_sub"><code class="docutils literal notranslate"><span class="pre">lattice.num_sub</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.lattice.pos_sub"><code class="docutils literal notranslate"><span class="pre">lattice.pos_sub</span></code></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Lattice</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#class">Class</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#spintoolkit.lattice"><code class="docutils literal notranslate"><span class="pre">lattice</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.__init__"><code class="docutils literal notranslate"><span class="pre">lattice.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.detect_crystal"><code class="docutils literal notranslate"><span class="pre">lattice.detect_crystal()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.has_crystal"><code class="docutils literal notranslate"><span class="pre">lattice.has_crystal()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.crystal"><code class="docutils literal notranslate"><span class="pre">lattice.crystal()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.reference_bonds"><code class="docutils literal notranslate"><span class="pre">lattice.reference_bonds()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.all_symmetry_related_bonds"><code class="docutils literal notranslate"><span class="pre">lattice.all_symmetry_related_bonds()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.all_symmetry_related_couplings"><code class="docutils literal notranslate"><span class="pre">lattice.all_symmetry_related_couplings()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.all_symmetry_related_onsite"><code class="docutils literal notranslate"><span class="pre">lattice.all_symmetry_related_onsite()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.q_tilted"><code class="docutils literal notranslate"><span class="pre">lattice.q_tilted()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.total_sites"><code class="docutils literal notranslate"><span class="pre">lattice.total_sites()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.l0"><code class="docutils literal notranslate"><span class="pre">lattice.l0()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.l1"><code class="docutils literal notranslate"><span class="pre">lattice.l1()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.l2"><code class="docutils literal notranslate"><span class="pre">lattice.l2()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.r2superlattice"><code class="docutils literal notranslate"><span class="pre">lattice.r2superlattice()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.coor2site"><code class="docutils literal notranslate"><span class="pre">lattice.coor2site()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.site2coor"><code class="docutils literal notranslate"><span class="pre">lattice.site2coor()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.coor2cart"><code class="docutils literal notranslate"><span class="pre">lattice.coor2cart()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.bond_length_min"><code class="docutils literal notranslate"><span class="pre">lattice.bond_length_min()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.k2superlattice"><code class="docutils literal notranslate"><span class="pre">lattice.k2superlattice()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.polarization_matrix"><code class="docutils literal notranslate"><span class="pre">lattice.polarization_matrix()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.all_bonds_for_site"><code class="docutils literal notranslate"><span class="pre">lattice.all_bonds_for_site()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.all_bonds_on_lattice"><code class="docutils literal notranslate"><span class="pre">lattice.all_bonds_on_lattice()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.basis_a"><code class="docutils literal notranslate"><span class="pre">lattice.basis_a</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.basis_b"><code class="docutils literal notranslate"><span class="pre">lattice.basis_b</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.basis_A"><code class="docutils literal notranslate"><span class="pre">lattice.basis_A</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.basis_B"><code class="docutils literal notranslate"><span class="pre">lattice.basis_B</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.pos_sub"><code class="docutils literal notranslate"><span class="pre">lattice.pos_sub</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.dim"><code class="docutils literal notranslate"><span class="pre">lattice.dim</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.lattice.num_sub"><code class="docutils literal notranslate"><span class="pre">lattice.num_sub</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -81,41 +92,43 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Model</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="model_spin.html">Class</a></li>
-<li class="toctree-l1"><a class="reference internal" href="model_spin.html#functions">Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model_spin.html">Model</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Spin Wave</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="spinwave.html">Classes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="spinwave.html#core-functions">Core Functions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="spinwave.html#extension-functions">Extension Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spinwave.html">Spin Wave</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Classical Monte Carlo</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="mc_classical.html">Classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mc_classical.html">Classical Monte Carlo</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Dynamics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="dynamics.html">Dynamics</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Rotation</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="rotation.html">Class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rotation.html">Rotation</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Crystal</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="crystal.html">Classes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="crystal.html#functions">Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="crystal.html">Crystal</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Visualization</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="visualization.html">Visualization</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Units</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="units.html">Class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="units.html">Units</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Linear Algebra</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="linear_algebra.html">Classes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="linear_algebra.html#allowed-operators">Allowed Operators</a></li>
-<li class="toctree-l1"><a class="reference internal" href="linear_algebra.html#functions">Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear_algebra.html">Linear Algebra</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Miscellaneous Functions</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="miscellaneous.html">Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="miscellaneous.html">Miscellaneous Functions</a></li>
 </ul>
 
         </div>
@@ -132,7 +145,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Class</li>
+      <li class="breadcrumb-item active">Lattice</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/lattice.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -142,30 +155,35 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <p id="lattice">SpinToolkit python documentation</p>
+  <section id="lattice">
+<span id="id1"></span><h1>Lattice<a class="headerlink" href="#lattice" title="Link to this heading"></a></h1>
+<p>SpinToolkit python documentation</p>
 <section id="class">
-<h1>Class<a class="headerlink" href="#class" title="Link to this heading"></a></h1>
+<h2>Class<a class="headerlink" href="#class" title="Link to this heading"></a></h2>
 <dl class="py class">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">spintoolkit_py.</span></span><span class="sig-name descname"><span class="pre">lattice</span></span><a class="headerlink" href="#spintoolkit_py.lattice" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">pybind11_builtins.pybind11_object</span></code></p>
-<p>Finite lattice for large scale simulations, or magnetic unit cell for spin wave calculations.</p>
+<dt class="sig sig-object py" id="spintoolkit.lattice">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spintoolkit.</span></span><span class="sig-name descname"><span class="pre">lattice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spintoolkit.lattice" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Finite lattice for large scale simulations, or magnetic unit cell for spin wave type calculations.</p>
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spintoolkit_py.lattice.__init__" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="spintoolkit.lattice.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spintoolkit.lattice.__init__" title="Link to this definition"></a></dt>
 <dd><p>Default constructor.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">basis_a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pos_sub</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">l</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span></dt>
-<dd><p>Construct an untilted lattice (<span class="math notranslate nohighlight">\(\boldsymbol{A}_j \parallel \boldsymbol{a}_j\)</span>) from a given basis.</p>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">basis_a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pos_sub</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">basis_A</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Construct a lattice from a given crystal basis <span class="math notranslate nohighlight">\(\{\boldsymbol{a}_j\}\)</span> and
+a general superlattice basis <span class="math notranslate nohighlight">\(\{\boldsymbol{A}_j\}\)</span>, where the cell is the
+parallelepiped spanned by <span class="math notranslate nohighlight">\(\{\boldsymbol{A}_j\}\)</span>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>basis_a</strong> – Real-space basis vectors <span class="math notranslate nohighlight">\([\boldsymbol{a}_0, \boldsymbol{a}_1, \ldots]\)</span>.</p></li>
+<li><p><strong>basis_a</strong> – Real-space crystal basis vectors <span class="math notranslate nohighlight">\([\boldsymbol{a}_0, \boldsymbol{a}_1, \ldots]\)</span>.</p></li>
 <li><p><strong>pos_sub</strong> – List of sublattice coordinates in units of the basis <span class="math notranslate nohighlight">\(\boldsymbol{a}_j\)</span>.</p></li>
-<li><p><strong>l</strong> – List of linear dimensions along each basis direction.</p></li>
+<li><p><strong>basis_A</strong> – Superlattice basis vectors <span class="math notranslate nohighlight">\([\boldsymbol{A}_0, \boldsymbol{A}_1, \ldots]\)</span>, where <span class="math notranslate nohighlight">\(\boldsymbol{A}_j = \sum_i A_{ij} \boldsymbol{a}_i\)</span>.</p></li>
+<li><p><strong>verbose</strong> – If True, print the lattice info to the console. (Default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></li>
 </ul>
 </dd>
 </dl>
@@ -173,13 +191,16 @@
 
 <dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">l</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span></dt>
-<dd><p>Construct an untilted lattice (<span class="math notranslate nohighlight">\(\boldsymbol{A}_j \parallel \boldsymbol{a}_j\)</span>) from a built-in name.</p>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">basis_A</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Construct a lattice from a built-in name (crystal basis <span class="math notranslate nohighlight">\(\{\boldsymbol{a}_j\}\)</span> fixed) and
+a general superlattice basis <span class="math notranslate nohighlight">\(\{\boldsymbol{A}_j\}\)</span>, where the cell is the
+parallelepiped spanned by <span class="math notranslate nohighlight">\(\{\boldsymbol{A}_j\}\)</span>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>name</strong> – Name of the lattice. Choose from [chain, square, triangular, kagome, honeycomb, cubic, fcc, triangular-stacked, pyrochlore, pyrochlore-16, pyrochlore-111].</p></li>
-<li><p><strong>l</strong> – List of linear dimensions along each basis direction.</p></li>
+<li><p><strong>basis_A</strong> – Superlattice basis vectors <span class="math notranslate nohighlight">\([\boldsymbol{A}_0, \boldsymbol{A}_1, \ldots]\)</span>, where <span class="math notranslate nohighlight">\(\boldsymbol{A}_j = \sum_i A_{ij} \boldsymbol{a}_i\)</span>.</p></li>
+<li><p><strong>verbose</strong> – If True, print the lattice info to the console. (Default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></li>
 </ul>
 </dd>
 </dl>
@@ -187,29 +208,33 @@
 
 <dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span></dt>
-<dd><p>Construct a general lattice from a user-defined TOML file.</p>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Construct a lattice with maximal flexibility by using a toml file.
+Use this constructor when a parallelepiped-shape cell no longer suffices (e.g., in CGLSW).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>filename</strong> – Name of the toml file.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>filename</strong> – Name of the toml file.</p></li>
+<li><p><strong>verbose</strong> – If True, print the lattice info to the console. (Default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></li>
+</ul>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
 <p>The TOML file must specify the lattice geometry and sublattice structure with the following fields:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">dim</span></code> : Spatial dimension (1, 2, or 3).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">a0</span></code>, <code class="docutils literal notranslate"><span class="pre">a1</span></code>, <code class="docutils literal notranslate"><span class="pre">a2</span></code> : Basis vectors <span class="math notranslate nohighlight">\(\boldsymbol{a}_j\)</span> as floating-point arrays.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">A0</span></code>, <code class="docutils literal notranslate"><span class="pre">A1</span></code>, <code class="docutils literal notranslate"><span class="pre">A2</span></code> : Superlattice basis vectors <span class="math notranslate nohighlight">\(\boldsymbol{A}_j\)</span> expressed as integer coefficients of the crystal basis.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">a0</span></code>, <code class="docutils literal notranslate"><span class="pre">a1</span></code>, <code class="docutils literal notranslate"><span class="pre">a2</span></code> : Real-space crystal basis vectors <span class="math notranslate nohighlight">\(\boldsymbol{a}_j\)</span> as floating-point arrays.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">A0</span></code>, <code class="docutils literal notranslate"><span class="pre">A1</span></code>, <code class="docutils literal notranslate"><span class="pre">A2</span></code> : Superlattice basis vectors <span class="math notranslate nohighlight">\([\boldsymbol{A}_0, \boldsymbol{A}_1, \ldots]\)</span>, where <span class="math notranslate nohighlight">\(\boldsymbol{A}_j = \sum_i A[j][i] \boldsymbol{a}_i\)</span>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">num_sub</span></code> : Number of sublattices.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">pos_sub0</span></code>, <code class="docutils literal notranslate"><span class="pre">pos_sub1</span></code>, … : Sublattice coordinates in units of the basis <span class="math notranslate nohighlight">\(\boldsymbol{a}_j\)</span>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">[[sub0]]</span></code>, <code class="docutils literal notranslate"><span class="pre">[[sub1]]</span></code>, … : Arrays of sublattice sites, where each entry contains a <code class="docutils literal notranslate"><span class="pre">site</span></code> field
-with integer coordinates specifying the position within the superlattice.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cells</span></code> : A list of crystal cells that form the magnetic unit cell.
+The length of the list must be <span class="math notranslate nohighlight">\(|\det \boldsymbol{A}|\)</span>.
+Each element is a list of integer coordinates <span class="math notranslate nohighlight">\([m_0, m_1, \ldots]\)</span> for the cell at <span class="math notranslate nohighlight">\(\sum_i m_i \boldsymbol{a}_i\)</span>.</p></li>
 </ul>
-<p>The superlattice basis vectors <span class="math notranslate nohighlight">\(\boldsymbol{A}_j\)</span> are not required to be parallel to the crystal
-basis vectors <span class="math notranslate nohighlight">\(\boldsymbol{a}_j\)</span>, allowing for flexible magnetic unit cell definitions compatible
-with various ordering wave vectors.</p>
 <p class="rubric">Example</p>
-<p>Triangular lattice with 120° ordering (K-point):</p>
+<p>Triangular lattice with a <span class="math notranslate nohighlight">\(\sqrt{3}\times \sqrt{3}\)</span> magnetic unit cell.</p>
+<p>When using other constructors, the three sites in the first magnetic unit cell sit inside the parallelogram spanned by <span class="math notranslate nohighlight">\(\{\boldsymbol{A}_0, \boldsymbol{A}_1\}\)</span>.</p>
+<p>In this example, the three sites form a triangle by design.</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">dim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
 
 <span class="n">a0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">]</span>
@@ -221,139 +246,275 @@ with various ordering wave vectors.</p>
 <span class="n">num_sub</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
 <span class="n">pos_sub0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">]</span>
 
-<span class="k">[[sub0]]</span>
-<span class="n">site</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">]</span>
-<span class="k">[[sub0]]</span>
-<span class="n">site</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">]</span>
-<span class="k">[[sub0]]</span>
-<span class="n">site</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">]</span>
+<span class="n">cells</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">[</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">],</span>
+<span class="w">    </span><span class="p">[</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">],</span>
+<span class="w">    </span><span class="p">[</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">],</span>
+<span class="p">]</span>
 </pre></div>
 </div>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice.coor2cart">
-<span class="sig-name descname"><span class="pre">coor2cart</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit_py.lattice.coor2cart" title="Link to this definition"></a></dt>
-<dd><p>Calculate Cartesian coordinate <span class="math notranslate nohighlight">\([x,y,z]= \sum_i m_i \boldsymbol{a}_i\)</span> with given coordinate <span class="math notranslate nohighlight">\(m_i\)</span>.</p>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">crystal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="crystal.html#spintoolkit.Crystal" title="spintoolkit.Crystal"><span class="pre">spintoolkit.Crystal</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">basis_A</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Construct a three-dimensional lattice from a crystal (every crystal site becomes a spin site) and
+a general superlattice basis <span class="math notranslate nohighlight">\(\{\boldsymbol{A}_j\}\)</span>, where the cell is the
+parallelepiped spanned by <span class="math notranslate nohighlight">\(\{\boldsymbol{A}_j\}\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>crystal</strong> – Crystal object, kept as a copy by the lattice.</p></li>
+<li><p><strong>basis_A</strong> – Superlattice basis vectors <span class="math notranslate nohighlight">\([\boldsymbol{A}_0, \boldsymbol{A}_1, \ldots]\)</span>, where <span class="math notranslate nohighlight">\(\boldsymbol{A}_j = \sum_i A_{ij} \boldsymbol{a}_i\)</span>.</p></li>
+<li><p><strong>verbose</strong> – If True, print the lattice info to the console. (Default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.lattice.detect_crystal">
+<span class="sig-name descname"><span class="pre">detect_crystal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">types</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">symprec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dummy_length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.lattice.detect_crystal" title="Link to this definition"></a></dt>
+<dd><p>Infer the symmetry of the lattice, and keep the resulting three-dimensional crystal.</p>
+<p><strong>Note 1:</strong> You don’t need to call this function, unless symmetry analysis or propagation of interactions is needed.</p>
+<p><strong>Note 2:</strong> The detected symmetry could be higher than desired – use space group to further constrain the symmetry
+(see the <a class="reference internal" href="#lattice-detect-crystal-symbol"><span class="std std-ref">symbol</span></a> and <a class="reference internal" href="#lattice-detect-crystal-number"><span class="std std-ref">spacegroup_number</span></a> overloads).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>types</strong> – Species label per sublattice. Equal labels are one species, and an empty list gives one unnamed species. (Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code>)</p></li>
+<li><p><strong>symprec</strong> – Tolerance for symmetry checks. (Default: <code class="docutils literal notranslate"><span class="pre">1.0e-5</span></code>)</p></li>
+<li><p><strong>dummy_length</strong> – Length scale <span class="math notranslate nohighlight">\(c\)</span> of the orthogonal directions added when <code class="docutils literal notranslate"><span class="pre">dim</span></code> &lt; 3
+(for 1D, the dummy axes will be of length <span class="math notranslate nohighlight">\(c\)</span> and <span class="math notranslate nohighlight">\(2c\)</span>).
+Zero selects the default, ten times the longest basis vector. (Default: <code class="docutils literal notranslate"><span class="pre">0.0</span></code>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method" id="lattice-detect-crystal-symbol">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">detect_crystal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">symbol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">setting</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">types</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">symprec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dummy_length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span></dt>
+<dd><p>Impose a space group on the lattice, given by symbol, and keep the resulting three-dimensional crystal.</p>
+<p><strong>Note 1:</strong> You don’t need to call this function, unless symmetry analysis or propagation of interactions is needed.</p>
+<p><strong>Note 2:</strong> The symmetry is taken from the space group rather than inferred, which is how a lattice is given less symmetry than its geometry alone would suggest.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>symbol</strong> – Space group symbol (e.g., “P -1”, “F d -3 m”).</p></li>
+<li><p><strong>setting</strong> – Space group setting. (Default: <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>)</p></li>
+<li><p><strong>types</strong> – Species label per sublattice. Equal labels are one species, and an empty list gives one unnamed species. (Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code>)</p></li>
+<li><p><strong>symprec</strong> – Tolerance for symmetry checks. (Default: <code class="docutils literal notranslate"><span class="pre">1.0e-5</span></code>)</p></li>
+<li><p><strong>dummy_length</strong> – Length scale <span class="math notranslate nohighlight">\(c\)</span> of the orthogonal directions added when <code class="docutils literal notranslate"><span class="pre">dim</span></code> &lt; 3
+(for 1D, the dummy axes will be of length <span class="math notranslate nohighlight">\(c\)</span> and <span class="math notranslate nohighlight">\(2c\)</span>).
+Zero selects the default, ten times the longest basis vector. (Default: <code class="docutils literal notranslate"><span class="pre">0.0</span></code>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method" id="lattice-detect-crystal-number">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">detect_crystal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">spacegroup_number</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">setting</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">types</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">symprec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dummy_length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span></dt>
+<dd><p>Impose a space group on the lattice, given by international number, and keep the resulting three-dimensional crystal.</p>
+<p><strong>Note 1:</strong> You don’t need to call this function, unless symmetry analysis or propagation of interactions is needed.</p>
+<p><strong>Note 2:</strong> The symmetry is taken from the space group rather than inferred, which is how a lattice is given less symmetry than its geometry alone would suggest.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>spacegroup_number</strong> – International space group number.</p></li>
+<li><p><strong>setting</strong> – Space group setting. (Default: <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>)</p></li>
+<li><p><strong>types</strong> – Species label per sublattice. Equal labels are one species, and an empty list gives one unnamed species. (Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code>)</p></li>
+<li><p><strong>symprec</strong> – Tolerance for symmetry checks. (Default: <code class="docutils literal notranslate"><span class="pre">1.0e-5</span></code>)</p></li>
+<li><p><strong>dummy_length</strong> – Length scale <span class="math notranslate nohighlight">\(c\)</span> of the orthogonal directions added when <code class="docutils literal notranslate"><span class="pre">dim</span></code> &lt; 3
+(for 1D, the dummy axes will be of length <span class="math notranslate nohighlight">\(c\)</span> and <span class="math notranslate nohighlight">\(2c\)</span>).
+Zero selects the default, ten times the longest basis vector. (Default: <code class="docutils literal notranslate"><span class="pre">0.0</span></code>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.lattice.has_crystal">
+<span class="sig-name descname"><span class="pre">has_crystal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#spintoolkit.lattice.has_crystal" title="Link to this definition"></a></dt>
+<dd><p>Return true if a crystal has been attached to the lattice.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True if the lattice carries a crystal.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.lattice.crystal">
+<span class="sig-name descname"><span class="pre">crystal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="crystal.html#spintoolkit.Crystal" title="spintoolkit.Crystal"><span class="pre">spintoolkit.Crystal</span></a></span></span><a class="headerlink" href="#spintoolkit.lattice.crystal" title="Link to this definition"></a></dt>
+<dd><p>Return the attached crystal (raises if there is none).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The crystal attached to the lattice.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.lattice.reference_bonds">
+<span class="sig-name descname"><span class="pre">reference_bonds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="crystal.html#spintoolkit.Bond" title="spintoolkit.Bond"><span class="pre">spintoolkit.Bond</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit.lattice.reference_bonds" title="Link to this definition"></a></dt>
+<dd><p>Return one bond (including self-bonds) for each symmetry equivalence class of the lattice, up to distance <code class="docutils literal notranslate"><span class="pre">max_dist</span></code>.</p>
+<p><strong>Note:</strong> All returned bonds use <strong>the attached crystal’s</strong> site indices and cell translations.
+To compare indexing, plot the lattice and its crystal with
+<a class="reference internal" href="visualization.html#spintoolkit.vis.plot_lattice" title="spintoolkit.vis.plot_lattice"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_lattice()</span></code></a> and <a class="reference internal" href="visualization.html#spintoolkit.vis.plot_crystal" title="spintoolkit.vis.plot_crystal"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_crystal()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>max_dist</strong> – Maximal bond distance to be considered.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A list of reference bonds.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.lattice.all_symmetry_related_bonds">
+<span class="sig-name descname"><span class="pre">all_symmetry_related_bonds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">bond_ref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="crystal.html#spintoolkit.Bond" title="spintoolkit.Bond"><span class="pre">spintoolkit.Bond</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit.lattice.all_symmetry_related_bonds" title="Link to this definition"></a></dt>
+<dd><p>Return every bond <strong>of the lattice</strong> that is symmetry-equivalent to a reference bond <strong>on the attached crystal</strong>.</p>
+<p><strong>Note:</strong> To compare indexing, plot the lattice and its crystal with
+<a class="reference internal" href="visualization.html#spintoolkit.vis.plot_lattice" title="spintoolkit.vis.plot_lattice"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_lattice()</span></code></a> and <a class="reference internal" href="visualization.html#spintoolkit.vis.plot_crystal" title="spintoolkit.vis.plot_crystal"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_crystal()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>bond_ref</strong> – The reference bond <strong>on the attached crystal</strong> (see <a class="reference internal" href="#spintoolkit.lattice.reference_bonds" title="spintoolkit.lattice.reference_bonds"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reference_bonds()</span></code></a>).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[&lt;[site_i, site_j], <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{r}}_{ij}\)</span>&gt;],
+with <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{r}}_{ij}\)</span> in units of the superlattice basis.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.lattice.all_symmetry_related_couplings">
+<span class="sig-name descname"><span class="pre">all_symmetry_related_couplings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">bond_ref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="crystal.html#spintoolkit.Bond" title="spintoolkit.Bond"><span class="pre">spintoolkit.Bond</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">J_ref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.Mat3" title="spintoolkit.Mat3"><span class="pre">spintoolkit.Mat3</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="linear_algebra.html#spintoolkit.Mat3" title="spintoolkit.Mat3"><span class="pre">spintoolkit.Mat3</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit.lattice.all_symmetry_related_couplings" title="Link to this definition"></a></dt>
+<dd><p>Return every bond <strong>of the lattice</strong> that is symmetry-equivalent to a reference bond <strong>on the attached crystal</strong>, with the coupling each carries.</p>
+<p><strong>Note:</strong> To compare indexing, plot the lattice and its crystal with
+<a class="reference internal" href="visualization.html#spintoolkit.vis.plot_lattice" title="spintoolkit.vis.plot_lattice"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_lattice()</span></code></a> and <a class="reference internal" href="visualization.html#spintoolkit.vis.plot_crystal" title="spintoolkit.vis.plot_crystal"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_crystal()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bond_ref</strong> – The reference bond <strong>on the attached crystal</strong> (see <a class="reference internal" href="#spintoolkit.lattice.reference_bonds" title="spintoolkit.lattice.reference_bonds"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reference_bonds()</span></code></a>).</p></li>
+<li><p><strong>J_ref</strong> – The symmetry-allowed coupling matrix on the reference bond
+(see <a class="reference internal" href="crystal.html#spintoolkit.Crystal.print_bond" title="spintoolkit.Crystal.print_bond"><code class="xref py py-meth docutils literal notranslate"><span class="pre">print_bond()</span></code></a>).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[&lt;[site_i, site_j], <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{r}}_{ij}\)</span>, J&gt;],
+with <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{r}}_{ij}\)</span> in units of the superlattice basis.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.lattice.all_symmetry_related_onsite">
+<span class="sig-name descname"><span class="pre">all_symmetry_related_onsite</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">bond_ref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="crystal.html#spintoolkit.Bond" title="spintoolkit.Bond"><span class="pre">spintoolkit.Bond</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">A_ref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.Mat3" title="spintoolkit.Mat3"><span class="pre">spintoolkit.Mat3</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="linear_algebra.html#spintoolkit.Mat3" title="spintoolkit.Mat3"><span class="pre">spintoolkit.Mat3</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit.lattice.all_symmetry_related_onsite" title="Link to this definition"></a></dt>
+<dd><p>Return every site <strong>of the lattice</strong> that is symmetry-equivalent to the site represented by a reference self-bond <strong>on the attached crystal</strong>, with the on-site matrix each carries.</p>
+<p><strong>Note:</strong> To compare indexing, plot the lattice and its crystal with
+<a class="reference internal" href="visualization.html#spintoolkit.vis.plot_lattice" title="spintoolkit.vis.plot_lattice"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_lattice()</span></code></a> and <a class="reference internal" href="visualization.html#spintoolkit.vis.plot_crystal" title="spintoolkit.vis.plot_crystal"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_crystal()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bond_ref</strong> – The reference self-bond <code class="docutils literal notranslate"><span class="pre">Bond(i,</span> <span class="pre">i,</span> <span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">0])</span></code> <strong>on the attached crystal</strong>
+(see <a class="reference internal" href="#spintoolkit.lattice.reference_bonds" title="spintoolkit.lattice.reference_bonds"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reference_bonds()</span></code></a>).</p></li>
+<li><p><strong>A_ref</strong> – The symmetry-allowed matrix on the reference self-bond
+(see <a class="reference internal" href="crystal.html#spintoolkit.Crystal.print_bond" title="spintoolkit.Crystal.print_bond"><code class="xref py py-meth docutils literal notranslate"><span class="pre">print_bond()</span></code></a>).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[&lt;site, A&gt;].</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.lattice.q_tilted">
+<span class="sig-name descname"><span class="pre">q_tilted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#spintoolkit.lattice.q_tilted" title="Link to this definition"></a></dt>
+<dd><p>Return true if any direction tilted.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True if the superlattice basis <span class="math notranslate nohighlight">\(A\)</span> is not a diagonal matrix.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.lattice.total_sites">
+<span class="sig-name descname"><span class="pre">total_sites</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#spintoolkit.lattice.total_sites" title="Link to this definition"></a></dt>
+<dd><p>Total number of sites on the lattice (L).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Total number of sites on the lattice (L).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.lattice.l0">
+<span class="sig-name descname"><span class="pre">l0</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#spintoolkit.lattice.l0" title="Link to this definition"></a></dt>
+<dd><p>Linear size along <span class="math notranslate nohighlight">\(\boldsymbol{a}_0\)</span> direction for untilted lattice.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Linear size <span class="math notranslate nohighlight">\(l_0\)</span>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.lattice.l1">
+<span class="sig-name descname"><span class="pre">l1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#spintoolkit.lattice.l1" title="Link to this definition"></a></dt>
+<dd><p>Linear size along <span class="math notranslate nohighlight">\(\boldsymbol{a}_1\)</span> direction for untilted lattice.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Linear size <span class="math notranslate nohighlight">\(l_1\)</span>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.lattice.l2">
+<span class="sig-name descname"><span class="pre">l2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#spintoolkit.lattice.l2" title="Link to this definition"></a></dt>
+<dd><p>Linear size along <span class="math notranslate nohighlight">\(\boldsymbol{a}_2\)</span> direction for untilted lattice.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Linear size <span class="math notranslate nohighlight">\(l_2\)</span>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.lattice.r2superlattice">
+<span class="sig-name descname"><span class="pre">r2superlattice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">coor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit.lattice.r2superlattice" title="Link to this definition"></a></dt>
+<dd><p>Decompose a real-space coordinate onto the superlattice.</p>
+<p>Given coordinate <span class="math notranslate nohighlight">\([m_0, m_1, ...]\)</span>, decompose as</p>
+<div class="math notranslate nohighlight">
+\[\sum_i m_i \boldsymbol{a}_i =  \tilde{\boldsymbol{r}} + \sum_i m_i^0 \boldsymbol{a}_i,\]</div>
+<p>where</p>
+<div class="math notranslate nohighlight">
+\[\tilde{\boldsymbol{r}} \equiv \sum_i \tilde{r}_i \boldsymbol{A}_i,\quad \tilde{r}_i \in \text{Integers}\]</div>
+<p>and <span class="math notranslate nohighlight">\(\{m_i^0\}\)</span> is the representative coordinate in the 0-th magnetic unit cell.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>coor</strong> – Coordinate <span class="math notranslate nohighlight">\([m_0, m_1, \ldots]\)</span>.</p>
 </dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>list[float]</p>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Cartesian coordinate <span class="math notranslate nohighlight">\([x,y,z]\)</span>.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">coor2cart</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sub</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span></dt>
-<dd><p>Calculate Cartesian coordinates <span class="math notranslate nohighlight">\([x,y,z]= \sum_i m_i \boldsymbol{a}_i + \vec{d}\)</span> with
-given coordinate <span class="math notranslate nohighlight">\(m_i\)</span> and sublattice index (<span class="math notranslate nohighlight">\(\vec{d}\)</span> accounts for the displacement of the sublattice).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>coor</strong> – Coordinate <span class="math notranslate nohighlight">\([m_0, m_1, \ldots]\)</span>.</p></li>
-<li><p><strong>sub</strong> – Index of sublattice.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>list[float]</p>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Cartesian coordinate <span class="math notranslate nohighlight">\([x,y,z]\)</span>.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice.all_bonds_on_lattice">
-<span class="sig-name descname"><span class="pre">all_bonds_on_lattice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_len</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_len</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol_rel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit_py.lattice.all_bonds_on_lattice" title="Link to this definition"></a></dt>
-<dd><p>Generate a list of bonds with length in range [min_len, max_len] on the lattice.</p>
-<p>Each element in the list is &lt;len, bond_list&gt; for a list of bonds of the same length.</p>
-<p>Each element in bond_list is &lt;[site_i, site_j], <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{r}}_{ij}\)</span>&gt;.</p>
-<p><span class="math notranslate nohighlight">\(\tilde{\boldsymbol{r}}_{ij}\)</span> is the difference of superlattice coordinates:</p>
-<div class="math notranslate nohighlight">
-\[\tilde{\boldsymbol{r}}_i - \tilde{\boldsymbol{r}}_j = \sum_n \tilde{r}_{ij}^n \boldsymbol{A}_n.\]</div>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>min_len</strong> – Minimal bond length to be considered.</p></li>
-<li><p><strong>max_len</strong> – Maximal bond length to be considered.</p></li>
-<li><p><strong>tol_rel</strong> – Tolerance for checking distance.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>list[tuple[float, list[tuple[list[int], list[int]]]]]</p>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list[&lt;len, list[&lt;[site_i, site_j], <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{r}}_{ij}\)</span>&gt;]&gt;].</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">all_bonds_on_lattice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_neighbors</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol_rel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span></dt>
-<dd><p>Generate a list of bonds up to a certain number of neighbors on the lattice.</p>
-<p>Each element in the list is &lt;len, bond_list&gt; for a list of bonds of the same length.</p>
-<p>Each element in bond_list is &lt;[site_i, site_j], <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{r}}_{ij}\)</span>&gt;.</p>
-<p><span class="math notranslate nohighlight">\(\tilde{\boldsymbol{r}}_{ij}\)</span> is the difference of superlattice coordinates:</p>
-<div class="math notranslate nohighlight">
-\[\tilde{\boldsymbol{r}}_i - \tilde{\boldsymbol{r}}_j = \sum_n \tilde{r}_{ij}^n \boldsymbol{A}_n.\]</div>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>n_neighbors</strong> – Number of coordination shells (number of neighbors) to extract.</p></li>
-<li><p><strong>tol_rel</strong> – Tolerance for checking distance.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>list[tuple[float, list[tuple[list[int], list[int]]]]]</p>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list[&lt;len, list[&lt;[site_i, site_j], <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{r}}_{ij}\)</span>&gt;]&gt;].</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice.all_bonds_for_site">
-<span class="sig-name descname"><span class="pre">all_bonds_for_site</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.lattice" title="spintoolkit_py.lattice"><span class="pre">spintoolkit_py.lattice</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sub</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_len</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_len</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol_rel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit_py.lattice.all_bonds_for_site" title="Link to this definition"></a></dt>
-<dd><p>Return a list of &lt;len, &lt;sub’, <span class="math notranslate nohighlight">\(m_0^\prime\)</span>, <span class="math notranslate nohighlight">\(m_1^\prime\)</span>, …]&gt;&gt;
-that start from a given sublattice, where the starting sublattice (sub)
-is at the 0th unit cell, and the target sublattice (sub’) is at
-<span class="math notranslate nohighlight">\(\sum_i m_i^\prime \boldsymbol{a}_i\)</span>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>sub</strong> – Sublattice index of the starting site.</p></li>
-<li><p><strong>min_len</strong> – Minimal bond length to be considered.</p></li>
-<li><p><strong>max_len</strong> – Maximal bond length to be considered.</p></li>
-<li><p><strong>tol_rel</strong> – Tolerance for checking distance.</p></li>
-</ul>
-</dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>list of &lt;len, &lt;sub’, <span class="math notranslate nohighlight">\(m_0^\prime\)</span>, <span class="math notranslate nohighlight">\(m_1^\prime\)</span>, …]&gt;&gt;.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list[tuple[float, tuple[int, list[int]]]]</p>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>coor0</strong> (<em>list[int]</em>) – Coordinate <span class="math notranslate nohighlight">\([m_0^0, m_1^0, \ldots]\)</span>.</p></li>
+<li><p><strong>rtilde</strong> (<em>list[int]</em>) – Superlattice index <span class="math notranslate nohighlight">\([\tilde{r}_0, \tilde{r}_1, \ldots]\)</span>.</p></li>
+</ul>
+</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice.bond_length_min">
-<span class="sig-name descname"><span class="pre">bond_length_min</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.lattice" title="spintoolkit_py.lattice"><span class="pre">spintoolkit_py.lattice</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#spintoolkit_py.lattice.bond_length_min" title="Link to this definition"></a></dt>
-<dd><p>Returns the length of the shortest bond.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice.coor2site">
-<span class="sig-name descname"><span class="pre">coor2site</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.lattice" title="spintoolkit_py.lattice"><span class="pre">spintoolkit_py.lattice</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sub</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#spintoolkit_py.lattice.coor2site" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="spintoolkit.lattice.coor2site">
+<span class="sig-name descname"><span class="pre">coor2site</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">coor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sub</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#spintoolkit.lattice.coor2site" title="Link to this definition"></a></dt>
 <dd><p>Calculate site index with given coordinate <span class="math notranslate nohighlight">\(m_i\)</span> and sublattice index.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -365,15 +526,68 @@ is at the 0th unit cell, and the target sublattice (sub’) is at
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Index of site.</p>
 </dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>int</p>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.lattice.site2coor">
+<span class="sig-name descname"><span class="pre">site2coor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">site</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit.lattice.site2coor" title="Link to this definition"></a></dt>
+<dd><p>Calculate coordinate <span class="math notranslate nohighlight">\(m_i\)</span> and sublattice index with given site index.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>site</strong> – Index of site.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>coor</strong> (<em>list[int]</em>) – Coordinate <span class="math notranslate nohighlight">\([m_0, m_1, \ldots]\)</span> of site.</p></li>
+<li><p><strong>sub</strong> (<em>int</em>) – Index of sublattice.</p></li>
+</ul>
+</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice.k2superlattice">
-<span class="sig-name descname"><span class="pre">k2superlattice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.lattice" title="spintoolkit_py.lattice"><span class="pre">spintoolkit_py.lattice</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit_py.lattice.k2superlattice" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="spintoolkit.lattice.coor2cart">
+<span class="sig-name descname"><span class="pre">coor2cart</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">coor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit.lattice.coor2cart" title="Link to this definition"></a></dt>
+<dd><p>Calculate Cartesian coordinate <span class="math notranslate nohighlight">\([x,y,z]= \sum_i m_i \boldsymbol{a}_i\)</span> with given coordinate <span class="math notranslate nohighlight">\(m_i\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>coor</strong> – Coordinate <span class="math notranslate nohighlight">\([m_0, m_1, \ldots]\)</span>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Cartesian coordinate <span class="math notranslate nohighlight">\([x,y,z]\)</span>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">coor2cart</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">coor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sub</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span></dt>
+<dd><p>Calculate Cartesian coordinates <span class="math notranslate nohighlight">\([x,y,z]= \sum_i m_i \boldsymbol{a}_i + \vec{d}\)</span> with
+given coordinate <span class="math notranslate nohighlight">\(m_i\)</span> and sublattice index (<span class="math notranslate nohighlight">\(\vec{d}\)</span> accounts for the displacement of the sublattice).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>coor</strong> – Coordinate <span class="math notranslate nohighlight">\([m_0, m_1, \ldots]\)</span>.</p></li>
+<li><p><strong>sub</strong> – Index of sublattice.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Cartesian coordinate <span class="math notranslate nohighlight">\([x,y,z]\)</span>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.lattice.bond_length_min">
+<span class="sig-name descname"><span class="pre">bond_length_min</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#spintoolkit.lattice.bond_length_min" title="Link to this definition"></a></dt>
+<dd><p>Return the length of the shortest bond.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.lattice.k2superlattice">
+<span class="sig-name descname"><span class="pre">k2superlattice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit.lattice.k2superlattice" title="Link to this definition"></a></dt>
 <dd><p>Decompose a k-vector onto the superlattice.</p>
 <div class="math notranslate nohighlight">
 \[\boldsymbol{k} = \boldsymbol{K} + \tilde{\boldsymbol{k}},\]</div>
@@ -400,50 +614,8 @@ is at the 0th unit cell, and the target sublattice (sub’) is at
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice.l0">
-<span class="sig-name descname"><span class="pre">l0</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.lattice" title="spintoolkit_py.lattice"><span class="pre">spintoolkit_py.lattice</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#spintoolkit_py.lattice.l0" title="Link to this definition"></a></dt>
-<dd><p>Linear size along <span class="math notranslate nohighlight">\(\boldsymbol{a}_0\)</span> direction for untilted lattice.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Linear size l0.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>int</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice.l1">
-<span class="sig-name descname"><span class="pre">l1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.lattice" title="spintoolkit_py.lattice"><span class="pre">spintoolkit_py.lattice</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#spintoolkit_py.lattice.l1" title="Link to this definition"></a></dt>
-<dd><p>Linear size along <span class="math notranslate nohighlight">\(\boldsymbol{a}_1\)</span> direction for untilted lattice.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Linear size l1.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>int</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice.l2">
-<span class="sig-name descname"><span class="pre">l2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.lattice" title="spintoolkit_py.lattice"><span class="pre">spintoolkit_py.lattice</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#spintoolkit_py.lattice.l2" title="Link to this definition"></a></dt>
-<dd><p>Linear size along <span class="math notranslate nohighlight">\(\boldsymbol{a}_2\)</span> direction for untilted lattice.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Linear size l2.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>int</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice.polarization_matrix">
-<span class="sig-name descname"><span class="pre">polarization_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.lattice" title="spintoolkit_py.lattice"><span class="pre">spintoolkit_py.lattice</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="linear_algebra.html#spintoolkit_py.Mat3" title="spintoolkit_py.Mat3"><span class="pre">spintoolkit_py.Mat3</span></a></span></span><a class="headerlink" href="#spintoolkit_py.lattice.polarization_matrix" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="spintoolkit.lattice.polarization_matrix">
+<span class="sig-name descname"><span class="pre">polarization_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="linear_algebra.html#spintoolkit.Mat3" title="spintoolkit.Mat3"><span class="pre">spintoolkit.Mat3</span></a></span></span><a class="headerlink" href="#spintoolkit.lattice.polarization_matrix" title="Link to this definition"></a></dt>
 <dd><p>Return the polarization matrix <span class="math notranslate nohighlight">\((\delta^{\mu \nu} - \hat{k}^\mu \hat{k}^\nu)\)</span>, where <span class="math notranslate nohighlight">\(\mu, \nu = \{x, y, z\}\)</span> (only support dim=3 at the moment).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -453,127 +625,127 @@ is at the 0th unit cell, and the target sublattice (sub’) is at
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice.q_tilted">
-<span class="sig-name descname"><span class="pre">q_tilted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.lattice" title="spintoolkit_py.lattice"><span class="pre">spintoolkit_py.lattice</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#spintoolkit_py.lattice.q_tilted" title="Link to this definition"></a></dt>
-<dd><p>Return true if any direction tilted.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True if the superlattice basis <span class="math notranslate nohighlight">\(A\)</span> is not a diagonal matrix.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>bool</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice.r2superlattice">
-<span class="sig-name descname"><span class="pre">r2superlattice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.lattice" title="spintoolkit_py.lattice"><span class="pre">spintoolkit_py.lattice</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit_py.lattice.r2superlattice" title="Link to this definition"></a></dt>
-<dd><p>Decompose a real-space coordinate onto the superlattice.</p>
-<p>Given coordinate <span class="math notranslate nohighlight">\((m_0, m_1, ...)\)</span>, decompose as</p>
-<div class="math notranslate nohighlight">
-\[\sum_i m_i \boldsymbol{a}_i =  \tilde{\boldsymbol{r}} + \sum_i m_i^0 \boldsymbol{a}_i,\]</div>
-<p>where</p>
-<div class="math notranslate nohighlight">
-\[\tilde{\boldsymbol{r}} \equiv \sum_i \tilde{r}_i \boldsymbol{A}_i,\quad \tilde{r}_i \in \text{Integers}\]</div>
-<p>and <span class="math notranslate nohighlight">\(m_i^0\)</span> is located in the 1st supercell.</p>
+<dt class="sig sig-object py" id="spintoolkit.lattice.all_bonds_for_site">
+<span class="sig-name descname"><span class="pre">all_bonds_for_site</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">sub</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol_rel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit.lattice.all_bonds_for_site" title="Link to this definition"></a></dt>
+<dd><p>Return a list of &lt;len, &lt;sub’, <span class="math notranslate nohighlight">\(m_0^\prime\)</span>, <span class="math notranslate nohighlight">\(m_1^\prime\)</span>, …]&gt;&gt;
+that start from a given sublattice, where the starting sublattice (sub)
+is at the crystal cell at the origin, and the target sublattice (sub’) is at
+<span class="math notranslate nohighlight">\(\sum_i m_i^\prime \boldsymbol{a}_i\)</span>.</p>
+<p><strong>Note:</strong> “bonds of equal length” is <strong>NOT</strong> the same thing as “a set of symmetry equivalent bonds”.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>coor</strong> – Coordinate <span class="math notranslate nohighlight">\([m_0, m_1, \ldots]\)</span>.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sub</strong> – Sublattice index of the starting site.</p></li>
+<li><p><strong>min_dist</strong> – Minimal bond length to be considered.</p></li>
+<li><p><strong>max_dist</strong> – Maximal bond length to be considered.</p></li>
+<li><p><strong>tol_rel</strong> – Tolerance for checking distance.</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><ul class="simple">
-<li><p><strong>coor0</strong> (<em>list[int]</em>) – Coordinate <span class="math notranslate nohighlight">\([m_0^0, m_1^0, \ldots]\)</span>.</p></li>
-<li><p><strong>rtilde</strong> (<em>list[int]</em>) – Superlattice index <span class="math notranslate nohighlight">\([\tilde{r}_0, \tilde{r}_1, \ldots]\)</span>.</p></li>
-</ul>
-</p>
+<dd class="field-even"><p>list of &lt;len, &lt;sub’, <span class="math notranslate nohighlight">\(m_0^\prime\)</span>, <span class="math notranslate nohighlight">\(m_1^\prime\)</span>, …]&gt;&gt;.</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice.site2coor">
-<span class="sig-name descname"><span class="pre">site2coor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.lattice" title="spintoolkit_py.lattice"><span class="pre">spintoolkit_py.lattice</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">site</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit_py.lattice.site2coor" title="Link to this definition"></a></dt>
-<dd><p>Calculate coordinate <span class="math notranslate nohighlight">\(m_i\)</span> and sublattice index with given site index.</p>
+<dt class="sig sig-object py" id="spintoolkit.lattice.all_bonds_on_lattice">
+<span class="sig-name descname"><span class="pre">all_bonds_on_lattice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol_rel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit.lattice.all_bonds_on_lattice" title="Link to this definition"></a></dt>
+<dd><p>Generate a list of bonds with length in range [min_dist, max_dist] on the lattice.</p>
+<p>Each element in the list is &lt;len, bond_list&gt; for a list of bonds of the same length.</p>
+<p>Each element in bond_list is &lt;[site_i, site_j], <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{r}}_{ij}\)</span>&gt;.</p>
+<p><span class="math notranslate nohighlight">\(\tilde{\boldsymbol{r}}_{ij}\)</span> is the difference of superlattice coordinates:</p>
+<div class="math notranslate nohighlight">
+\[\tilde{\boldsymbol{r}}_j - \tilde{\boldsymbol{r}}_i = \sum_n \tilde{r}_{ij}^n \boldsymbol{A}_n.\]</div>
+<p><strong>Note:</strong> “bonds of equal length” is <strong>NOT</strong> the same thing as “a set of symmetry equivalent bonds”.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>site</strong> – Index of site.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>min_dist</strong> – Minimal bond length to be considered.</p></li>
+<li><p><strong>max_dist</strong> – Maximal bond length to be considered.</p></li>
+<li><p><strong>tol_rel</strong> – Tolerance for checking distance.</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><ul class="simple">
-<li><p><strong>coor</strong> (<em>list[int]</em>) – Coordinate <span class="math notranslate nohighlight">\([m_0, m_1, \ldots]\)</span> of site.</p></li>
-<li><p><strong>sub</strong> (<em>int</em>) – Index of sublattice.</p></li>
-</ul>
-</p>
+<dd class="field-even"><p>list[&lt;len, list[&lt;[site_i, site_j], <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{r}}_{ij}\)</span>&gt;]&gt;].</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice.total_sites">
-<span class="sig-name descname"><span class="pre">total_sites</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.lattice" title="spintoolkit_py.lattice"><span class="pre">spintoolkit_py.lattice</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#spintoolkit_py.lattice.total_sites" title="Link to this definition"></a></dt>
-<dd><p>Total number of lattice sites (L) in the magnetic unit cell.</p>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">all_bonds_on_lattice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_neighbors</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol_rel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span></dt>
+<dd><p>Generate a list of bonds up to a certain number of neighbors on the lattice.</p>
+<p>Each element in the list is &lt;len, bond_list&gt; for a list of bonds of the same length.</p>
+<p>Each element in bond_list is &lt;[site_i, site_j], <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{r}}_{ij}\)</span>&gt;.</p>
+<p><span class="math notranslate nohighlight">\(\tilde{\boldsymbol{r}}_{ij}\)</span> is the difference of superlattice coordinates:</p>
+<div class="math notranslate nohighlight">
+\[\tilde{\boldsymbol{r}}_j - \tilde{\boldsymbol{r}}_i = \sum_n \tilde{r}_{ij}^n \boldsymbol{A}_n.\]</div>
+<p><strong>Note:</strong> “bonds of equal length” is <strong>NOT</strong> the same thing as “a set of symmetry equivalent bonds”.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Total number of lattice sites (L) in the magnetic unit cell.</p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>n_neighbors</strong> – Number of neighbors to extract.</p></li>
+<li><p><strong>tol_rel</strong> – Tolerance for checking distance.</p></li>
+</ul>
 </dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>int</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[&lt;len, list[&lt;[site_i, site_j], <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{r}}_{ij}\)</span>&gt;]&gt;].</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice.basis_A">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">basis_A</span></span><a class="headerlink" href="#spintoolkit_py.lattice.basis_A" title="Link to this definition"></a></dt>
-<dd><p>Superlattice basis in matrix format (column <span class="math notranslate nohighlight">\(j \rightarrow \boldsymbol{A}_j\)</span>) in units of <span class="math notranslate nohighlight">\(\boldsymbol{a}_j\)</span>.</p>
+<dt class="sig sig-object py" id="spintoolkit.lattice.basis_a">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">basis_a</span></span><a class="headerlink" href="#spintoolkit.lattice.basis_a" title="Link to this definition"></a></dt>
+<dd><p>Real space basis in matrix format (column <span class="math notranslate nohighlight">\(j \rightarrow \boldsymbol{a}_j\)</span>). A copy.</p>
 </dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice.basis_B">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">basis_B</span></span><a class="headerlink" href="#spintoolkit_py.lattice.basis_B" title="Link to this definition"></a></dt>
-<dd><p>Reciprocal superlattice basis in matrix format (column <span class="math notranslate nohighlight">\(j \rightarrow \boldsymbol{B}_j\)</span>) in units of <span class="math notranslate nohighlight">\(\boldsymbol{b}_j\)</span>.</p>
+<dt class="sig sig-object py" id="spintoolkit.lattice.basis_b">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">basis_b</span></span><a class="headerlink" href="#spintoolkit.lattice.basis_b" title="Link to this definition"></a></dt>
+<dd><p>Reciprocal space basis in matrix format (column <span class="math notranslate nohighlight">\(j \rightarrow \boldsymbol{b}_j\)</span>). A copy.</p>
 </dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice.basis_a">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">basis_a</span></span><a class="headerlink" href="#spintoolkit_py.lattice.basis_a" title="Link to this definition"></a></dt>
-<dd><p>Real space basis in matrix format (column <span class="math notranslate nohighlight">\(j \rightarrow \boldsymbol{a}_j\)</span>).</p>
+<dt class="sig sig-object py" id="spintoolkit.lattice.basis_A">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">basis_A</span></span><a class="headerlink" href="#spintoolkit.lattice.basis_A" title="Link to this definition"></a></dt>
+<dd><p>Superlattice basis in matrix format (column <span class="math notranslate nohighlight">\(j \rightarrow \boldsymbol{A}_j\)</span>) in units of <span class="math notranslate nohighlight">\(\boldsymbol{a}_j\)</span>. A copy.</p>
 </dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice.basis_b">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">basis_b</span></span><a class="headerlink" href="#spintoolkit_py.lattice.basis_b" title="Link to this definition"></a></dt>
-<dd><p>Reciprocal space basis in matrix format (column <span class="math notranslate nohighlight">\(j \rightarrow \boldsymbol{b}_j\)</span>).</p>
+<dt class="sig sig-object py" id="spintoolkit.lattice.basis_B">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">basis_B</span></span><a class="headerlink" href="#spintoolkit.lattice.basis_B" title="Link to this definition"></a></dt>
+<dd><p>Reciprocal superlattice basis in matrix format (column <span class="math notranslate nohighlight">\(j \rightarrow \boldsymbol{B}_j\)</span>) in units of <span class="math notranslate nohighlight">\(\boldsymbol{b}_j\)</span>. A copy.</p>
 </dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice.dim">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">dim</span></span><a class="headerlink" href="#spintoolkit_py.lattice.dim" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="spintoolkit.lattice.pos_sub">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">pos_sub</span></span><a class="headerlink" href="#spintoolkit.lattice.pos_sub" title="Link to this definition"></a></dt>
+<dd><p>Sublattice coordinates in units of <span class="math notranslate nohighlight">\(\boldsymbol{a}_j\)</span>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="spintoolkit.lattice.dim">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dim</span></span><a class="headerlink" href="#spintoolkit.lattice.dim" title="Link to this definition"></a></dt>
 <dd><p>Dimension of the lattice.</p>
 </dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice.num_sub">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">num_sub</span></span><a class="headerlink" href="#spintoolkit_py.lattice.num_sub" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="spintoolkit.lattice.num_sub">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_sub</span></span><a class="headerlink" href="#spintoolkit.lattice.num_sub" title="Link to this definition"></a></dt>
 <dd><p>Number of sublattices.</p>
 </dd></dl>
 
-<dl class="py property">
-<dt class="sig sig-object py" id="spintoolkit_py.lattice.pos_sub">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">pos_sub</span></span><a class="headerlink" href="#spintoolkit_py.lattice.pos_sub" title="Link to this definition"></a></dt>
-<dd><p>Sublattice coordinates in units of <span class="math notranslate nohighlight">\(\boldsymbol{a}_j\)</span>.</p>
 </dd></dl>
 
-</dd></dl>
-
+</section>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="model_spin.html" class="btn btn-neutral float-right" title="Class" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="model_spin.html" class="btn btn-neutral float-right" title="Model" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

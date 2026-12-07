@@ -1,13 +1,16 @@
 .. _linear_algebra:
 
-.. automodule:: spintoolkit_py
+====================
+Linear Algebra
+====================
+
+.. automodule:: spintoolkit
     :no-index:
 
-====================
 Classes
-====================
+-------
 
-.. autoclass:: spintoolkit_py.Vec3
+.. autoclass:: spintoolkit.Vec3
     :members:
     :undoc-members:
     :show-inheritance:
@@ -22,7 +25,12 @@ Classes
 
         Construct with three numbers.
 
-.. autoclass:: spintoolkit_py.Vec4
+    .. method:: __init__(self, x: Sequence[float])
+        :no-index:
+
+        Construct from a length-3 sequence.
+
+.. autoclass:: spintoolkit.Vec4
     :members:
     :undoc-members:
     :show-inheritance:
@@ -37,7 +45,7 @@ Classes
 
         Construct with four numbers.
 
-.. autoclass:: spintoolkit_py.Vec5
+.. autoclass:: spintoolkit.Vec5
     :members:
     :undoc-members:
     :show-inheritance:
@@ -52,7 +60,7 @@ Classes
 
         Construct with five numbers.
 
-.. autoclass:: spintoolkit_py.cx_Vec3
+.. autoclass:: spintoolkit.cx_Vec3
     :members:
     :undoc-members:
     :show-inheritance:
@@ -67,7 +75,7 @@ Classes
 
         Construct with three numbers.
 
-.. autoclass:: spintoolkit_py.Mat3
+.. autoclass:: spintoolkit.Mat3
     :members:
     :undoc-members:
     :show-inheritance:
@@ -89,7 +97,7 @@ Classes
 
         Construct row by row.
 
-.. autoclass:: spintoolkit_py.Mat4
+.. autoclass:: spintoolkit.Mat4
     :members:
     :undoc-members:
     :show-inheritance:
@@ -111,7 +119,7 @@ Classes
 
         Construct row by row.
 
-.. autoclass:: spintoolkit_py.cx_Mat3
+.. autoclass:: spintoolkit.cx_Mat3
     :members:
     :undoc-members:
     :show-inheritance:
@@ -133,7 +141,7 @@ Classes
 
         Construct row by row.
 
-.. autoclass:: spintoolkit_py.MatrixD
+.. autoclass:: spintoolkit.MatrixD
     :members:
     :undoc-members:
     :show-inheritance:
@@ -150,9 +158,9 @@ Classes
 
         :param row: Number of rows.
         :param col: Number of columns.
-        :param type: '0': zero; '1': identity matrix; 'r': random matrix. (Default: '0')
+        :param type: '0': zero; '1': identity matrix. (Default: ``'0'``)
 
-.. autoclass:: spintoolkit_py.MatrixZ
+.. autoclass:: spintoolkit.MatrixZ
     :members:
     :undoc-members:
     :show-inheritance:
@@ -169,9 +177,9 @@ Classes
 
         :param row: Number of rows.
         :param col: Number of columns.
-        :param type: '0': zero; '1': identity matrix; 'r': random matrix. (Default: '0')
+        :param type: '0': zero; '1': identity matrix. (Default: ``'0'``)
 
-.. autoclass:: spintoolkit_py.spin_matrices
+.. autoclass:: spintoolkit.spin_matrices
     :members:
     :undoc-members:
     :show-inheritance:
@@ -186,10 +194,11 @@ Classes
 
         Construct with a given spin magnitude.
 
-        :param S: Magnitude of the spin (integer or half-integer).
+        :param S: Magnitude of the spin, one of 1/2, 1, 3/2, ..., 31/2.
 
-.. autoclass:: spintoolkit_py.stevens_matrices
+.. autoclass:: spintoolkit.stevens_matrices
     :members:
+    :special-members: __call__
     :undoc-members:
     :show-inheritance:
     :exclude-members: __init__
@@ -203,10 +212,10 @@ Classes
 
         Construct with a given spin magnitude S and rank l.
 
-        :param S: Magnitude of the spin (integer or half-integer).
+        :param S: Magnitude of the spin, one of 1/2, 1, 3/2, ..., 31/2.
         :param l: Rank.
 
-.. autoclass:: spintoolkit_py.Vec3List
+.. autoclass:: spintoolkit.Vec3List
     :members:
     :undoc-members:
     :show-inheritance:
@@ -214,23 +223,24 @@ Classes
 
     .. method:: __init__(self, size: int)
 
-        Create Vec3List with a given size (elements default initialized to 0).
+        Create Vec3List with a given size (elements default initialized to ``0``).
 
-    .. method:: __init__(self, size: int, value: spintoolkit_py.Vec3)
+    .. method:: __init__(self, size: int, value: spintoolkit.Vec3)
         :no-index:
 
         Create Vec3List with given size and value.
 
     .. method:: resize(self, size: int)
 
-        Resize vector to a given size.
+        Resize vector to a given size. Passing the current size is valid while
+        element views or iterators are held.
 
-    .. method:: resize(self, size: int, value: spintoolkit_py.Vec3)
+    .. method:: resize(self, size: int, value: spintoolkit.Vec3)
         :no-index:
 
         Resize vector to a given size with fill value.
 
-.. autoclass:: spintoolkit_py.VecZList
+.. autoclass:: spintoolkit.VecZList
     :members:
     :undoc-members:
     :show-inheritance:
@@ -240,7 +250,7 @@ Classes
 
         Create VecZList with given size (elements default initialized).
 
-    .. method:: __init__(self, size: int, value: list[complex])
+    .. method:: __init__(self, size: int, value: Sequence[complex])
         :no-index:
 
         Create VecZList with given size and value.
@@ -249,316 +259,416 @@ Classes
 
         Resize vector to a given size.
 
-    .. method:: resize(self, size: int, value: list[complex])
+    .. method:: resize(self, size: int, value: Sequence[complex])
         :no-index:
 
         Resize vector to a given size with fill value.
 
 
-====================
 Allowed Operators
-====================
+-----------------
 
-- +=
-    -    Vec3 +=    Vec3
-    -    Vec4 +=    Vec4
-    -    Vec5 +=    Vec5
-    - cx_Vec3 += cx_Vec3
-    - cx_Vec3 +=    Vec3
-    -    Mat3 +=    Mat3
-    -    Mat4 +=    Mat4
-    - cx_Mat3 += cx_Mat3
-    - cx_Mat3 +=    Mat3
-    - MatrixD += MatrixD
-    - MatrixD +=   float
-    - MatrixZ += MatrixZ
-    - MatrixZ +=   float
-    - MatrixZ += complex
+The tables below list arithmetic operations on SpinToolkit vectors and matrices.
+Type names separated by commas are alternatives. "Same type" means the selected
+vector or matrix type in that row.
 
-- -=
-    -    Vec3 -=    Vec3
-    -    Vec4 -=    Vec4
-    -    Vec5 -=    Vec5
-    - cx_Vec3 -= cx_Vec3
-    - cx_Vec3 -=    Vec3
-    -    Mat3 -=    Mat3
-    -    Mat4 -=    Mat4
-    - cx_Mat3 -= cx_Mat3
-    - cx_Mat3 -=    Mat3
-    - MatrixD -= MatrixD
-    - MatrixD -=   float
-    - MatrixZ -= MatrixZ
-    - MatrixZ -=   float
-    - MatrixZ -= complex
+Unary negation
+~~~~~~~~~~~~~~
 
-- \*=
-    -    Vec3 \*=   float
-    -    Vec4 \*=   float
-    -    Vec5 \*=   float
-    - cx_Vec3 \*=   float
-    - cx_Vec3 \*= complex
-    -    Mat3 \*=   float
-    -    Mat3 \*=    Mat3
-    -    Mat4 \*=   float
-    -    Mat4 \*=    Mat4
-    - cx_Mat3 \*=   float
-    - cx_Mat3 \*= complex
-    - cx_Mat3 \*= cx_Mat3
-    - cx_Mat3 \*=    Mat3
-    - MatrixD \*=   float
-    - MatrixZ \*=   float
-    - MatrixZ \*= complex
+Unary ``-`` returns a new object of the same type for ``Vec3``, ``Vec4``, ``Vec5``,
+``cx_Vec3``, ``Mat3``, ``Mat4``, ``cx_Mat3``, ``MatrixD``, and ``MatrixZ``.
 
-- %=
-    -    Vec3 %=    Vec3 (Schur product)
-    -    Vec4 %=    Vec4 (Schur product)
-    -    Vec5 %=    Vec5 (Schur product)
-    - cx_Vec3 %= cx_Vec3 (Schur product)
+Addition and subtraction
+~~~~~~~~~~~~~~~~~~~~~~~~
 
-- \-
-    -    -Vec3
-    -    -Vec4
-    -    -Vec5
-    - -cx_Vec3
-    -    -Mat3
-    -    -Mat4
-    - -cx_Mat3
-    - -MatrixD
-    - -MatrixZ
+Both ``+`` and ``-`` support the following operand and result types. Operand order
+is shown explicitly.
 
-- \+
-    -    Vec3 +    Vec3 ->    Vec3
-    -    Vec4 +    Vec4 ->    Vec4
-    -    Vec5 +    Vec5 ->    Vec5
-    - cx_Vec3 + cx_Vec3 -> cx_Vec3
-    - cx_Vec3 +    Vec3 -> cx_Vec3
-    -    Vec3 + cx_Vec3 -> cx_Vec3
-    -    Mat3 +    Mat3 ->    Mat3
-    -    Mat4 +    Mat4 ->    Mat4
-    - cx_Mat3 + cx_Mat3 -> cx_Mat3
-    - cx_Mat3 +    Mat3 -> cx_Mat3
-    -    Mat3 + cx_Mat3 -> cx_Mat3
-    - MatrixD + MatrixD -> MatrixD
-    -   float + MatrixD -> MatrixD
-    - MatrixD +   float -> MatrixD
-    - MatrixZ + MatrixZ -> MatrixZ
-    -   float + MatrixZ -> MatrixZ
-    - MatrixZ +   float -> MatrixZ
-    - complex + MatrixZ -> MatrixZ
-    - MatrixZ + complex -> MatrixZ
+.. list-table::
+    :header-rows: 1
+    :widths: 30 40 30
 
-- \-
-    -    Vec3 -    Vec3 ->    Vec3
-    -    Vec4 -    Vec4 ->    Vec4
-    -    Vec5 -    Vec5 ->    Vec5
-    - cx_Vec3 - cx_Vec3 -> cx_Vec3
-    - cx_Vec3 -    Vec3 ->    Vec3
-    -    Vec3 - cx_Vec3 -> cx_Vec3
-    -    Mat3 -    Mat3 ->    Mat3
-    -    Mat4 -    Mat4 ->    Mat4
-    - cx_Mat3 - cx_Mat3 -> cx_Mat3
-    - cx_Mat3 -    Mat3 -> cx_Mat3
-    -    Mat3 - cx_Mat3 -> cx_Mat3
-    - MatrixD - MatrixD -> MatrixD
-    -   float - MatrixD -> MatrixD
-    - MatrixD -   float -> MatrixD
-    - MatrixZ - MatrixZ -> MatrixZ
-    -   float - MatrixZ -> MatrixZ
-    - MatrixZ -   float -> MatrixZ
-    - complex - MatrixZ -> MatrixZ
-    - MatrixZ - complex -> MatrixZ
+    * - Left operand
+      - Right operand
+      - Result
+    * - ``Vec3``, ``Vec4``, ``Vec5``
+      - Same type
+      - Same type
+    * - ``cx_Vec3``
+      - ``cx_Vec3``, ``Vec3``
+      - ``cx_Vec3``
+    * - ``Vec3``
+      - ``cx_Vec3``
+      - ``cx_Vec3``
+    * - ``Mat3``, ``Mat4``
+      - Same type
+      - Same type
+    * - ``cx_Mat3``
+      - ``cx_Mat3``, ``Mat3``
+      - ``cx_Mat3``
+    * - ``Mat3``
+      - ``cx_Mat3``
+      - ``cx_Mat3``
+    * - ``MatrixD``
+      - ``MatrixD``, ``float``
+      - ``MatrixD``
+    * - ``float``
+      - ``MatrixD``
+      - ``MatrixD``
+    * - ``MatrixZ``
+      - ``MatrixZ``, ``float``, ``complex``
+      - ``MatrixZ``
+    * - ``float``, ``complex``
+      - ``MatrixZ``
+      - ``MatrixZ``
 
-- \*
-    -   float *    Vec3 ->    Vec3
-    -    Vec3 *   float ->    Vec3
-    -    Mat3 *    Vec3 ->    Vec3
-    -   float *    Vec4 ->    Vec4
-    -    Vec4 *   float ->    Vec4
-    -    Mat4 *    Vec4 ->    Vec4
-    -   float *    Vec5 ->    Vec5
-    -    Vec5 *   float ->    Vec5
-    -   float * cx_Vec3 -> cx_Vec3
-    - cx_Vec3 *   float -> cx_Vec3
-    - complex * cx_Vec3 -> cx_Vec3
-    - cx_Vec3 * complex -> cx_Vec3
-    - complex *    Vec3 -> cx_Vec3
-    -    Vec3 * complex -> cx_Vec3
-    -    Mat3 * cx_Vec3 -> cx_Vec3
-    - cx_Mat3 *    Vec3 -> cx_Vec3
-    - cx_Mat3 * cx_Vec3 -> cx_Vec3
-    -   float *    Mat3 ->    Mat3
-    -    Mat3 *   float ->    Mat3
-    -    Mat3 *    Mat3 ->    Mat3
-    -   float *    Mat4 ->    Mat4
-    -    Mat4 *   float ->    Mat4
-    -    Mat4 *    Mat4 ->    Mat4
-    -   float * cx_Mat3 -> cx_Mat3
-    - cx_Mat3 *   float -> cx_Mat3
-    - complex * cx_Mat3 -> cx_Mat3
-    - cx_Mat3 * complex -> cx_Mat3
-    - complex *    Mat3 -> cx_Mat3
-    -    Mat3 * complex -> cx_Mat3
-    - cx_Mat3 * cx_Mat3 -> cx_Mat3
-    - cx_Mat3 *    Mat3 -> cx_Mat3
-    -    Mat3 * cx_Mat3 -> cx_Mat3
-    -   float * MatrixD -> MatrixD
-    - MatrixD *   float -> MatrixD
-    - MatrixD * MatrixD -> MatrixD
-    -   float * MatrixZ -> MatrixZ
-    - MatrixZ *   float -> MatrixZ
-    - complex * MatrixZ -> MatrixZ
-    - MatrixZ * complex -> MatrixZ
-    - MatrixZ * MatrixZ -> MatrixZ
+Scalar multiplication
+~~~~~~~~~~~~~~~~~~~~~
 
-- %
-    -    Vec3 %    Vec3 ->    Vec3 (Schur product)
-    -    Vec4 %    Vec4 ->    Vec4 (Schur product)
-    -    Vec5 %    Vec5 ->    Vec5 (Schur product)
-    - cx_Vec3 % cx_Vec3 -> cx_Vec3 (Schur product)
+Multiplication by a scalar supports both operand orders: ``scalar * x`` and
+``x * scalar``.
 
-====================
+.. list-table::
+    :header-rows: 1
+    :widths: 40 30 30
+
+    * - Vector or matrix
+      - Scalar
+      - Result
+    * - ``Vec3``, ``Vec4``, ``Vec5``
+      - ``float``
+      - Same type
+    * - ``Vec3``
+      - ``complex``
+      - ``cx_Vec3``
+    * - ``cx_Vec3``
+      - ``float``, ``complex``
+      - ``cx_Vec3``
+    * - ``Mat3``, ``Mat4``
+      - ``float``
+      - Same type
+    * - ``Mat3``
+      - ``complex``
+      - ``cx_Mat3``
+    * - ``cx_Mat3``
+      - ``float``, ``complex``
+      - ``cx_Mat3``
+    * - ``MatrixD``
+      - ``float``
+      - ``MatrixD``
+    * - ``MatrixZ``
+      - ``float``, ``complex``
+      - ``MatrixZ``
+
+Matrix-vector products
+~~~~~~~~~~~~~~~~~~~~~~
+
+For ``A * v``, the matrix is the left operand and the vector is the right operand.
+
+.. list-table::
+    :header-rows: 1
+    :widths: 30 40 30
+
+    * - Matrix
+      - Vector
+      - Result
+    * - ``Mat3``
+      - ``Vec3``
+      - ``Vec3``
+    * - ``Mat3``
+      - ``cx_Vec3``
+      - ``cx_Vec3``
+    * - ``cx_Mat3``
+      - ``Vec3``, ``cx_Vec3``
+      - ``cx_Vec3``
+    * - ``Mat4``
+      - ``Vec4``
+      - ``Vec4``
+
+Matrix products
+~~~~~~~~~~~~~~~
+
+For ``A * B``, the following combinations return the matrix product.
+
+.. list-table::
+    :header-rows: 1
+    :widths: 30 40 30
+
+    * - Left operand
+      - Right operand
+      - Result
+    * - ``Mat3``
+      - ``Mat3``
+      - ``Mat3``
+    * - ``Mat4``
+      - ``Mat4``
+      - ``Mat4``
+    * - ``cx_Mat3``
+      - ``cx_Mat3``, ``Mat3``
+      - ``cx_Mat3``
+    * - ``Mat3``
+      - ``cx_Mat3``
+      - ``cx_Mat3``
+    * - ``MatrixD``
+      - ``MatrixD``
+      - ``MatrixD``
+    * - ``MatrixZ``
+      - ``MatrixZ``
+      - ``MatrixZ``
+
+Elementwise multiplication
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``%`` computes the elementwise (Schur) product for ``Vec3``, ``Vec4``, ``Vec5``,
+and ``cx_Vec3``. Both operands and the result have the same vector type.
+
+Augmented assignment
+~~~~~~~~~~~~~~~~~~~~
+
+The following operations modify the existing left operand, preserving its type
+and object identity.
+
+.. list-table::
+    :header-rows: 1
+    :widths: 40 20 40
+
+    * - Left operand
+      - Operator
+      - Right operand
+    * - ``Vec3``, ``Vec4``, ``Vec5``
+      - ``+=``, ``-=``
+      - Same type
+    * - ``cx_Vec3``
+      - ``+=``, ``-=``
+      - ``cx_Vec3``, ``Vec3``
+    * - ``Mat3``, ``Mat4``
+      - ``+=``, ``-=``
+      - Same type
+    * - ``cx_Mat3``
+      - ``+=``, ``-=``
+      - ``cx_Mat3``, ``Mat3``
+    * - ``MatrixD``
+      - ``+=``, ``-=``
+      - ``MatrixD``, ``float``
+    * - ``MatrixZ``
+      - ``+=``, ``-=``
+      - ``MatrixZ``, ``float``, ``complex``
+    * - ``Vec3``, ``Vec4``, ``Vec5``
+      - ``*=``
+      - ``float``
+    * - ``Mat3``, ``Mat4``, ``MatrixD``
+      - ``*=``
+      - ``float``
+    * - ``cx_Vec3``, ``cx_Mat3``, ``MatrixZ``
+      - ``*=``
+      - ``float``, ``complex``
+    * - ``Mat3``, ``Mat4``
+      - ``*=``
+      - Same type
+    * - ``cx_Mat3``
+      - ``*=``
+      - ``cx_Mat3``, ``Mat3``
+    * - ``Vec3``, ``Vec4``, ``Vec5``, ``cx_Vec3``
+      - ``%=``
+      - Same type
+
+Additional augmented assignments
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The following augmented assignments are also accepted. They compute the
+corresponding binary operation and bind the result to the left-hand variable,
+leaving references to the original object unchanged. The result can have a
+different type, as shown below.
+
+.. list-table::
+    :header-rows: 1
+    :widths: 25 15 35 25
+
+    * - Left operand
+      - Operator
+      - Right operand
+      - Result
+    * - ``Vec3``
+      - ``+=``, ``-=``
+      - ``cx_Vec3``
+      - ``cx_Vec3``
+    * - ``Vec3``
+      - ``*=``
+      - ``complex``
+      - ``cx_Vec3``
+    * - ``Mat3``
+      - ``+=``, ``-=``
+      - ``cx_Mat3``
+      - ``cx_Mat3``
+    * - ``Mat3``
+      - ``*=``
+      - ``complex``, ``cx_Mat3``
+      - ``cx_Mat3``
+    * - ``Mat3``
+      - ``*=``
+      - ``Vec3``
+      - ``Vec3``
+    * - ``Mat3``
+      - ``*=``
+      - ``cx_Vec3``
+      - ``cx_Vec3``
+    * - ``Mat4``
+      - ``*=``
+      - ``Vec4``
+      - ``Vec4``
+    * - ``cx_Mat3``
+      - ``*=``
+      - ``Vec3``, ``cx_Vec3``
+      - ``cx_Vec3``
+    * - ``MatrixD``
+      - ``*=``
+      - ``MatrixD``
+      - ``MatrixD``
+    * - ``MatrixZ``
+      - ``*=``
+      - ``MatrixZ``
+      - ``MatrixZ``
+    * - ``float``
+      - ``+=``, ``-=``
+      - ``MatrixD``
+      - ``MatrixD``
+    * - ``float``, ``complex``
+      - ``+=``, ``-=``
+      - ``MatrixZ``
+      - ``MatrixZ``
+    * - ``float``
+      - ``*=``
+      - ``Vec3``, ``Vec4``, ``Vec5``, ``cx_Vec3``
+      - Right operand's type
+    * - ``float``
+      - ``*=``
+      - ``Mat3``, ``Mat4``, ``cx_Mat3``
+      - Right operand's type
+    * - ``float``
+      - ``*=``
+      - ``MatrixD``, ``MatrixZ``
+      - Right operand's type
+    * - ``complex``
+      - ``*=``
+      - ``Vec3``, ``cx_Vec3``
+      - ``cx_Vec3``
+    * - ``complex``
+      - ``*=``
+      - ``Mat3``, ``cx_Mat3``
+      - ``cx_Mat3``
+    * - ``complex``
+      - ``*=``
+      - ``MatrixZ``
+      - ``MatrixZ``
+
 Functions
-====================
+---------
 
-.. autofunction:: spintoolkit_py.cross
+.. currentmodule:: spintoolkit
 
-.. currentmodule:: spintoolkit_py
-
-.. function:: normalize(x: spintoolkit_py.Vec3) -> spintoolkit_py.Vec3
+.. function:: normalize(x: spintoolkit.Vec3) -> spintoolkit.Vec3
 
     Return :math:`\vec{x}/|\vec{x}|`.
 
-    :param x: The vector to be normalized.
-    :rtype: spintoolkit_py.Vec3
+    :param x: The vector to be normalized, nonzero and finite.
 
-.. function:: normalize(x: spintoolkit_py.Vec4) -> spintoolkit_py.Vec4
-    :no-index:
-
-    Return :math:`\vec{x}/|\vec{x}|`.
-
-    :param x: The vector to be normalized.
-    :rtype: spintoolkit_py.Vec4
-
-.. function:: normalize(x: spintoolkit_py.Vec5) -> spintoolkit_py.Vec5
-    :no-index:
-
-    Return :math:`\vec{x}/|\vec{x}|`.
-
-    :param x: The vector to be normalized.
-    :rtype: spintoolkit_py.Vec5
-
-.. function:: normalize(x: spintoolkit_py.cx_Vec3) -> spintoolkit_py.cx_Vec3
-    :no-index:
-
-    Return :math:`\vec{x}/|\vec{x}|`.
-
-    :param x: The vector to be normalized.
-    :rtype: spintoolkit_py.cx_Vec3
-
-.. function:: dot(x: spintoolkit_py.Vec3, y: spintoolkit_py.Vec3) -> float
+.. function:: dot(x: spintoolkit.Vec3, y: spintoolkit.Vec3) -> float
 
     Return :math:`\vec{x} \cdot \vec{y}`.
 
     :param x: The first vector.
     :param y: The second vector.
-    :rtype: float
 
-.. function:: dot(x: spintoolkit_py.Vec4, y: spintoolkit_py.Vec4) -> float
+.. autofunction:: spintoolkit.cross
+
+.. function:: normalize(x: spintoolkit.Vec4) -> spintoolkit.Vec4
+    :no-index:
+
+    Return :math:`\vec{x}/|\vec{x}|`.
+
+    :param x: The vector to be normalized, nonzero and finite.
+
+.. function:: dot(x: spintoolkit.Vec4, y: spintoolkit.Vec4) -> float
     :no-index:
 
     Return :math:`\vec{x} \cdot \vec{y}`.
 
     :param x: The first vector.
     :param y: The second vector.
-    :rtype: float
 
-.. function:: dot(x: spintoolkit_py.Vec5, y: spintoolkit_py.Vec5) -> float
+.. function:: normalize(x: spintoolkit.Vec5) -> spintoolkit.Vec5
+    :no-index:
+
+    Return :math:`\vec{x}/|\vec{x}|`.
+
+    :param x: The vector to be normalized, nonzero and finite.
+
+.. function:: dot(x: spintoolkit.Vec5, y: spintoolkit.Vec5) -> float
     :no-index:
 
     Return :math:`\vec{x} \cdot \vec{y}`.
 
     :param x: The first vector.
     :param y: The second vector.
-    :rtype: float
 
-.. function:: kron(A: spintoolkit_py.MatrixD, B: spintoolkit_py.MatrixD) -> spintoolkit_py.MatrixD
+.. function:: normalize(x: spintoolkit.cx_Vec3) -> spintoolkit.cx_Vec3
+    :no-index:
+
+    Return :math:`\vec{x}/|\vec{x}|`.
+
+    :param x: The vector to be normalized, nonzero and finite.
+
+.. function:: kron(A: spintoolkit.MatrixD, B: spintoolkit.MatrixD) -> spintoolkit.MatrixD
 
     Return Kronecker tensor product. Given matrix :math:`_nA_p` and matrix :math:`_mB_q`, generates a matrix :math:`_{nm}C_{pq} = A \otimes B`.
 
     :param A: The first matrix.
     :param B: The second matrix.
-    :rtype: spintoolkit_py.MatrixD
 
-.. function:: kron(A: spintoolkit_py.MatrixZ, B: spintoolkit_py.MatrixZ) -> spintoolkit_py.MatrixZ
+.. function:: kron(A: spintoolkit.MatrixZ, B: spintoolkit.MatrixZ) -> spintoolkit.MatrixZ
     :no-index:
 
     Return Kronecker tensor product. Given matrix :math:`_nA_p` and matrix :math:`_mB_q`, generates a matrix :math:`_{nm}C_{pq} = A \otimes B`.
 
     :param A: The first matrix.
     :param B: The second matrix.
-    :rtype: spintoolkit_py.MatrixZ
 
-.. function:: solve(A: spintoolkit_py.MatrixD, B: list[float]) -> list[float]
-
-    Solve :math:`A \vec{X} = B`, where A should be a square matrix.
-
-    :param A: The square matrix on LHS.
-    :param B: RHS of the equation.
-    :rtype: list[float]
-    :return: Solution X.
-
-.. function:: solve(A: spintoolkit_py.MatrixZ, B: list[complex]) -> list[complex]
-    :no-index:
-
-    Solve :math:`A \vec{X} = B`, where A should be a square matrix.
-
-    :param A: The square matrix on LHS.
-    :param B: RHS of the equation.
-    :rtype: list[complex]
-    :return: Solution X.
-
-.. function:: solve(A: spintoolkit_py.MatrixD, B: spintoolkit_py.MatrixD) -> spintoolkit_py.MatrixD
+.. function:: solve(A: spintoolkit.MatrixD, B: spintoolkit.MatrixD) -> spintoolkit.MatrixD
     :no-index:
 
     Solve :math:`A X = B`, where A should be a square matrix.
 
     :param A: The square matrix on LHS.
     :param B: RHS of the equation.
-    :rtype: spintoolkit_py.MatrixD
     :return: Solution X.
 
-.. function:: solve(A: spintoolkit_py.MatrixZ, B: spintoolkit_py.MatrixZ) -> spintoolkit_py.MatrixZ
+.. function:: solve(A: spintoolkit.MatrixZ, B: spintoolkit.MatrixZ) -> spintoolkit.MatrixZ
     :no-index:
 
     Solve :math:`A X = B`, where A should be a square matrix.
 
     :param A: The square matrix on LHS.
     :param B: RHS of the equation.
-    :rtype: spintoolkit_py.MatrixZ
     :return: Solution X.
 
-.. function:: solve_triangular(A: spintoolkit_py.MatrixD, B: list[float], uplo: str) -> list[float]
+.. function:: solve(A: spintoolkit.MatrixD, B: Sequence[float]) -> list[float]
 
-    Solve :math:`A \vec{X} = B`, where A should be a triangular matrix.
+    Solve :math:`A \vec{X} = B`, where A should be a square matrix.
 
-    :param A: The triangular matrix on LHS.
+    :param A: The square matrix on LHS.
     :param B: RHS of the equation.
-    :param uplo: 'U': if A is upper triangular; 'L': if A is lower triangular.
-    :rtype: list[float]
     :return: Solution X.
 
-.. function:: solve_triangular(A: spintoolkit_py.MatrixZ, B: list[complex], uplo: str) -> list[complex]
+.. function:: solve(A: spintoolkit.MatrixZ, B: Sequence[complex]) -> list[complex]
     :no-index:
 
-    Solve :math:`A \vec{X} = B`, where A should be a triangular matrix.
+    Solve :math:`A \vec{X} = B`, where A should be a square matrix.
 
-    :param A: The triangular matrix on LHS.
+    :param A: The square matrix on LHS.
     :param B: RHS of the equation.
-    :param uplo: 'U': if A is upper triangular; 'L': if A is lower triangular.
-    :rtype: list[complex]
     :return: Solution X.
 
-.. function:: solve_triangular(A: spintoolkit_py.MatrixD, B: spintoolkit_py.MatrixD, uplo: str) -> spintoolkit_py.MatrixD
+.. function:: solve_triangular(A: spintoolkit.MatrixD, B: spintoolkit.MatrixD, uplo: str) -> spintoolkit.MatrixD
     :no-index:
 
     Solve :math:`A X = B`, where A should be a triangular matrix.
@@ -566,10 +676,9 @@ Functions
     :param A: The triangular matrix on LHS.
     :param B: RHS of the equation.
     :param uplo: 'U': if A is upper triangular; 'L': if A is lower triangular.
-    :rtype: spintoolkit_py.MatrixD
     :return: Solution X.
 
-.. function:: solve_triangular(A: spintoolkit_py.MatrixZ, B: spintoolkit_py.MatrixZ, uplo: str) -> spintoolkit_py.MatrixZ
+.. function:: solve_triangular(A: spintoolkit.MatrixZ, B: spintoolkit.MatrixZ, uplo: str) -> spintoolkit.MatrixZ
     :no-index:
 
     Solve :math:`A X = B`, where A should be a triangular matrix.
@@ -577,98 +686,110 @@ Functions
     :param A: The triangular matrix on LHS.
     :param B: RHS of the equation.
     :param uplo: 'U': if A is upper triangular; 'L': if A is lower triangular.
-    :rtype: spintoolkit_py.MatrixZ
     :return: Solution X.
 
-.. function:: solve_symmetric(A: spintoolkit_py.MatrixD, B: list[float]) -> list[float]
+.. function:: solve_triangular(A: spintoolkit.MatrixD, B: Sequence[float], uplo: str) -> list[float]
 
-    Solve :math:`A \vec{X} = B`, where A should be a real symmetric matrix.
+    Solve :math:`A \vec{X} = B`, where A should be a triangular matrix.
 
-    :param A: The real symmetric matrix on LHS.
+    :param A: The triangular matrix on LHS.
     :param B: RHS of the equation.
-    :rtype: list[float]
+    :param uplo: 'U': if A is upper triangular; 'L': if A is lower triangular.
     :return: Solution X.
 
-.. function:: solve_Hermitian(A: spintoolkit_py.MatrixZ, B: list[complex]) -> list[complex]
+.. function:: solve_triangular(A: spintoolkit.MatrixZ, B: Sequence[complex], uplo: str) -> list[complex]
     :no-index:
 
-    Solve :math:`A \vec{X} = B`, where A should be a complex Hermitian matrix.
+    Solve :math:`A \vec{X} = B`, where A should be a triangular matrix.
 
-    :param A: The complex Hermitian matrix on LHS.
+    :param A: The triangular matrix on LHS.
     :param B: RHS of the equation.
-    :rtype: list[complex]
+    :param uplo: 'U': if A is upper triangular; 'L': if A is lower triangular.
     :return: Solution X.
 
-.. function:: solve_symmetric(A: spintoolkit_py.MatrixD, B: spintoolkit_py.MatrixD) -> spintoolkit_py.MatrixD
+.. function:: solve_symmetric(A: spintoolkit.MatrixD, B: spintoolkit.MatrixD) -> spintoolkit.MatrixD
     :no-index:
 
     Solve :math:`A X = B`, where A should be a real symmetric matrix.
 
     :param A: The real symmetric matrix on LHS.
     :param B: RHS of the equation.
-    :rtype: spintoolkit_py.MatrixD
     :return: Solution X.
 
-.. function:: solve_Hermitian(A: spintoolkit_py.MatrixZ, B: spintoolkit_py.MatrixZ) -> spintoolkit_py.MatrixZ
+.. function:: solve_symmetric(A: spintoolkit.MatrixD, B: Sequence[float]) -> list[float]
+
+    Solve :math:`A \vec{X} = B`, where A should be a real symmetric matrix.
+
+    :param A: The real symmetric matrix on LHS.
+    :param B: RHS of the equation.
+    :return: Solution X.
+
+.. function:: solve_Hermitian(A: spintoolkit.MatrixZ, B: spintoolkit.MatrixZ) -> spintoolkit.MatrixZ
     :no-index:
 
     Solve :math:`A X = B`, where A should be a complex Hermitian matrix.
 
     :param A: The complex Hermitian matrix on LHS.
     :param B: RHS of the equation.
-    :rtype: spintoolkit_py.MatrixZ
     :return: Solution X.
 
-.. function:: chol(A: spintoolkit_py.MatrixD, uplo: str) -> spintoolkit_py.MatrixD
+.. function:: solve_Hermitian(A: spintoolkit.MatrixZ, B: Sequence[complex]) -> list[complex]
+    :no-index:
+
+    Solve :math:`A \vec{X} = B`, where A should be a complex Hermitian matrix.
+
+    :param A: The complex Hermitian matrix on LHS.
+    :param B: RHS of the equation.
+    :return: Solution X.
+
+.. function:: chol(A: spintoolkit.MatrixD, uplo: str) -> spintoolkit.MatrixD
 
     Cholesky decomposition: :math:`A = R^T R` (if uplo='U'), or :math:`A = R R^T` (if uplo='L').
 
     :param A: The symmetric positive-definite matrix to be decomposed.
     :param uplo: 'U'/'L': upper/lower half of A and R referenced.
-    :rtype: spintoolkit_py.MatrixD
     :return: The triangular matrix R.
 
-.. function:: chol(A: spintoolkit_py.MatrixZ, uplo: str) -> spintoolkit_py.MatrixZ
+.. function:: chol(A: spintoolkit.MatrixZ, uplo: str) -> spintoolkit.MatrixZ
     :no-index:
 
     Cholesky decomposition: :math:`A = R^\dagger R` (if uplo='U'), or :math:`A = R R^\dagger` (if uplo='L').
 
     :param A: The hermitian positive-definite matrix to be decomposed.
     :param uplo: 'U'/'L': upper/lower half of A and R referenced.
-    :rtype: spintoolkit_py.MatrixZ
     :return: The triangular matrix R.
 
-.. function:: svd(A: spintoolkit_py.MatrixD) -> tuple[spintoolkit_py.MatrixD, list[float], spintoolkit_py.MatrixD]
+.. function:: svd(A: spintoolkit.MatrixD) -> tuple[spintoolkit.MatrixD, list[float], spintoolkit.MatrixD]
 
     Singular Value Decomposition :math:`A = U S V^T`.
 
     :param A: :math:`m\times n` matrix to be decomposed.
     :Returns:
-        * **U** (*spintoolkit_py.MatrixD*) - :math:`m\times m` orthogonal matrix.
+        * **U** (*spintoolkit.MatrixD*) - :math:`m\times m` orthogonal matrix.
         * **s** (*list[float]*) - Singular values in descending order.
-        * **V** (*spintoolkit_py.MatrixD*) - :math:`n\times n` orthogonal matrix.
+        * **V** (*spintoolkit.MatrixD*) - :math:`n\times n` orthogonal matrix.
 
-.. function:: svd(A: spintoolkit_py.MatrixZ) -> tuple[spintoolkit_py.MatrixZ, list[float], spintoolkit_py.MatrixZ]
+.. function:: svd(A: spintoolkit.MatrixZ) -> tuple[spintoolkit.MatrixZ, list[float], spintoolkit.MatrixZ]
     :no-index:
 
     Singular Value Decomposition :math:`A = U S V^\dagger`.
 
     :param A: :math:`m\times n` matrix to be decomposed.
     :Returns:
-        * **U** (*spintoolkit_py.MatrixZ*) - :math:`m\times m` unitary matrix U.
+        * **U** (*spintoolkit.MatrixZ*) - :math:`m\times m` unitary matrix U.
         * **s** (*list[float]*) - Singular values in descending order.
-        * **V** (*spintoolkit_py.MatrixZ*) - :math:`n\times n` unitary matrix.
+        * **V** (*spintoolkit.MatrixZ*) - :math:`n\times n` unitary matrix.
 
-.. function:: eig_gen(A: spintoolkit_py.MatrixD) -> tuple[list[complex], spintoolkit_py.MatrixD]
+.. function:: eig_gen(A: spintoolkit.MatrixD) -> tuple[list[complex], spintoolkit.MatrixD]
 
     Eigen decomposition of a dense general square matrix :math:`AV=V\text{diag}(e_0,\ldots,e_{n-1})`.
 
     :param A: The matrix to be decomposed.
     :Returns:
         * **eigval** (*list[complex]*) - The eigenvalues.
-        * **eigvec** (*spintoolkit_py.MatrixD*) - The eigenvector matrix V.
+        * **eigvec** (*spintoolkit.MatrixD*) - The eigenvector matrix V.
 
-.. function:: eig_gen(A: spintoolkit_py.MatrixZ) -> tuple[list[complex], spintoolkit_py.MatrixZ]
+.. function:: eig_gen(A: spintoolkit.MatrixZ) -> tuple[list[complex], spintoolkit.MatrixZ]
     :no-index:
 
     Eigen decomposition of a dense general square matrix :math:`AV=V\text{diag}(e_0,\ldots,e_{n-1})`.
@@ -676,18 +797,18 @@ Functions
     :param A: The matrix to be decomposed.
     :Returns:
         * **eigval** (*list[complex]*) - The eigenvalues.
-        * **eigvec** (*spintoolkit_py.MatrixZ*) - The eigenvector matrix V.
+        * **eigvec** (*spintoolkit.MatrixZ*) - The eigenvector matrix V.
 
-.. function:: eig_sym(A: spintoolkit_py.MatrixD) -> tuple[list[float], spintoolkit_py.MatrixD]
+.. function:: eig_sym(A: spintoolkit.MatrixD) -> tuple[list[float], spintoolkit.MatrixD]
 
     Eigen decomposition of a dense symmetric matrix :math:`AV=V\text{diag}(e_0,\ldots,e_{n-1})`.
 
     :param A: The symmetric matrix to be decomposed.
     :Returns:
         * **eigval** (*list[float]*) - The eigenvalues in ascending order.
-        * **eigvec** (*spintoolkit_py.MatrixD*) - The eigenvector matrix V.
+        * **eigvec** (*spintoolkit.MatrixD*) - The eigenvector matrix V.
 
-.. function:: eig_sym(A: spintoolkit_py.MatrixZ) -> tuple[list[float], spintoolkit_py.MatrixZ]
+.. function:: eig_sym(A: spintoolkit.MatrixZ) -> tuple[list[float], spintoolkit.MatrixZ]
     :no-index:
 
     Eigen decomposition of a dense Hermitian matrix :math:`AV=V\text{diag}(e_0,\ldots,e_{n-1})`.
@@ -695,4 +816,4 @@ Functions
     :param A: The hermitian matrix to be decomposed.
     :Returns:
         * **eigval** (*list[float]*) - The eigenvalues in ascending order.
-        * **eigvec** (*spintoolkit_py.MatrixZ*) - The eigenvector matrix V.
+        * **eigvec** (*spintoolkit.MatrixZ*) - The eigenvector matrix V.

@@ -1,27 +1,28 @@
+
+
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" data-content_root="./">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Classes &mdash; SpinToolkit v1.6.2 documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=86f27845" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=08c4138a" />
+  <title>Classical Monte Carlo &mdash; SpinToolkit v1.7.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0a9d345a" />
 
   
-  
-        <script src="_static/jquery.js?v=8dae8fb0"></script>
-        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="_static/documentation_options.js?v=1aec6df3"></script>
-        <script src="_static/doctools.js?v=888ff710"></script>
-        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
-        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f8b929d9"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Class" href="rotation.html" />
-    <link rel="prev" title="Classes" href="spinwave.html" /> 
+    <link rel="next" title="Dynamics" href="dynamics.html" />
+    <link rel="prev" title="Spin Wave" href="spinwave.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -51,83 +52,95 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Lattice</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="lattice.html">Class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lattice.html">Lattice</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Model</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="model_spin.html">Class</a></li>
-<li class="toctree-l1"><a class="reference internal" href="model_spin.html#functions">Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model_spin.html">Model</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Spin Wave</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="spinwave.html">Classes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="spinwave.html#core-functions">Core Functions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="spinwave.html#extension-functions">Extension Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spinwave.html">Spin Wave</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Classical Monte Carlo</span></p>
 <ul class="current">
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Classes</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#spintoolkit_py.mc_base"><code class="docutils literal notranslate"><span class="pre">mc_base</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_base.__init__"><code class="docutils literal notranslate"><span class="pre">mc_base.__init__()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_base.Energy"><code class="docutils literal notranslate"><span class="pre">mc_base.Energy()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_base.change_beta"><code class="docutils literal notranslate"><span class="pre">mc_base.change_beta()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_base.change_dump_dir"><code class="docutils literal notranslate"><span class="pre">mc_base.change_dump_dir()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_base.load_state_SUN"><code class="docutils literal notranslate"><span class="pre">mc_base.load_state_SUN()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_base.load_state_dipole"><code class="docutils literal notranslate"><span class="pre">mc_base.load_state_dipole()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_base.save_state_SUN"><code class="docutils literal notranslate"><span class="pre">mc_base.save_state_SUN()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_base.save_state_dipole"><code class="docutils literal notranslate"><span class="pre">mc_base.save_state_dipole()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_base.specific_heat_bootstrap"><code class="docutils literal notranslate"><span class="pre">mc_base.specific_heat_bootstrap()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_base.beta"><code class="docutils literal notranslate"><span class="pre">mc_base.beta</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_base.dump_dir"><code class="docutils literal notranslate"><span class="pre">mc_base.dump_dir</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_base.ratio_accept"><code class="docutils literal notranslate"><span class="pre">mc_base.ratio_accept</span></code></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Classical Monte Carlo</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#classes">Classes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#spintoolkit.mc_base"><code class="docutils literal notranslate"><span class="pre">mc_base</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_base.__init__"><code class="docutils literal notranslate"><span class="pre">mc_base.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_base.change_dump_dir"><code class="docutils literal notranslate"><span class="pre">mc_base.change_dump_dir()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_base.change_temperature"><code class="docutils literal notranslate"><span class="pre">mc_base.change_temperature()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_base.save_state_dipole"><code class="docutils literal notranslate"><span class="pre">mc_base.save_state_dipole()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_base.save_state_SUN"><code class="docutils literal notranslate"><span class="pre">mc_base.save_state_SUN()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_base.load_state_dipole"><code class="docutils literal notranslate"><span class="pre">mc_base.load_state_dipole()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_base.load_state_SUN"><code class="docutils literal notranslate"><span class="pre">mc_base.load_state_SUN()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_base.specific_heat_bootstrap"><code class="docutils literal notranslate"><span class="pre">mc_base.specific_heat_bootstrap()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_base.Energy"><code class="docutils literal notranslate"><span class="pre">mc_base.Energy()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_base.beta"><code class="docutils literal notranslate"><span class="pre">mc_base.beta</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_base.dump_dir"><code class="docutils literal notranslate"><span class="pre">mc_base.dump_dir</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_base.ratio_accept"><code class="docutils literal notranslate"><span class="pre">mc_base.ratio_accept</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#spintoolkit_py.mc_Ising"><code class="docutils literal notranslate"><span class="pre">mc_Ising</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_Ising.__init__"><code class="docutils literal notranslate"><span class="pre">mc_Ising.__init__()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_Ising.set_random"><code class="docutils literal notranslate"><span class="pre">mc_Ising.set_random()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_Ising.update_heatbath"><code class="docutils literal notranslate"><span class="pre">mc_Ising.update_heatbath()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_Ising.update_metropolis"><code class="docutils literal notranslate"><span class="pre">mc_Ising.update_metropolis()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spintoolkit.mc_Ising"><code class="docutils literal notranslate"><span class="pre">mc_Ising</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_Ising.__init__"><code class="docutils literal notranslate"><span class="pre">mc_Ising.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_Ising.set_random"><code class="docutils literal notranslate"><span class="pre">mc_Ising.set_random()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_Ising.sync_energy"><code class="docutils literal notranslate"><span class="pre">mc_Ising.sync_energy()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_Ising.update_metropolis"><code class="docutils literal notranslate"><span class="pre">mc_Ising.update_metropolis()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_Ising.update_heatbath"><code class="docutils literal notranslate"><span class="pre">mc_Ising.update_heatbath()</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#spintoolkit_py.mc_dipole"><code class="docutils literal notranslate"><span class="pre">mc_dipole</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_dipole.__init__"><code class="docutils literal notranslate"><span class="pre">mc_dipole.__init__()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_dipole.set_random"><code class="docutils literal notranslate"><span class="pre">mc_dipole.set_random()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_dipole.update_heatbath"><code class="docutils literal notranslate"><span class="pre">mc_dipole.update_heatbath()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_dipole.update_metropolis"><code class="docutils literal notranslate"><span class="pre">mc_dipole.update_metropolis()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_dipole.update_overrelax"><code class="docutils literal notranslate"><span class="pre">mc_dipole.update_overrelax()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spintoolkit.mc_dipole"><code class="docutils literal notranslate"><span class="pre">mc_dipole</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_dipole.__init__"><code class="docutils literal notranslate"><span class="pre">mc_dipole.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_dipole.set_random"><code class="docutils literal notranslate"><span class="pre">mc_dipole.set_random()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_dipole.update_metropolis"><code class="docutils literal notranslate"><span class="pre">mc_dipole.update_metropolis()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_dipole.sync_energy"><code class="docutils literal notranslate"><span class="pre">mc_dipole.sync_energy()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_dipole.update_heatbath"><code class="docutils literal notranslate"><span class="pre">mc_dipole.update_heatbath()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_dipole.update_overrelax"><code class="docutils literal notranslate"><span class="pre">mc_dipole.update_overrelax()</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#spintoolkit_py.mc_SUN"><code class="docutils literal notranslate"><span class="pre">mc_SUN</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_SUN.__init__"><code class="docutils literal notranslate"><span class="pre">mc_SUN.__init__()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_SUN.set_random"><code class="docutils literal notranslate"><span class="pre">mc_SUN.set_random()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#spintoolkit_py.mc_SUN.update_metropolis"><code class="docutils literal notranslate"><span class="pre">mc_SUN.update_metropolis()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spintoolkit.mc_SUN"><code class="docutils literal notranslate"><span class="pre">mc_SUN</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_SUN.__init__"><code class="docutils literal notranslate"><span class="pre">mc_SUN.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_SUN.set_random"><code class="docutils literal notranslate"><span class="pre">mc_SUN.set_random()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_SUN.sync_energy"><code class="docutils literal notranslate"><span class="pre">mc_SUN.sync_energy()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spintoolkit.mc_SUN.update_metropolis"><code class="docutils literal notranslate"><span class="pre">mc_SUN.update_metropolis()</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="#functions">Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#spintoolkit.tune_metropolis_step_size"><code class="docutils literal notranslate"><span class="pre">tune_metropolis_step_size()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Dynamics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="dynamics.html">Dynamics</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Rotation</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="rotation.html">Class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rotation.html">Rotation</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Crystal</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="crystal.html">Classes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="crystal.html#functions">Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="crystal.html">Crystal</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Visualization</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="visualization.html">Visualization</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Units</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="units.html">Class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="units.html">Units</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Linear Algebra</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="linear_algebra.html">Classes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="linear_algebra.html#allowed-operators">Allowed Operators</a></li>
-<li class="toctree-l1"><a class="reference internal" href="linear_algebra.html#functions">Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear_algebra.html">Linear Algebra</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Miscellaneous Functions</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="miscellaneous.html">Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="miscellaneous.html">Miscellaneous Functions</a></li>
 </ul>
 
         </div>
@@ -144,7 +157,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Classes</li>
+      <li class="breadcrumb-item active">Classical Monte Carlo</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/mc_classical.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -154,23 +167,25 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <p id="mc-classical">SpinToolkit python documentation</p>
+  <section id="classical-monte-carlo">
+<span id="mc-classical"></span><h1>Classical Monte Carlo<a class="headerlink" href="#classical-monte-carlo" title="Link to this heading"></a></h1>
+<p>SpinToolkit python documentation</p>
 <section id="classes">
-<h1>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h1>
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
 <dl class="py class">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_base">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">spintoolkit_py.</span></span><span class="sig-name descname"><span class="pre">mc_base</span></span><a class="headerlink" href="#spintoolkit_py.mc_base" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">pybind11_builtins.pybind11_object</span></code></p>
+<dt class="sig sig-object py" id="spintoolkit.mc_base">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spintoolkit.</span></span><span class="sig-name descname"><span class="pre">mc_base</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spintoolkit.mc_base" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Base class of Monte Carlo sampler.</p>
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_base.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spintoolkit_py.mc_base.__init__" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="spintoolkit.mc_base.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spintoolkit.mc_base.__init__" title="Link to this definition"></a></dt>
 <dd><p>Default constructor.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed_global</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed_local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ti</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dump_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'dump'</span></span></em><span class="sig-paren">)</span></dt>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed_global</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed_local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ti</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dump_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'dump'</span></span></em><span class="sig-paren">)</span></dt>
 <dd><p>Constructor.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -178,35 +193,15 @@
 <li><p><strong>seed_global</strong> – Global random seed. Random sequences are guaranteed to be independent as long as the pair (seed_global, seed_local) is unique.</p></li>
 <li><p><strong>seed_local</strong> – Local random seed. Random sequences are guaranteed to be independent as long as the pair (seed_global, seed_local) is unique.</p></li>
 <li><p><strong>Ti</strong> – Initial temperature.</p></li>
-<li><p><strong>dump_dir</strong> – Directory for saving/loading states. (Default: “dump”)</p></li>
+<li><p><strong>dump_dir</strong> – Directory for saving/loading states. (Default: <code class="docutils literal notranslate"><span class="pre">&quot;dump&quot;</span></code>)</p></li>
 </ul>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_base.Energy">
-<span class="sig-name descname"><span class="pre">Energy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.mc_base" title="spintoolkit_py.mc_base"><span class="pre">spintoolkit_py.mc_base</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#spintoolkit_py.mc_base.Energy" title="Link to this definition"></a></dt>
-<dd><p>Return current energy of the system.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_base.change_beta">
-<span class="sig-name descname"><span class="pre">change_beta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.mc_base" title="spintoolkit_py.mc_base"><span class="pre">spintoolkit_py.mc_base</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit_py.mc_base.change_beta" title="Link to this definition"></a></dt>
-<dd><p>Change inverse temperature.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>beta</strong> – The new inverse temperature <span class="math notranslate nohighlight">\(\beta=1/T\)</span>.</p></li>
-<li><p><strong>log</strong> – If true, the new temperature will be recorded in the file “kT.dat”. (Default: True)</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_base.change_dump_dir">
-<span class="sig-name descname"><span class="pre">change_dump_dir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.mc_base" title="spintoolkit_py.mc_base"><span class="pre">spintoolkit_py.mc_base</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dump_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit_py.mc_base.change_dump_dir" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="spintoolkit.mc_base.change_dump_dir">
+<span class="sig-name descname"><span class="pre">change_dump_dir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">dump_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.mc_base.change_dump_dir" title="Link to this definition"></a></dt>
 <dd><p>Change the directory for saving/loading states.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -216,68 +211,22 @@
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_base.load_state_SUN">
-<span class="sig-name descname"><span class="pre">load_state_SUN</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.mc_base" title="spintoolkit_py.mc_base"><span class="pre">spintoolkit_py.mc_base</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lattice</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="lattice.html#spintoolkit_py.lattice" title="spintoolkit_py.lattice"><span class="pre">spintoolkit_py.lattice</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">Z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit_py.VecZList" title="spintoolkit_py.VecZList"><span class="pre">spintoolkit_py.VecZList</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sweeps_per_dump</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit_py.mc_base.load_state_SUN" title="Link to this definition"></a></dt>
-<dd><p>Load a list of SU(N) coherent states from the last snapshot in the folder dump_dir.</p>
+<dt class="sig sig-object py" id="spintoolkit.mc_base.change_temperature">
+<span class="sig-name descname"><span class="pre">change_temperature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.mc_base.change_temperature" title="Link to this definition"></a></dt>
+<dd><p>Set the simulation temperature.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>lattice</strong> – Underlying lattice.</p></li>
-<li><p><strong>Z</strong> – List of SU(N) coherent states to be loaded from file (modified in-place).</p></li>
-<li><p><strong>sweeps_per_dump</strong> – Number of sweeps per dump interval.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><ul class="simple">
-<li><p><strong>info</strong> (<em>int</em>) – Whether loading succeeded (0) or not (1).</p></li>
-<li><p><strong>n_sweeps</strong> (<em>int</em>) – Sweep number from file.</p></li>
-</ul>
-</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_base.load_state_dipole">
-<span class="sig-name descname"><span class="pre">load_state_dipole</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.mc_base" title="spintoolkit_py.mc_base"><span class="pre">spintoolkit_py.mc_base</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lattice</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="lattice.html#spintoolkit_py.lattice" title="spintoolkit_py.lattice"><span class="pre">spintoolkit_py.lattice</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit_py.Vec3List" title="spintoolkit_py.Vec3List"><span class="pre">spintoolkit_py.Vec3List</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sweeps_per_dump</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit_py.mc_base.load_state_dipole" title="Link to this definition"></a></dt>
-<dd><p>Load a list of spin dipoles from the last snapshot in the folder dump_dir.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>lattice</strong> – Underlying lattice.</p></li>
-<li><p><strong>s</strong> – List of spin dipoles to be loaded from file (modified in-place).</p></li>
-<li><p><strong>sweeps_per_dump</strong> – Number of sweeps per dump interval.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><ul class="simple">
-<li><p><strong>info</strong> (<em>int</em>) – Whether loading succeeded (0) or not (1).</p></li>
-<li><p><strong>n_sweeps</strong> (<em>int</em>) – Sweep number from file.</p></li>
-</ul>
-</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_base.save_state_SUN">
-<span class="sig-name descname"><span class="pre">save_state_SUN</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.mc_base" title="spintoolkit_py.mc_base"><span class="pre">spintoolkit_py.mc_base</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lattice</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="lattice.html#spintoolkit_py.lattice" title="spintoolkit_py.lattice"><span class="pre">spintoolkit_py.lattice</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">Z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit_py.VecZList" title="spintoolkit_py.VecZList"><span class="pre">spintoolkit_py.VecZList</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_sweeps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sweeps_per_dump</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit_py.mc_base.save_state_SUN" title="Link to this definition"></a></dt>
-<dd><p>Save a list of SU(N) coherent states to a gzip compressed file.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>lattice</strong> – Underlying lattice.</p></li>
-<li><p><strong>Z</strong> – List of SU(N) coherent states to be saved to file.</p></li>
-<li><p><strong>n_sweeps</strong> – Current number of sweeps.</p></li>
-<li><p><strong>sweeps_per_dump</strong> – Number of sweeps per dump interval.</p></li>
+<li><p><strong>T</strong> – New temperature, finite and positive.</p></li>
+<li><p><strong>log</strong> – If true, write the new temperature to <code class="docutils literal notranslate"><span class="pre">kT.dat</span></code> in <code class="docutils literal notranslate"><span class="pre">dump_dir</span></code>. (Default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></li>
 </ul>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_base.save_state_dipole">
-<span class="sig-name descname"><span class="pre">save_state_dipole</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.mc_base" title="spintoolkit_py.mc_base"><span class="pre">spintoolkit_py.mc_base</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lattice</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="lattice.html#spintoolkit_py.lattice" title="spintoolkit_py.lattice"><span class="pre">spintoolkit_py.lattice</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit_py.Vec3List" title="spintoolkit_py.Vec3List"><span class="pre">spintoolkit_py.Vec3List</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_sweeps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sweeps_per_dump</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit_py.mc_base.save_state_dipole" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="spintoolkit.mc_base.save_state_dipole">
+<span class="sig-name descname"><span class="pre">save_state_dipole</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">lattice</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="lattice.html#spintoolkit.lattice" title="spintoolkit.lattice"><span class="pre">spintoolkit.lattice</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.Vec3List" title="spintoolkit.Vec3List"><span class="pre">spintoolkit.Vec3List</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_sweeps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sweeps_per_dump</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.mc_base.save_state_dipole" title="Link to this definition"></a></dt>
 <dd><p>Save a list of spin dipoles to a gzip compressed file.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -292,8 +241,71 @@
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_base.specific_heat_bootstrap">
-<span class="sig-name descname"><span class="pre">specific_heat_bootstrap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.mc_base" title="spintoolkit_py.mc_base"><span class="pre">spintoolkit_py.mc_base</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">L</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Energy_list</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit_py.mc_base.specific_heat_bootstrap" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="spintoolkit.mc_base.save_state_SUN">
+<span class="sig-name descname"><span class="pre">save_state_SUN</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">lattice</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="lattice.html#spintoolkit.lattice" title="spintoolkit.lattice"><span class="pre">spintoolkit.lattice</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">Z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.VecZList" title="spintoolkit.VecZList"><span class="pre">spintoolkit.VecZList</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_sweeps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sweeps_per_dump</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.mc_base.save_state_SUN" title="Link to this definition"></a></dt>
+<dd><p>Save a list of SU(N) coherent states to a gzip compressed file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lattice</strong> – Underlying lattice.</p></li>
+<li><p><strong>Z</strong> – List of SU(N) coherent states to be saved to file.</p></li>
+<li><p><strong>n_sweeps</strong> – Current number of sweeps.</p></li>
+<li><p><strong>sweeps_per_dump</strong> – Number of sweeps per dump interval.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.mc_base.load_state_dipole">
+<span class="sig-name descname"><span class="pre">load_state_dipole</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">lattice</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="lattice.html#spintoolkit.lattice" title="spintoolkit.lattice"><span class="pre">spintoolkit.lattice</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.Vec3List" title="spintoolkit.Vec3List"><span class="pre">spintoolkit.Vec3List</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sweeps_per_dump</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit.mc_base.load_state_dipole" title="Link to this definition"></a></dt>
+<dd><p>Restore the spin dipoles and the total energy returned by <code class="docutils literal notranslate"><span class="pre">Energy()</span></code> from the newest compatible snapshot in
+<code class="docutils literal notranslate"><span class="pre">dump_dir</span></code> without removing any files.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lattice</strong> – Underlying lattice.</p></li>
+<li><p><strong>s</strong> – List of spin dipoles to be loaded from file (modified in-place).
+A length-changing load raises <code class="docutils literal notranslate"><span class="pre">BufferError</span></code> while an element view or iterator is held.</p></li>
+<li><p><strong>sweeps_per_dump</strong> – Number of sweeps per dump interval.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>info</strong> (<em>int</em>) – Whether loading succeeded (0) or not (1; <code class="docutils literal notranslate"><span class="pre">s</span></code> is then untouched).</p></li>
+<li><p><strong>n_sweeps</strong> (<em>int</em>) – Sweep number from file; 0 if no snapshot loaded.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.mc_base.load_state_SUN">
+<span class="sig-name descname"><span class="pre">load_state_SUN</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">lattice</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="lattice.html#spintoolkit.lattice" title="spintoolkit.lattice"><span class="pre">spintoolkit.lattice</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">Z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.VecZList" title="spintoolkit.VecZList"><span class="pre">spintoolkit.VecZList</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sweeps_per_dump</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit.mc_base.load_state_SUN" title="Link to this definition"></a></dt>
+<dd><p>Restore the SU(N) coherent states and the total energy returned by <code class="docutils literal notranslate"><span class="pre">Energy()</span></code> from the newest compatible
+snapshot in <code class="docutils literal notranslate"><span class="pre">dump_dir</span></code> without removing any files.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lattice</strong> – Underlying lattice.</p></li>
+<li><p><strong>Z</strong> – List of SU(N) coherent states to be loaded from file (modified in-place).</p></li>
+<li><p><strong>sweeps_per_dump</strong> – Number of sweeps per dump interval.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>info</strong> (<em>int</em>) – Whether loading succeeded (0) or not (1; <code class="docutils literal notranslate"><span class="pre">Z</span></code> is then untouched).</p></li>
+<li><p><strong>n_sweeps</strong> (<em>int</em>) – Sweep number from file; 0 if no snapshot loaded.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.mc_base.specific_heat_bootstrap">
+<span class="sig-name descname"><span class="pre">specific_heat_bootstrap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">L</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Energy_list</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#spintoolkit.mc_base.specific_heat_bootstrap" title="Link to this definition"></a></dt>
 <dd><p>Calculate specific heat using bootstrap resampling.</p>
 <p>Picks <cite>n</cite> numbers randomly from <cite>Energy_list[offset:]</cite>
 to compute specific heat, and repeats this <cite>p</cite> times
@@ -303,9 +315,9 @@ to estimate the mean and error.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>L</strong> – Total number of lattice sites.</p></li>
 <li><p><strong>Energy_list</strong> – A list of recorded energies.</p></li>
-<li><p><strong>offset</strong> – Number of initial energies to skip (for thermalization).</p></li>
-<li><p><strong>n</strong> – Number of samples per bootstrap. (Default: 100)</p></li>
-<li><p><strong>p</strong> – Number of bootstrap repetitions. (Default: 100)</p></li>
+<li><p><strong>offset</strong> – Number of initial energies to skip (for thermalization); at least two must remain.</p></li>
+<li><p><strong>n</strong> – Number of samples per bootstrap. (Default: <code class="docutils literal notranslate"><span class="pre">100</span></code>)</p></li>
+<li><p><strong>p</strong> – Number of bootstrap repetitions. (Default: <code class="docutils literal notranslate"><span class="pre">100</span></code>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -318,40 +330,48 @@ to estimate the mean and error.</p>
 </dl>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.mc_base.Energy">
+<span class="sig-name descname"><span class="pre">Energy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#spintoolkit.mc_base.Energy" title="Link to this definition"></a></dt>
+<dd><p>Return the total energy of the current configuration, initially the largest finite double.</p>
+</dd></dl>
+
 <dl class="py property">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_base.beta">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">beta</span></span><a class="headerlink" href="#spintoolkit_py.mc_base.beta" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="spintoolkit.mc_base.beta">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">beta</span></span><a class="headerlink" href="#spintoolkit.mc_base.beta" title="Link to this definition"></a></dt>
 <dd><p>Inverse temperature <span class="math notranslate nohighlight">\(\beta = 1/T\)</span>.</p>
 </dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_base.dump_dir">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">dump_dir</span></span><a class="headerlink" href="#spintoolkit_py.mc_base.dump_dir" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="spintoolkit.mc_base.dump_dir">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dump_dir</span></span><a class="headerlink" href="#spintoolkit.mc_base.dump_dir" title="Link to this definition"></a></dt>
 <dd><p>Folder for saving/loading states.</p>
 </dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_base.ratio_accept">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ratio_accept</span></span><a class="headerlink" href="#spintoolkit_py.mc_base.ratio_accept" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="spintoolkit.mc_base.ratio_accept">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ratio_accept</span></span><a class="headerlink" href="#spintoolkit.mc_base.ratio_accept" title="Link to this definition"></a></dt>
 <dd><p>Acceptance ratio.</p>
 </dd></dl>
 
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_Ising">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">spintoolkit_py.</span></span><span class="sig-name descname"><span class="pre">mc_Ising</span></span><a class="headerlink" href="#spintoolkit_py.mc_Ising" title="Link to this definition"></a></dt>
-<dd><p>Bases: <a class="reference internal" href="#spintoolkit_py.mc_base" title="spintoolkit_py.mc_base"><code class="xref py py-class docutils literal notranslate"><span class="pre">spintoolkit_py.mc_base</span></code></a></p>
+<dt class="sig sig-object py" id="spintoolkit.mc_Ising">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spintoolkit.</span></span><span class="sig-name descname"><span class="pre">mc_Ising</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spintoolkit.mc_Ising" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#spintoolkit.mc_base" title="spintoolkit.mc_base"><code class="xref py py-class docutils literal notranslate"><span class="pre">spintoolkit.mc_base</span></code></a></p>
 <p>Monte Carlo Sampler for Ising spins.</p>
+<p>Each spin dipole is <span class="math notranslate nohighlight">\(\vec{S}_i=S\vec{s}_i\)</span>, where <span class="math notranslate nohighlight">\(S\)</span> is the model spin magnitude and <span class="math notranslate nohighlight">\(|\vec{s}_i|=1\)</span>.
+At each site, <span class="math notranslate nohighlight">\(\vec{s}_i\)</span> points along or opposite to the supplied Ising axis (from the initial <code class="docutils literal notranslate"><span class="pre">s[i]</span></code>).</p>
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_Ising.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spintoolkit_py.mc_Ising.__init__" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="spintoolkit.mc_Ising.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spintoolkit.mc_Ising.__init__" title="Link to this definition"></a></dt>
 <dd><p>Default constructor.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed_global</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed_local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ti</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dump_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'dump'</span></span></em><span class="sig-paren">)</span></dt>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed_global</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed_local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ti</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dump_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'dump'</span></span></em><span class="sig-paren">)</span></dt>
 <dd><p>Constructor.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -359,16 +379,16 @@ to estimate the mean and error.</p>
 <li><p><strong>seed_global</strong> – Global random seed. Random sequences are guaranteed to be independent as long as the pair (seed_global, seed_local) is unique.</p></li>
 <li><p><strong>seed_local</strong> – Local random seed. Random sequences are guaranteed to be independent as long as the pair (seed_global, seed_local) is unique.</p></li>
 <li><p><strong>Ti</strong> – Initial temperature.</p></li>
-<li><p><strong>dump_dir</strong> – Directory for saving/loading states. (Default: “dump”)</p></li>
+<li><p><strong>dump_dir</strong> – Directory for saving/loading states. (Default: <code class="docutils literal notranslate"><span class="pre">&quot;dump&quot;</span></code>)</p></li>
 </ul>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_Ising.set_random">
-<span class="sig-name descname"><span class="pre">set_random</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.mc_Ising" title="spintoolkit_py.mc_Ising"><span class="pre">spintoolkit_py.mc_Ising</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit_py.model_spin" title="spintoolkit_py.model_spin"><span class="pre">spintoolkit_py.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit_py.Vec3List" title="spintoolkit_py.Vec3List"><span class="pre">spintoolkit_py.Vec3List</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit_py.mc_Ising.set_random" title="Link to this definition"></a></dt>
-<dd><p>Randomly flip a list of spin dipoles along input Ising axes.</p>
+<dt class="sig sig-object py" id="spintoolkit.mc_Ising.set_random">
+<span class="sig-name descname"><span class="pre">set_random</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit.model_spin" title="spintoolkit.model_spin"><span class="pre">spintoolkit.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.Vec3List" title="spintoolkit.Vec3List"><span class="pre">spintoolkit.Vec3List</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.mc_Ising.set_random" title="Link to this definition"></a></dt>
+<dd><p>Randomly flip spins along their supplied Ising axes and update the total energy returned by <code class="docutils literal notranslate"><span class="pre">Energy()</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -380,8 +400,37 @@ to estimate the mean and error.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_Ising.update_heatbath">
-<span class="sig-name descname"><span class="pre">update_heatbath</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.mc_Ising" title="spintoolkit_py.mc_Ising"><span class="pre">spintoolkit_py.mc_Ising</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit_py.model_spin" title="spintoolkit_py.model_spin"><span class="pre">spintoolkit_py.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit_py.Vec3List" title="spintoolkit_py.Vec3List"><span class="pre">spintoolkit_py.Vec3List</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit_py.mc_Ising.update_heatbath" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="spintoolkit.mc_Ising.sync_energy">
+<span class="sig-name descname"><span class="pre">sync_energy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit.model_spin" title="spintoolkit.model_spin"><span class="pre">spintoolkit.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.Vec3List" title="spintoolkit.Vec3List"><span class="pre">spintoolkit.Vec3List</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.mc_Ising.sync_energy" title="Link to this definition"></a></dt>
+<dd><p>Recompute the running total energy returned by <code class="docutils literal notranslate"><span class="pre">Energy()</span></code> from the supplied Ising configuration.</p>
+<p><strong>Note:</strong> Call this method before sampling from a configuration you prepared or modified outside the sampler.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model</strong> – Underlying dipole model.</p></li>
+<li><p><strong>s</strong> – List of spin dipoles (normalization <span class="math notranslate nohighlight">\(|\vec{s}_i| = 1\)</span> required).</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.mc_Ising.update_metropolis">
+<span class="sig-name descname"><span class="pre">update_metropolis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit.model_spin" title="spintoolkit.model_spin"><span class="pre">spintoolkit.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.Vec3List" title="spintoolkit.Vec3List"><span class="pre">spintoolkit.Vec3List</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.mc_Ising.update_metropolis" title="Link to this definition"></a></dt>
+<dd><p>Perform L steps of Metropolis updates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model</strong> – Underlying model.</p></li>
+<li><p><strong>s</strong> – List of spin dipoles to be updated (normalization <span class="math notranslate nohighlight">\(|\vec{s}_i| = 1\)</span> required and fulfilled) (modified in-place).</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.mc_Ising.update_heatbath">
+<span class="sig-name descname"><span class="pre">update_heatbath</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit.model_spin" title="spintoolkit.model_spin"><span class="pre">spintoolkit.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.Vec3List" title="spintoolkit.Vec3List"><span class="pre">spintoolkit.Vec3List</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.mc_Ising.update_heatbath" title="Link to this definition"></a></dt>
 <dd><p>Perform L steps of heat-bath updates.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -393,36 +442,23 @@ to estimate the mean and error.</p>
 </dl>
 </dd></dl>
 
-<dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_Ising.update_metropolis">
-<span class="sig-name descname"><span class="pre">update_metropolis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.mc_Ising" title="spintoolkit_py.mc_Ising"><span class="pre">spintoolkit_py.mc_Ising</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit_py.model_spin" title="spintoolkit_py.model_spin"><span class="pre">spintoolkit_py.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit_py.Vec3List" title="spintoolkit_py.Vec3List"><span class="pre">spintoolkit_py.Vec3List</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit_py.mc_Ising.update_metropolis" title="Link to this definition"></a></dt>
-<dd><p>Perform L steps of Metropolis updates.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>model</strong> – Underlying model.</p></li>
-<li><p><strong>s</strong> – List of spin dipoles to be updated (normalization <span class="math notranslate nohighlight">\(|\vec{s}_i| = 1\)</span> required and fulfilled) (modified in-place).</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_dipole">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">spintoolkit_py.</span></span><span class="sig-name descname"><span class="pre">mc_dipole</span></span><a class="headerlink" href="#spintoolkit_py.mc_dipole" title="Link to this definition"></a></dt>
-<dd><p>Bases: <a class="reference internal" href="#spintoolkit_py.mc_base" title="spintoolkit_py.mc_base"><code class="xref py py-class docutils literal notranslate"><span class="pre">spintoolkit_py.mc_base</span></code></a></p>
+<dt class="sig sig-object py" id="spintoolkit.mc_dipole">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spintoolkit.</span></span><span class="sig-name descname"><span class="pre">mc_dipole</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spintoolkit.mc_dipole" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#spintoolkit.mc_base" title="spintoolkit.mc_base"><code class="xref py py-class docutils literal notranslate"><span class="pre">spintoolkit.mc_base</span></code></a></p>
 <p>Monte Carlo Sampler for spin dipoles.</p>
+<p>Each spin dipole is <span class="math notranslate nohighlight">\(\vec{S}_i=S\vec{s}_i\)</span>, where <span class="math notranslate nohighlight">\(S\)</span> is the model spin magnitude and <span class="math notranslate nohighlight">\(|\vec{s}_i|=1\)</span>.</p>
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_dipole.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spintoolkit_py.mc_dipole.__init__" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="spintoolkit.mc_dipole.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spintoolkit.mc_dipole.__init__" title="Link to this definition"></a></dt>
 <dd><p>Default constructor.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed_global</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed_local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ti</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dump_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'dump'</span></span></em><span class="sig-paren">)</span></dt>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed_global</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed_local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ti</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dump_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'dump'</span></span></em><span class="sig-paren">)</span></dt>
 <dd><p>Constructor.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -430,16 +466,16 @@ to estimate the mean and error.</p>
 <li><p><strong>seed_global</strong> – Global random seed. Random sequences are guaranteed to be independent as long as the pair (seed_global, seed_local) is unique.</p></li>
 <li><p><strong>seed_local</strong> – Local random seed. Random sequences are guaranteed to be independent as long as the pair (seed_global, seed_local) is unique.</p></li>
 <li><p><strong>Ti</strong> – Initial temperature.</p></li>
-<li><p><strong>dump_dir</strong> – Directory for saving/loading states. (Default: “dump”)</p></li>
+<li><p><strong>dump_dir</strong> – Directory for saving/loading states. (Default: <code class="docutils literal notranslate"><span class="pre">&quot;dump&quot;</span></code>)</p></li>
 </ul>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_dipole.set_random">
-<span class="sig-name descname"><span class="pre">set_random</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.mc_dipole" title="spintoolkit_py.mc_dipole"><span class="pre">spintoolkit_py.mc_dipole</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit_py.model_spin" title="spintoolkit_py.model_spin"><span class="pre">spintoolkit_py.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit_py.Vec3List" title="spintoolkit_py.Vec3List"><span class="pre">spintoolkit_py.Vec3List</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit_py.mc_dipole.set_random" title="Link to this definition"></a></dt>
-<dd><p>Randomize a list of spin dipoles on the <span class="math notranslate nohighlight">\(S^2\)</span> sphere uniformly.</p>
+<dt class="sig sig-object py" id="spintoolkit.mc_dipole.set_random">
+<span class="sig-name descname"><span class="pre">set_random</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit.model_spin" title="spintoolkit.model_spin"><span class="pre">spintoolkit.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.Vec3List" title="spintoolkit.Vec3List"><span class="pre">spintoolkit.Vec3List</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.mc_dipole.set_random" title="Link to this definition"></a></dt>
+<dd><p>Sample spin directions uniformly on <span class="math notranslate nohighlight">\(S^2\)</span> and update the total energy returned by <code class="docutils literal notranslate"><span class="pre">Energy()</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -451,23 +487,49 @@ to estimate the mean and error.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_dipole.update_heatbath">
-<span class="sig-name descname"><span class="pre">update_heatbath</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.mc_dipole" title="spintoolkit_py.mc_dipole"><span class="pre">spintoolkit_py.mc_dipole</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit_py.model_spin" title="spintoolkit_py.model_spin"><span class="pre">spintoolkit_py.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit_py.Vec3List" title="spintoolkit_py.Vec3List"><span class="pre">spintoolkit_py.Vec3List</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit_py.mc_dipole.update_heatbath" title="Link to this definition"></a></dt>
-<dd><p>Perform L steps of heat-bath updates (currently does not support single-ion anisotropy yet).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>model</strong> – Underlying model.</p></li>
-<li><p><strong>s</strong> – List of spin dipoles to be updated (normalization <span class="math notranslate nohighlight">\(|\vec{s}_i| = 1\)</span> required and fulfilled) (modified in-place).</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_dipole.update_metropolis">
-<span class="sig-name descname"><span class="pre">update_metropolis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.mc_dipole" title="spintoolkit_py.mc_dipole"><span class="pre">spintoolkit_py.mc_dipole</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit_py.model_spin" title="spintoolkit_py.model_spin"><span class="pre">spintoolkit_py.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit_py.Vec3List" title="spintoolkit_py.Vec3List"><span class="pre">spintoolkit_py.Vec3List</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit_py.mc_dipole.update_metropolis" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="spintoolkit.mc_dipole.update_metropolis">
+<span class="sig-name descname"><span class="pre">update_metropolis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit.model_spin" title="spintoolkit.model_spin"><span class="pre">spintoolkit.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.Vec3List" title="spintoolkit.Vec3List"><span class="pre">spintoolkit.Vec3List</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p_fresh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.mc_dipole.update_metropolis" title="Link to this definition"></a></dt>
 <dd><p>Perform L steps of Metropolis updates.</p>
+<p>For finite <code class="docutils literal notranslate"><span class="pre">sigma</span></code>, the local proposal at site <span class="math notranslate nohighlight">\(i\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[\vec{s}_i' = \frac{\vec{s}_i + \vec{\xi}}{|\vec{s}_i + \vec{\xi}|},\]</div>
+<p>where the components of <span class="math notranslate nohighlight">\(\vec{\xi}\)</span> are independent Gaussian variables with mean zero
+and standard deviation <code class="docutils literal notranslate"><span class="pre">sigma</span></code>.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">sigma</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code> (the default) or positive infinity,
+each step proposes a spin direction drawn uniformly from the unit sphere <span class="math notranslate nohighlight">\(S^2\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model</strong> – Underlying model.</p></li>
+<li><p><strong>s</strong> – List of spin dipoles to be updated (normalization <span class="math notranslate nohighlight">\(|\vec{s}_i| = 1\)</span> required and fulfilled) (modified in-place).</p></li>
+<li><p><strong>sigma</strong> – Positive proposal width (default <code class="docutils literal notranslate"><span class="pre">None</span></code>). For tuning during thermalization, see <a class="reference internal" href="#spintoolkit.tune_metropolis_step_size" title="spintoolkit.tune_metropolis_step_size"><code class="xref py py-func docutils literal notranslate"><span class="pre">tune_metropolis_step_size()</span></code></a>.</p></li>
+<li><p><strong>p_fresh</strong> – Probability in [0, 1] of using a uniform proposal for a step when <code class="docutils literal notranslate"><span class="pre">sigma</span></code> is finite; inactive otherwise. (Default: <code class="docutils literal notranslate"><span class="pre">0.0</span></code>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.mc_dipole.sync_energy">
+<span class="sig-name descname"><span class="pre">sync_energy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit.model_spin" title="spintoolkit.model_spin"><span class="pre">spintoolkit.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.Vec3List" title="spintoolkit.Vec3List"><span class="pre">spintoolkit.Vec3List</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.mc_dipole.sync_energy" title="Link to this definition"></a></dt>
+<dd><p>Recompute the running total energy returned by <code class="docutils literal notranslate"><span class="pre">Energy()</span></code> from the supplied spins.</p>
+<p><strong>Note:</strong> Call this method before sampling from a configuration you prepared or modified outside the sampler.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model</strong> – Underlying model.</p></li>
+<li><p><strong>s</strong> – List of spin dipoles (normalization <span class="math notranslate nohighlight">\(|\vec{s}_i| = 1\)</span> required).</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.mc_dipole.update_heatbath">
+<span class="sig-name descname"><span class="pre">update_heatbath</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit.model_spin" title="spintoolkit.model_spin"><span class="pre">spintoolkit.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.Vec3List" title="spintoolkit.Vec3List"><span class="pre">spintoolkit.Vec3List</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.mc_dipole.update_heatbath" title="Link to this definition"></a></dt>
+<dd><p>Perform L steps of heat-bath updates (currently does not support single-ion
+anisotropy, a quadrupole coupling, or a dipole-dipole interaction that couples a
+site to its own images anisotropically).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -479,15 +541,17 @@ to estimate the mean and error.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_dipole.update_overrelax">
-<span class="sig-name descname"><span class="pre">update_overrelax</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.mc_dipole" title="spintoolkit_py.mc_dipole"><span class="pre">spintoolkit_py.mc_dipole</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit_py.model_spin" title="spintoolkit_py.model_spin"><span class="pre">spintoolkit_py.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit_py.Vec3List" title="spintoolkit_py.Vec3List"><span class="pre">spintoolkit_py.Vec3List</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_visit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit_py.mc_dipole.update_overrelax" title="Link to this definition"></a></dt>
-<dd><p>Perform L steps of over-relaxation updates (reflect a spin wrt to its local field, i.e., precess by <span class="math notranslate nohighlight">\(\pi\)</span>).</p>
+<dt class="sig sig-object py" id="spintoolkit.mc_dipole.update_overrelax">
+<span class="sig-name descname"><span class="pre">update_overrelax</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit.model_spin" title="spintoolkit.model_spin"><span class="pre">spintoolkit.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.Vec3List" title="spintoolkit.Vec3List"><span class="pre">spintoolkit.Vec3List</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_visit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.mc_dipole.update_overrelax" title="Link to this definition"></a></dt>
+<dd><p>Perform L steps of over-relaxation updates (reflect a spin wrt to its local
+field, i.e., precess by <span class="math notranslate nohighlight">\(\pi\)</span>), under the same restrictions as
+<code class="docutils literal notranslate"><span class="pre">update_heatbath</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>model</strong> – Underlying model.</p></li>
 <li><p><strong>s</strong> – List of spin dipoles to be updated (normalization <span class="math notranslate nohighlight">\(|\vec{s}_i| = 1\)</span> required and fulfilled) (modified in-place).</p></li>
-<li><p><strong>random_visit</strong> – If true, visit sites randomly; otherwise, visit sites sequentially. (Default: True)</p></li>
+<li><p><strong>random_visit</strong> – If true, visit sites randomly; otherwise, visit sites sequentially. (Default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></li>
 </ul>
 </dd>
 </dl>
@@ -496,19 +560,19 @@ to estimate the mean and error.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_SUN">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">spintoolkit_py.</span></span><span class="sig-name descname"><span class="pre">mc_SUN</span></span><a class="headerlink" href="#spintoolkit_py.mc_SUN" title="Link to this definition"></a></dt>
-<dd><p>Bases: <a class="reference internal" href="#spintoolkit_py.mc_base" title="spintoolkit_py.mc_base"><code class="xref py py-class docutils literal notranslate"><span class="pre">spintoolkit_py.mc_base</span></code></a></p>
+<dt class="sig sig-object py" id="spintoolkit.mc_SUN">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spintoolkit.</span></span><span class="sig-name descname"><span class="pre">mc_SUN</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spintoolkit.mc_SUN" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#spintoolkit.mc_base" title="spintoolkit.mc_base"><code class="xref py py-class docutils literal notranslate"><span class="pre">spintoolkit.mc_base</span></code></a></p>
 <p>Monte Carlo Sampler for SU(N) coherent states.</p>
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_SUN.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spintoolkit_py.mc_SUN.__init__" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="spintoolkit.mc_SUN.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spintoolkit.mc_SUN.__init__" title="Link to this definition"></a></dt>
 <dd><p>Default constructor.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed_global</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed_local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ti</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dump_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'dump'</span></span></em><span class="sig-paren">)</span></dt>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed_global</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed_local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ti</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dump_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'dump'</span></span></em><span class="sig-paren">)</span></dt>
 <dd><p>Constructor.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -516,16 +580,16 @@ to estimate the mean and error.</p>
 <li><p><strong>seed_global</strong> – Global random seed. Random sequences are guaranteed to be independent as long as the pair (seed_global, seed_local) is unique.</p></li>
 <li><p><strong>seed_local</strong> – Local random seed. Random sequences are guaranteed to be independent as long as the pair (seed_global, seed_local) is unique.</p></li>
 <li><p><strong>Ti</strong> – Initial temperature.</p></li>
-<li><p><strong>dump_dir</strong> – Directory for saving/loading states. (Default: “dump”)</p></li>
+<li><p><strong>dump_dir</strong> – Directory for saving/loading states. (Default: <code class="docutils literal notranslate"><span class="pre">&quot;dump&quot;</span></code>)</p></li>
 </ul>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_SUN.set_random">
-<span class="sig-name descname"><span class="pre">set_random</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.mc_SUN" title="spintoolkit_py.mc_SUN"><span class="pre">spintoolkit_py.mc_SUN</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit_py.model_spin" title="spintoolkit_py.model_spin"><span class="pre">spintoolkit_py.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">Z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit_py.VecZList" title="spintoolkit_py.VecZList"><span class="pre">spintoolkit_py.VecZList</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit_py.mc_SUN.set_random" title="Link to this definition"></a></dt>
-<dd><p>Randomize a list of SU(N) coherent states on the <span class="math notranslate nohighlight">\(S^{2N-2}\)</span> sphere uniformly.</p>
+<dt class="sig sig-object py" id="spintoolkit.mc_SUN.set_random">
+<span class="sig-name descname"><span class="pre">set_random</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit.model_spin" title="spintoolkit.model_spin"><span class="pre">spintoolkit.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">Z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.VecZList" title="spintoolkit.VecZList"><span class="pre">spintoolkit.VecZList</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.mc_SUN.set_random" title="Link to this definition"></a></dt>
+<dd><p>Sample normalized SU(N) coherent states uniformly on the unit sphere <span class="math notranslate nohighlight">\(S^{2N-1}\subset\mathbb{C}^N\)</span> and update the total energy returned by <code class="docutils literal notranslate"><span class="pre">Energy()</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -537,14 +601,39 @@ to estimate the mean and error.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="spintoolkit_py.mc_SUN.update_metropolis">
-<span class="sig-name descname"><span class="pre">update_metropolis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#spintoolkit_py.mc_SUN" title="spintoolkit_py.mc_SUN"><span class="pre">spintoolkit_py.mc_SUN</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit_py.model_spin" title="spintoolkit_py.model_spin"><span class="pre">spintoolkit_py.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">Z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit_py.VecZList" title="spintoolkit_py.VecZList"><span class="pre">spintoolkit_py.VecZList</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit_py.mc_SUN.update_metropolis" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="spintoolkit.mc_SUN.sync_energy">
+<span class="sig-name descname"><span class="pre">sync_energy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit.model_spin" title="spintoolkit.model_spin"><span class="pre">spintoolkit.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">Z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.VecZList" title="spintoolkit.VecZList"><span class="pre">spintoolkit.VecZList</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.mc_SUN.sync_energy" title="Link to this definition"></a></dt>
+<dd><p>Recompute the running total energy returned by <code class="docutils literal notranslate"><span class="pre">Energy()</span></code> from the supplied coherent states.</p>
+<p><strong>Note:</strong> Call this method before sampling from a configuration you prepared or modified outside the sampler.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model</strong> – Underlying SU(N) model.</p></li>
+<li><p><strong>Z</strong> – List of SU(N) coherent states.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spintoolkit.mc_SUN.update_metropolis">
+<span class="sig-name descname"><span class="pre">update_metropolis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="model_spin.html#spintoolkit.model_spin" title="spintoolkit.model_spin"><span class="pre">spintoolkit.model_spin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">Z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="linear_algebra.html#spintoolkit.VecZList" title="spintoolkit.VecZList"><span class="pre">spintoolkit.VecZList</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p_fresh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#spintoolkit.mc_SUN.update_metropolis" title="Link to this definition"></a></dt>
 <dd><p>Perform L steps of Metropolis updates.</p>
+<p>For finite <code class="docutils literal notranslate"><span class="pre">sigma</span></code>, the local proposal for the spinor at site <span class="math notranslate nohighlight">\(i\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[\vec{Z}_i' = \frac{\vec{Z}_i + \vec{\xi}}{|\vec{Z}_i + \vec{\xi}|},\]</div>
+<p>where the real and imaginary parts of all components of <span class="math notranslate nohighlight">\(\vec{\xi}\)</span> are independent
+Gaussian variables with mean zero and standard deviation <code class="docutils literal notranslate"><span class="pre">sigma</span></code>.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">sigma</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code> (the default) or positive infinity, each step normalizes a fresh complex vector
+formed from <span class="math notranslate nohighlight">\(2N\)</span> independent standard normal draws. The proposed spinor is then uniform
+on the unit sphere <span class="math notranslate nohighlight">\(S^{2N-1}\subset\mathbb{C}^N\)</span>, with arbitrary overall phase.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>model</strong> – Underlying model.</p></li>
 <li><p><strong>Z</strong> – List of SU(N) coherent states to be updated (normalization <span class="math notranslate nohighlight">\(|\vec{Z}_i|=1\)</span> required and fulfilled) (modified in-place).</p></li>
+<li><p><strong>sigma</strong> – Positive proposal width (default <code class="docutils literal notranslate"><span class="pre">None</span></code>). For tuning during thermalization, see <a class="reference internal" href="#spintoolkit.tune_metropolis_step_size" title="spintoolkit.tune_metropolis_step_size"><code class="xref py py-func docutils literal notranslate"><span class="pre">tune_metropolis_step_size()</span></code></a>.</p></li>
+<li><p><strong>p_fresh</strong> – Probability in [0, 1] of using a uniform proposal for a step when <code class="docutils literal notranslate"><span class="pre">sigma</span></code> is finite; inactive otherwise. (Default: <code class="docutils literal notranslate"><span class="pre">0.0</span></code>)</p></li>
 </ul>
 </dd>
 </dl>
@@ -553,13 +642,36 @@ to estimate the mean and error.</p>
 </dd></dl>
 
 </section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="spintoolkit.tune_metropolis_step_size">
+<span class="sig-prename descclassname"><span class="pre">spintoolkit.</span></span><span class="sig-name descname"><span class="pre">tune_metropolis_step_size</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_current</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ratio_accept_measured</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ratio_accept_target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.4</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#spintoolkit.tune_metropolis_step_size" title="Link to this definition"></a></dt>
+<dd><p>Return the proposal width <code class="docutils literal notranslate"><span class="pre">sigma</span></code> of <code class="docutils literal notranslate"><span class="pre">update_metropolis</span></code> adjusted toward a target acceptance ratio:</p>
+<div class="math notranslate nohighlight">
+\[\sigma_\text{new} = \sigma_\text{current} \times \min \left(2, \max \left(0.5, \sqrt{r_\text{measured} / r_\text{target}}\right) \right),\]</div>
+<p>kept inside <span class="math notranslate nohighlight">\([10^{-4}, 3]\)</span>.</p>
+<p><strong>Note:</strong> Tune the width only during thermalization. Keep it fixed during measurements to sample the Boltzmann distribution.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sigma_current</strong> – Current proposal width, finite and positive.</p></li>
+<li><p><strong>ratio_accept_measured</strong> – Measured acceptance ratio <span class="math notranslate nohighlight">\(r_\text{measured}\)</span>, inside [0, 1].</p></li>
+<li><p><strong>ratio_accept_target</strong> – Target acceptance ratio <span class="math notranslate nohighlight">\(r_\text{target}\)</span>, inside (0, 1). (Default: <code class="docutils literal notranslate"><span class="pre">0.4</span></code>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="spinwave.html" class="btn btn-neutral float-left" title="Classes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="rotation.html" class="btn btn-neutral float-right" title="Class" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="spinwave.html" class="btn btn-neutral float-left" title="Spin Wave" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="dynamics.html" class="btn btn-neutral float-right" title="Dynamics" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
