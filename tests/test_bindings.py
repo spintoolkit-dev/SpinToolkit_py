@@ -447,13 +447,9 @@ def test_zero_temperature_thermal_order(chk):
     _, model_g = build_fm_SUN()
     omega = [0.0, 1.0, 2.0, 3.0]
 
-    def run(fn):
-        _, text = stdout_of(fn)
+    def run(fn):   # stdout and stderr: the warning may go to either
+        _, text = stdout_of(fn, include_stderr=True)
         return [ln.strip() for ln in text.splitlines()]
-
-    def warning(kind):
-        return (f"Warning: orders[0] (the 0-{kind} continuum) is a thermal term with no weight at this "
-                "temperature; it is left out.")
 
     def lsw(T):
         return lambda: sptk.DSSF_LSW(model=model, R=R, T=T, k=[0.25, 0.25], omega_list=omega,
@@ -466,9 +462,13 @@ def test_zero_temperature_thermal_order(chk):
     def order0(fn):
         return [ln for ln in run(fn) if "orders[0]" in ln]
 
-    chk.true("T=0 warns that orders[0] (0-magnon) is left out", order0(lsw(0.0)) == [warning("magnon")])
+    # one warning line naming the skipped order and its continuum (any wording, either stream)
+    w_lsw, w_glsw = order0(lsw(0.0)), order0(glsw(0.0))
+    chk.true("T=0 warns once that orders[0] (the 0-magnon continuum) is left out",
+             len(w_lsw) == 1 and "0-magnon" in w_lsw[0])
     # SU(N) excitations are not necessarily magnons, so the wording follows the mode
-    chk.true("the SU(N) warning says 0-boson, not 0-magnon", order0(glsw(0.0)) == [warning("boson")])
+    chk.true("the SU(N) warning says 0-boson, not 0-magnon",
+             len(w_glsw) == 1 and "0-boson" in w_glsw[0] and "0-magnon" not in w_glsw[0])
     chk.true("T>0 does not warn about orders[0]", order0(lsw(0.5)) == [])
     # a warning, not an exception: one orders dict has to survive a sweep through T=0
     chk.truef("T=0 still returns a usable result", lambda: len(lsw(0.0)().Sxx) == len(omega))

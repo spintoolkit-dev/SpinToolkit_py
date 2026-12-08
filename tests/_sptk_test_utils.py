@@ -40,23 +40,29 @@ def suppress_stdout():
         os.close(saved)
 
 
-def stdout_of(fn):
-    """Return ``(fn(), everything the library wrote to fd 1 while it ran)``.
+def stdout_of(fn, include_stderr=False):
+    """Return ``(fn(), everything the library wrote to fd 1 while it ran)``; with
+    ``include_stderr``, fd 2 goes to the same capture.
 
     Same fd-level mechanism as ``suppress_stdout`` (the compiled library's stream is bound at
     import time, so rebinding ``sys.stdout`` misses it) but capturing to a temp file instead of
     discarding, so the presence, absence, or wording of a banner or warning can be asserted.
     """
+    fds = (1, 2) if include_stderr else (1,)
     sys.stdout.flush()
-    saved = os.dup(1)
+    sys.stderr.flush()
+    saved = [os.dup(fd) for fd in fds]
     with tempfile.TemporaryFile(mode="w+") as tf:
         try:
-            os.dup2(tf.fileno(), 1)
+            for fd in fds:
+                os.dup2(tf.fileno(), fd)
             out = fn()
             sys.stdout.flush()
+            sys.stderr.flush()
         finally:
-            os.dup2(saved, 1)
-            os.close(saved)
+            for fd, s in zip(fds, saved):
+                os.dup2(s, fd)
+                os.close(s)
         tf.seek(0)
         return out, tf.read()
 

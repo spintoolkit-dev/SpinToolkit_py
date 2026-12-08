@@ -5,7 +5,9 @@
   * INS_intensity = |f(|k|)|^2 sum_{mu nu} (delta - k_mu k_nu / k^2) S^{mu nu}. On a cubic ferromagnet
     ordered along z the one-magnon weight is transverse (Sxx = Syy, Szz = 0), so k || z sees
     Sxx + Syy and k || x sees Syy only: exactly half, bin by bin.
-  * |k| is in inverse length of the chosen unit; the polarization factor is undefined at k = 0 (NaN).
+  * ``unit`` is the length unit of the lattice vectors (default angstrom): INS_intensity evaluates the
+    form factor at |k| converted to inverse angstroms, so a lattice read in nm gives a ten times smaller
+    |k|. The polarization factor is undefined at k = 0 (NaN).
 """
 import sys
 

@@ -48,12 +48,14 @@ jobs:
         # The package is public, so this needs no credentials.
         run: docker pull "${{ steps.image.outputs.ref }}"
 
-      - name: Report what the image says it is
-        shell: bash   # -eo pipefail, so a failed import is not masked by tee
+      - name: Check that the image is the advertised release
+        shell: bash   # -eo pipefail: a failed import stops the step
         run: |
-          docker run --rm "${{ steps.image.outputs.ref }}" python3 -c \
-            "import spintoolkit as s; print('__version__:', s.__version__)" \
-            | tee -a "$GITHUB_STEP_SUMMARY"
+          V="$(docker run --rm "${{ steps.image.outputs.ref }}" python3 -c \
+            "import spintoolkit as s; print(s.__version__)")"
+          echo "__version__: $V" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$V" = "${{ steps.image.outputs.tag }}" ] || {
+            echo "::error::the image reports __version__ $V, not the advertised tag ${{ steps.image.outputs.tag }}"; exit 1; }
 
       - name: Run the suite against it
         env:
