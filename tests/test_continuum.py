@@ -114,6 +114,10 @@ def test_lsw_glsw_agree(chk):
         xy, zz = float(np.max(np.abs(c3[:2]))), float(np.max(np.abs(c3[2])))
         chk.true(f"{tag} 3-particle: transverse only (longitudinal peak / transverse {zz / max(xy, 1e-300):.0e})",
                  zz < 1e-9 * xy)
+        # axial symmetry about the ordered moment: Sxx = Syy bin by bin (measured to 1e-15)
+        dxy = float(np.max(np.abs(c3[0] - c3[1])))
+        chk.true(f"{tag} 3-particle: Sxx = Syy in every bin (max difference / peak {dxy / max(xy, 1e-300):.0e})",
+                 dxy < 1e-9 * xy)
 
     # measured L1 at the floor: 2.0e-4 (2-particle), 2.6e-3 (3-particle); bounds 10x above
     m2 = shape_mismatch(t2l, t2g)

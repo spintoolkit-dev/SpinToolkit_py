@@ -44,30 +44,37 @@ if [[ -n "$untagged" ]]; then
     printf '%s\n' "$untagged" | sed 's/^/  /'; } >&2
   exit 1
 fi
-# The short name with no tag is refused too, but only as an image operand: in each container command (backslash
-# continuations joined), the first whitespace-separated `spintoolkit[:TAG]` or `<path>/spintoolkit[:TAG]`, other than the
-# value of --name or --hostname, is the image (for `tag`, both images) and must carry a tag; the container's command
-# after it (or after an Apptainer .sif file) is not scanned, so `python3 -c "import spintoolkit"` there is no image.
+# The short name with no tag is refused too, but only as an image operand. Each line (backslash continuations joined)
+# is read token by token: a container command starts at `docker|podman [container|image] run|pull|create|tag` or
+# `apptainer pull|run|exec|shell|build`, and its image is the first `spintoolkit[:TAG]` or `<path>/spintoolkit[:TAG]`
+# that is not the value of --name or --hostname (for `tag`, the first two). That image must carry a tag. The command's
+# own arguments after it (`python3 -c "import spintoolkit"`), anything after an Apptainer .sif file, and anything after
+# a shell separator (&&, ||, |, ;) are not images, but the next container command on the line is checked again.
 untagged="$(cd "$ROOT" && awk '
   FNR == 1 { buf = "" }
   {
     if (buf == "") start = FNR
     s = $0; cont = (s ~ /\\[[:space:]]*$/); sub(/\\[[:space:]]*$/, "", s); buf = buf " " s
     if (cont) next
-    if (buf ~ /(docker|podman)[[:space:]]+((container|image)[[:space:]]+)?(run|pull|create|tag)[[:space:]]|apptainer[[:space:]]+(pull|run|exec|shell|build)[[:space:]]/) {
-      n = split(buf, w, /[[:space:]]+/); prev = ""; both = (buf ~ /(docker|podman)[[:space:]]+(image[[:space:]]+)?tag[[:space:]]/)   # tag SOURCE TARGET
-      for (i = 1; i <= n; i++) {
-        t = w[i]; gsub(/^[`"'"'"']+|[`"'"'"']+$/, "", t)
-        if (prev != "--name" && prev != "--hostname") {
-          u = t; sub(/^docker:\/\//, "", u)
-          if (u ~ /\.sif$/) break
-          if (u ~ /^([^[:space:]]*\/)?spintoolkit(:[^\/]*)?$/) {
-            if (u ~ /spintoolkit$/) { print FILENAME ":" start ": " t; break }
-            if (!both) break
-          }
+    n = split(buf, w, /[[:space:]]+/); left = 0; prev = ""
+    for (i = 1; i <= n; i++) { v[i] = w[i]; gsub(/^[`"'"'"'$(]+|[`"'"'"');]+$/, "", v[i]) }
+    v[n + 1] = ""; v[n + 2] = ""
+    for (i = 1; i <= n; i++) {
+      j = i + 1
+      if ((v[i] == "docker" || v[i] == "podman") && (v[j] == "container" || v[j] == "image")) j++
+      if ((v[i] == "docker" || v[i] == "podman") && v[j] ~ /^(run|pull|create|tag)$/) { left = (v[j] == "tag") ? 2 : 1; prev = ""; i = j; continue }
+      if (v[i] == "apptainer" && v[j] ~ /^(pull|run|exec|shell|build)$/) { left = 1; prev = ""; i = j; continue }
+      if (w[i] ~ /^(&&|\|\||\||;)$/) { left = 0; continue }
+      if (left && prev != "--name" && prev != "--hostname") {
+        u = v[i]; sub(/^docker:\/\//, "", u)
+        if (u ~ /\.sif$/) left = 0
+        else if (u ~ /^([^[:space:]]*\/)?spintoolkit(:[^\/]*)?$/) {
+          if (u ~ /spintoolkit$/) print FILENAME ":" start ": " v[i]
+          left--
         }
-        prev = t
       }
+      if (w[i] ~ /;$/) left = 0
+      prev = v[i]
     }
     buf = ""
   }' "${DOCS[@]}")"

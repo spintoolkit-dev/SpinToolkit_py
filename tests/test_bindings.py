@@ -415,6 +415,19 @@ def test_orders_argument(chk):
     chk.raises("the 1.6.2 DOS call (maxeval_2magnon=, maxeval_3magnon=, broadening=, ...) is refused", TypeError,
                lambda: dos(maxeval_2magnon=10000, maxeval_3magnon=0, broadening="Gaussian", sigma_or_eta=SIGMA,
                            epsilon=1e-4))
+    # each n is its own continuum: on the gapped chain at k=0 the 2- and 3-magnon bands are disjoint (measured
+    # [2.24, 3.00] and [3.35, 4.24]), and each broadened DOS lies within its own band edges
+    wd = np.linspace(1.5, 5.5, 161)
+    band = {n: sptk.DOS_LSW(model=mc, R=Rc, k=[0.0], omega_list=wd.tolist(), n=n, maxeval=10000) for n in (2, 3)}
+    chk.true("chain at k=0: the 3-magnon band lies above the 2-magnon band",
+             band[2].omega_min < band[2].omega_max < band[3].omega_min < band[3].omega_max)
+    for n in (2, 3):
+        d = np.asarray(sptk.DOS_LSW(model=mc, R=Rc, k=[0.0], omega_list=wd.tolist(), n=n, maxeval=10000,
+                                    sigma=SIGMA).dos)
+        within = (wd > band[n].omega_min - 4 * SIGMA) & (wd < band[n].omega_max + 4 * SIGMA)
+        frac = float(np.sum(d[within]) / max(np.sum(d), 1e-300))
+        chk.true(f"broadened n={n} DOS lies within its own band edges ({frac:.4f} of its weight)",
+                 np.sum(d) > 0 and frac > 0.999)
     edges = dos(n=2, maxeval=10000)
     chk.true("DOS without broadening returns the band edges alone",
              len(edges.dos) == 0 and edges.omega_min < edges.omega_max)
