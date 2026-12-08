@@ -179,7 +179,10 @@ def test_k_map(chk):
         nearest = np.argmin(dist, axis=1)
         return bool(np.all(dist[np.arange(len(got)), nearest] < 1e-9) and len(set(nearest)) == len(ref))
 
+    # The 1.7.0 docstring calls density the "number of points along each linear dimension"; the image counts
+    # intervals (density + 1 points per edge, both vertices included), and this pins that behavior.
     chk.true("unit square, density 5: 36 points", matches(2, 5, [0.0, 0.0], [1.0, 0.0], [0.0, 1.0]))
+    chk.true("density 1: the four vertices", matches(2, 1, [0.0, 0.0], [1.0, 0.0], [0.0, 1.0]))
     chk.true("skew, offset parallelogram", matches(2, 4, [0.1, 0.2], [0.6, 0.3], [-0.2, 0.9]))
     chk.true("3D parallelogram", matches(3, 4, [0.0, 0.0, 0.5], [1.0, 1.0, 0.5], [0.0, 0.0, 1.5]))
     chk.raises("density 0 is refused", ValueError,

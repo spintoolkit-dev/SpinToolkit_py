@@ -211,6 +211,15 @@ def test_symmetric_couplings(chk):
         sptk.set_dipole_random(seed=seed, s=s)
         chk.close(f"random state {seed}: same energy", sym.energy_dipole(s=s),
                   explicit.energy_dipole(s=s), atol=1e-12)
+    # Pinned to the analytic value, so a Jx<->Jy swap shared by both builds is caught: spins along +-x with the
+    # sign set by the column m0 as (+, +, -). Per site, S^2 [J_x(x bond) * (1 - 1 - 1) + J_x(y bond) * 3] / 3
+    # = (1/4)(-1 + 1.5)/3 = 1/24; the swapped couplings give (1/4)(-0.5 + 3)/3 = 5/24.
+    sign = (1.0, 1.0, -1.0)
+    cols = sptk.Vec3List(latt.total_sites(), sptk.Vec3(0.0, 0.0, 1.0))
+    for i in range(latt.total_sites()):
+        cols[i] = sptk.Vec3(sign[latt.site2coor(site=i)[0][0]], 0.0, 0.0)
+    chk.close("x-polarized columns (+, +, -): E/L = 1/24 for both builds",
+              [sym.energy_dipole(s=cols), explicit.energy_dipole(s=cols)], [1 / 24, 1 / 24], atol=1e-12)
     with suppress_stdout():
         bare = sptk.lattice(name="square", basis_A=[[3, 0], [0, 3]], verbose=False)
         nocryst = sptk.model_spin(S=0.5, mode="dipole", lattice=bare, verbose=False)
