@@ -46,36 +46,57 @@ if [[ -n "$untagged" ]]; then
   exit 1
 fi
 # The short name with no tag is refused too, but only as an image operand. Each line (backslash continuations joined)
-# is read token by token: a container command starts at `docker|podman [container|image] run|pull|create|tag` or
-# `apptainer pull|run|exec|shell|build`, and its image is the first `spintoolkit[:TAG]` or `<path>/spintoolkit[:TAG]`
-# that is not the value of --name or --hostname (for `tag`, the first two). That image must carry a tag. The command's
-# own arguments after it (`python3 -c "import spintoolkit"`), anything after an Apptainer .sif file, and anything after
-# a shell separator (&&, ||, |, ;) are not images, but the next container command on the line is checked again.
-untagged="$(cd "$ROOT" && awk '
+# is split into words, every shell separator (; | && || ( ) $( and the backtick) its own word even when glued. A
+# container command starts at `docker|podman [GLOBAL OPTIONS] [container|image] run|pull|create|tag` or
+# `apptainer|singularity pull|run|exec|shell|build`; its options are skipped with the value of each option that takes
+# one (VALUE_OPTS), and the first remaining word is its image (for `tag`, the first two). A `spintoolkit` or
+# `<path>/spintoolkit` image there must carry a tag; the container's own arguments after it
+# (`python3 -c "import spintoolkit"`) are not images.
+VALUE_OPTS="-a --attach --add-host --annotation --arch --authfile --blkio-weight --blkio-weight-device -c --cap-add
+  --cap-drop --cert-dir --cgroup-parent --cgroupns --cidfile --conmon-pidfile --cpu-period --cpu-quota --cpu-shares
+  --cpus --cpuset-cpus --cpuset-mems --creds --decryption-key --detach-keys --device --device-cgroup-rule
+  --device-read-bps --device-read-iops --device-write-bps --device-write-iops --dns --dns-option --dns-search
+  --domainname -e --entrypoint --env --env-file --expose --gidmap --gpus --group-add -h --health-cmd
+  --health-interval --health-retries --health-start-period --health-timeout --hostname --ip --ip6 --ipc --isolation
+  -l --label --label-file --link --log-driver --log-opt -m --mac-address --memory --memory-reservation --memory-swap
+  --memory-swappiness --mount --name --network --net --network-alias --oom-score-adj --os -p --pid --pids-limit
+  --platform --pod --publish --pull --restart --runtime --secret --security-opt --shm-size --stop-signal
+  --stop-timeout --storage-opt --sysctl --tmpfs --tz -u --uidmap --ulimit --umask --user --userns --uts -v
+  --variant --volume --volume-driver --volumes-from -w --workdir
+  -B --bind -H --home -o --overlay --pwd --app --network-args --security -S --scratch -W --build-arg --section --dir
+  --library"
+GLOBAL_OPTS="--config --context -H --host --log-level --tlscacert --tlscert --tlskey --cgroup-manager --conmon
+  --connection --events-backend --hooks-dir --identity --imagestore --module --network-cmd-path --network-config-dir
+  --root --runroot --runtime-flag --ssh --storage-driver --storage-opt --tmpdir --url --volumepath"
+untagged="$(cd "$ROOT" && awk -v VALUE_OPTS="$VALUE_OPTS" -v GLOBAL_OPTS="$GLOBAL_OPTS" '
+  BEGIN {
+    n = split(VALUE_OPTS, o, /[[:space:]]+/); for (i = 1; i <= n; i++) if (o[i] != "") val[o[i]] = 1
+    n = split(GLOBAL_OPTS, o, /[[:space:]]+/); for (i = 1; i <= n; i++) if (o[i] != "") gval[o[i]] = 1
+  }
   FNR == 1 { buf = "" }
   {
     if (buf == "") start = FNR
     s = $0; cont = (s ~ /\\[[:space:]]*$/); sub(/\\[[:space:]]*$/, "", s); buf = buf " " s
     if (cont) next
-    n = split(buf, w, /[[:space:]]+/); left = 0; prev = ""
-    for (i = 1; i <= n; i++) { v[i] = w[i]; gsub(/^[`"'"'"'$(]+|[`"'"'"');]+$/, "", v[i]) }
-    v[n + 1] = ""; v[n + 2] = ""
+    gsub(/\$\(|&&|\|\||[;|()`]/, " ; ", buf)
+    n = split(buf, w, /[[:space:]]+/)
+    for (i = 1; i <= n + 3; i++) { v[i] = (i <= n) ? w[i] : ""; gsub(/^["'"'"']+|["'"'"']+$/, "", v[i]) }
+    left = 0
     for (i = 1; i <= n; i++) {
-      j = i + 1
-      if ((v[i] == "docker" || v[i] == "podman") && (v[j] == "container" || v[j] == "image")) j++
-      if ((v[i] == "docker" || v[i] == "podman") && v[j] ~ /^(run|pull|create|tag)$/) { left = (v[j] == "tag") ? 2 : 1; prev = ""; i = j; continue }
-      if (v[i] == "apptainer" && v[j] ~ /^(pull|run|exec|shell|build)$/) { left = 1; prev = ""; i = j; continue }
-      if (w[i] ~ /^(&&|\|\||\||;)$/) { left = 0; continue }
-      if (left && prev != "--name" && prev != "--hostname") {
-        u = v[i]; sub(/^docker:\/\//, "", u)
-        if (u ~ /\.sif$/) left = 0
-        else if (u ~ /^([^[:space:]]*\/)?spintoolkit(:[^\/]*)?$/) {
-          if (u ~ /spintoolkit:?$/) print FILENAME ":" start ": " v[i]
-          left--
-        }
+      if (v[i] == "docker" || v[i] == "podman") {
+        j = i + 1
+        while (v[j] ~ /^-/) { if (v[j] !~ /=/ && (v[j] in gval)) j++; j++ }
+        if (v[j] == "container" || v[j] == "image") j++
+        if (v[j] ~ /^(run|pull|create|tag)$/) { left = (v[j] == "tag") ? 2 : 1; i = j; continue }
       }
-      if (w[i] ~ /;$/) left = 0
-      prev = v[i]
+      if ((v[i] == "apptainer" || v[i] == "singularity") && v[i + 1] ~ /^(pull|run|exec|shell|build)$/) {
+        left = 1; i++; continue
+      }
+      if (v[i] == ";") { left = 0; continue }
+      if (!left || v[i] == "") continue
+      if (v[i] ~ /^-/) { if (v[i] !~ /=/ && (v[i] in val)) i++; continue }
+      u = v[i]; sub(/^docker:\/\//, "", u); left--
+      if (u ~ /^([^[:space:]]*\/)?spintoolkit:?$/) print FILENAME ":" start ": " v[i]
     }
     buf = ""
   }' "${DOCS[@]}")"
@@ -84,7 +105,8 @@ if [[ -n "$untagged" ]]; then
     printf '%s\n' "$untagged" | sed 's/^/  /'; } >&2
   exit 1
 fi
-refs="$(grep -ohE "$PATTERN" "${paths[@]}" | sort -u || true)"
+# `NAME:/path` (a volume or directory mounted at /path) is no image: a tag cannot start with a slash
+refs="$(grep -ohE "$PATTERN" "${paths[@]}" | grep -v 'spintoolkit:/' | sort -u || true)"
 bad="$(printf '%s\n' "$refs" | grep -vE "$ALLOWED" | grep . || true)"
 if [[ -n "$bad" ]]; then
   {

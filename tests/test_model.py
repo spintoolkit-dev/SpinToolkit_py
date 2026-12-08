@@ -160,21 +160,29 @@ def test_apply_g_spectra(chk):
     # and 0.5, m^x(k=0) = -[(g0+g1)/2 S^x(q=0) + (g0-g1)/2 S^x(q=pi)]: the acoustic line keeps ((g0+g1)/2)^2 = 1.5625 of the
     # bare one and the folded line, dark in S^xx, gains ((g0-g1)/2)^2 = 0.5625 (one g applied to the finished spectrum
     # leaves it dark)
-    latt2, m2 = chain(S=1.0, l=2)
-    add_xyz_shell(m2, latt2, [(1,)], sptk.Vec3(-1.0, -1.0, -1.5))
-    for i, gxx in enumerate((2.0, 0.5)):
-        m2.assign_gtensor(g=sptk.Mat3(gxx, 0, 0, 0, 1, 0, 0, 0, 1), site=i)
-    with suppress_stdout():
-        m2.simplify(verbose=False).finalize_parameters(verbose=False)
-        s2, _ = m2.optimize_spins_dipole(total_seeds=4)
-        R2 = m2.init_LSW(s_min=s2)
+    # DSSF_GLSW alike (SU(3) adds two quadrupolar modes at 6, dark in S^xx; its optimizer limits the match to 1e-9)
     lines = [1.0, 5.0]   # 2S(1.5 - cos q) at q = 0 and pi
-    b2 = sptk.DSSF_LSW(model=m2, R=R2, T=0.0, k=[0.0], omega_list=lines, sigma=SIGMA, apply_g=False)
-    g2 = sptk.DSSF_LSW(model=m2, R=R2, T=0.0, k=[0.0], omega_list=lines, sigma=SIGMA)
-    chk.close("two-site FM chain: modes 1 and 5 at k = 0", sorted(b2.disp), lines, atol=1e-10)
-    chk.true("bare S^xx: weight on the acoustic line only", b2.Sxx[0] > 1.0 and abs(b2.Sxx[1]) < 1e-12)
-    chk.close("per-site g: S^xx lines are (1.5625, 0.5625) x the bare acoustic one", g2.Sxx,
-              [1.5625 * b2.Sxx[0], 0.5625 * b2.Sxx[0]], atol=1e-10)
+    for mode, tol in (("dipole", 1e-10), ("SU(N)", 1e-7)):
+        latt2, m2 = chain(S=1.0, mode=mode, l=2)
+        add_xyz_shell(m2, latt2, [(1,)], sptk.Vec3(-1.0, -1.0, -1.5))
+        for i, gxx in enumerate((2.0, 0.5)):
+            m2.assign_gtensor(g=sptk.Mat3(gxx, 0, 0, 0, 1, 0, 0, 0, 1), site=i)
+        with suppress_stdout():
+            m2.simplify(verbose=False).finalize_parameters(verbose=False)
+            if mode == "dipole":
+                s2, _ = m2.optimize_spins_dipole(total_seeds=4)
+                R2 = m2.init_LSW(s_min=s2)
+                dssf2 = lambda **kw: sptk.DSSF_LSW(model=m2, R=R2, T=0.0, k=[0.0], omega_list=lines, sigma=SIGMA, **kw)
+            else:
+                Z2, _ = m2.optimize_spins_SUN(total_seeds=4)
+                m2.init_GLSW(Z_min=Z2)
+                dssf2 = lambda **kw: sptk.DSSF_GLSW(model=m2, T=0.0, k=[0.0], omega_list=lines, sigma=SIGMA, **kw)
+        tag = "LSW" if mode == "dipole" else "GLSW"
+        b2, g2 = dssf2(apply_g=False), dssf2()
+        chk.close(f"{tag} two-site FM chain: dipolar modes 1 and 5 at k = 0", sorted(b2.disp)[:2], lines, atol=tol)
+        chk.true(f"{tag} bare S^xx: weight on the acoustic line only", b2.Sxx[0] > 1.0 and abs(b2.Sxx[1]) < 1e-12)
+        chk.close(f"{tag} per-site g: S^xx lines are (1.5625, 0.5625) x the bare acoustic one", g2.Sxx,
+                  [1.5625 * b2.Sxx[0], 0.5625 * b2.Sxx[0]], atol=tol)
 
     # SSSF = O_k^mu O_-k^nu with O_k = L^(-1/2) sum_i O_i exp(-2 pi i k x_i) (the bare SSSF fixes this convention),
     # and a different g on each site: g must act on each spin before the transform (measured: 1e-15; one g applied
