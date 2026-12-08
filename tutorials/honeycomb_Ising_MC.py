@@ -148,8 +148,8 @@ hamiltonian.simplify().finalize_parameters()
 print()
 
 
-# Create a folder *dump* for logging the results
-dump_dir = "dump"
+# Create a folder *dump_Ising* for logging the results
+dump_dir = "dump_Ising"
 if os.path.exists(dump_dir):
     shutil.rmtree(dump_dir)
 os.makedirs(dump_dir)
@@ -217,5 +217,5 @@ while n_sweeps < max_sweeps:
     elif n_sweeps == sweeps_anneal:
         mc.change_temperature(T=T, log=False)
 
-# ensure temperature is logged in dump
+# ensure temperature is logged in dump_dir
 mc.change_temperature(T=T, log=True)
