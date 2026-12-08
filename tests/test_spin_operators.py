@@ -6,7 +6,7 @@ numpy, and one closed-form Stevens operator (O_2^0 = 3 Sz^2 - S(S+1) I).
 import sys
 
 import numpy as np
-import spintoolkit_py as sptk
+import spintoolkit as sptk
 
 from _sptk_test_utils import Checker, to_np
 
@@ -65,14 +65,18 @@ def test_stevens(chk):
         dim = int(round(2 * S + 1))
         st = sptk.stevens_matrices(S=S, l=2)
         chk.true(f"S={S} stevens rank == 2", st.rank() == 2)
-        O20 = to_np(st[0])  # m = 0
+        O20 = to_np(st(m=0))  # m = 0
         chk.true(f"S={S} O_2^0 dimension", O20.shape == (dim, dim))
         chk.close(f"S={S} O_2^0 = 3Sz^2 - S(S+1)I", O20,
                   3 * Sz @ Sz - S * (S + 1) * np.eye(dim), atol=TOL)
         chk.close(f"S={S} O_2^0 Hermitian", O20, O20.conj().T, atol=TOL)
         # higher rank still Hermitian
         st4 = sptk.stevens_matrices(S=S, l=4)
-        chk.close(f"S={S} O_4^0 Hermitian", to_np(st4[0]), to_np(st4[0]).conj().T, atol=TOL)
+        chk.close(f"S={S} O_4^0 Hermitian", to_np(st4(m=0)), to_np(st4(m=0)).conj().T, atol=TOL)
+        # O_4^0 = 35 Sz^4 - (30X - 25) Sz^2 + (3X^2 - 6X), X = S(S+1); identically zero for S < 2
+        X = S * (S + 1)
+        ref = 35 * np.linalg.matrix_power(Sz, 4) - (30 * X - 25) * Sz @ Sz + (3 * X * X - 6 * X) * np.eye(dim)
+        chk.close(f"S={S} O_4^0 = 35Sz^4 - (30X-25)Sz^2 + 3X^2 - 6X", to_np(st4(m=0)), ref, atol=1e-9)
 
 
 def test_cart_spherical(chk):
@@ -80,15 +84,18 @@ def test_cart_spherical(chk):
     rng = np.random.default_rng(7)
     e_round = 0.0
     theta_ok = True
+    fwd = 0.0
     for _ in range(20):
         v = rng.standard_normal(3)
         v = v / np.linalg.norm(v)
         theta, phi = sptk.spin_cart2spherical(s=list(v))
+        fwd = max(fwd, abs(theta - np.arccos(v[2])), abs(phi - np.arctan2(v[1], v[0]) % (2 * np.pi)))
         back = np.array(sptk.spin_spherical2cart(theta=theta, phi=phi))
-        e_round = max(e_round, np.max(np.abs(back - v)))
-        theta_ok = theta_ok and (-1e-9 <= theta <= np.pi + 1e-9)
+        e_round = np.maximum(e_round, np.max(np.abs(back - v)))
+        theta_ok = theta_ok and (0.0 <= theta <= np.pi) and (0.0 <= phi < 2 * np.pi)
     chk.close("cart->spherical->cart (max err)", e_round, 0.0, atol=1e-9)
-    chk.true("theta in [0, pi] (all)", theta_ok)
+    chk.true("theta in [0, pi] and phi in [0, 2 pi) (all)", theta_ok)
+    chk.close("theta = acos(z), phi = atan2(y, x) mod 2 pi (max err)", fwd, 0.0, atol=1e-12)
 
 
 def main():

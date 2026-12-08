@@ -7,10 +7,10 @@
 # green.
 #
 # Usage:
-#   bash run_all_tests.sh                          # default image spintoolkit:latest, all tests
-#   bash run_all_tests.sh spintoolkit:1.7.0        # check a new image build
-#   bash run_all_tests.sh spintoolkit:latest test_linear_algebra test_lsw  # a subset
-#   SPINTOOLKIT_IMAGE=localhost/spintoolkit:latest bash run_all_tests.sh   # tag via env var
+#   bash run_all_tests.sh                          # the image the docs advertise, all tests
+#   bash run_all_tests.sh spintoolkit:1.7.1        # check a new image build
+#   bash run_all_tests.sh test_linear_algebra test_lsw                    # a subset
+#   SPINTOOLKIT_IMAGE=localhost/spintoolkit:1.7.0 bash run_all_tests.sh   # tag via env var
 #   ENGINE=docker bash run_all_tests.sh            # force the container engine
 set -euo pipefail
 
@@ -19,10 +19,11 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # --- image tag: $1 (unless it names a test module) or $SPINTOOLKIT_IMAGE, else default ---
 # Test module names always start with "test_" (run_tests.py globs test_*.py), so a first arg
 # that is not "test_*" is taken as the image tag; everything else is a test-module subset list.
-# The default is the local dev build: the suite targets the current API, which released 1.6.2
-# predates (see the "API baseline" note in README.md).
-DEFAULT_IMAGE="spintoolkit:latest"
-IMAGE="${SPINTOOLKIT_IMAGE:-$DEFAULT_IMAGE}"
+# The default is the short tag of the release the setup instructions advertise (doc_image_tag.sh).
+if [[ -z "${SPINTOOLKIT_IMAGE:-}" && ( $# -eq 0 || "$1" == test_* ) ]]; then
+  SPINTOOLKIT_IMAGE="spintoolkit:$(bash "$SCRIPT_DIR/doc_image_tag.sh")"
+fi
+IMAGE="${SPINTOOLKIT_IMAGE:-}"
 if [[ $# -ge 1 && "$1" != test_* ]]; then
   IMAGE="$1"; shift
 fi
@@ -43,7 +44,7 @@ fi
 zlabel=""
 [[ "$(uname -s)" == "Linux" && -e /sys/fs/selinux/enforce ]] && zlabel=":z"
 
-threads="${OMP_NUM_THREADS:-$(nproc 2>/dev/null || echo 4)}"
+threads="${OMP_NUM_THREADS:-2}"   # the suite is small; override with OMP_NUM_THREADS
 
 echo "engine=$engine  image=$IMAGE  threads=$threads"
 # NOTE: ${TESTS[@]+"${TESTS[@]}"} (not "${TESTS[@]}") so an empty array does not trip

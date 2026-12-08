@@ -17,7 +17,7 @@ import sys
 import tempfile
 
 import numpy as np
-import spintoolkit_py as sptk
+import spintoolkit as sptk
 
 
 @contextlib.contextmanager
@@ -179,6 +179,10 @@ class Checker:
         try:
             g = np.asarray(got)
             r = np.asarray(ref)
+            # no broadcasting, except a scalar against a non-empty array
+            if g.shape != r.shape and not ((g.ndim == 0 and r.size) or (r.ndim == 0 and g.size)):
+                self._record(label, False, f"shape {g.shape} != {r.shape}")
+                return
             ok = np.allclose(g, r, atol=atol, rtol=rtol)
             detail = ""
             if not ok:
@@ -212,6 +216,11 @@ class Checker:
             for f in self.failures:
                 print(f"     failed: {f}")
         return self.n_fail
+
+
+def diag_basis_A(l):
+    """Diagonal superlattice matrix ``basis_A`` for an ``l[0] x l[1] x ...`` cluster of crystal cells."""
+    return [[int(l[i]) if i == j else 0 for j in range(len(l))] for i in range(len(l))]
 
 
 def make_rng(seed=0):

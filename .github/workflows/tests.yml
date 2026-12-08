@@ -49,9 +49,10 @@ jobs:
         run: docker pull "${{ steps.image.outputs.ref }}"
 
       - name: Report what the image says it is
+        shell: bash   # -eo pipefail, so a failed import is not masked by tee
         run: |
           docker run --rm "${{ steps.image.outputs.ref }}" python3 -c \
-            "import spintoolkit_py as s; print('__version__:', getattr(s, '__version__', '<absent: 1.6.2 or older>'))" \
+            "import spintoolkit as s; print('__version__:', s.__version__)" \
             | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Run the suite against it

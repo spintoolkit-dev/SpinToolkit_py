@@ -16,7 +16,7 @@ import re
 import subprocess
 import sys
 
-import spintoolkit_py as sptk
+import spintoolkit as sptk
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SUMMARY_RE = re.compile(r"==\s+\S+:\s+(\d+)/(\d+)\s+passed")

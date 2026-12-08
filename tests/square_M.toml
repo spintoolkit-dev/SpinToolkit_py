@@ -1,5 +1,5 @@
 # Square lattice, 2-site magnetic cell for M-point (pi,pi) Neel order.
-# Used by test_lsw.py (square-lattice Heisenberg antiferromagnet).
+# Used by test_lsw.py and test_glsw.py.
 
 dim = 2
 
@@ -12,7 +12,7 @@ A1 = [ 1, 1 ]
 num_sub = 1
 pos_sub0 = [ 0.0, 0.0 ]
 
-[[sub0]]
-site = [ 0, 0 ]
-[[sub0]]
-site = [ 1, 0 ]
+cells = [
+    [ 0, 0 ],
+    [ 1, 0 ],
+]

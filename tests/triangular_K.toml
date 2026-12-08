@@ -1,5 +1,5 @@
 # Triangular lattice, 3-site magnetic cell for K-point (120-degree) order.
-# Used by test_glsw.py.
+# Used by test_lsw.py, test_glsw.py and test_bindings.py.
 
 dim = 2
 
@@ -12,9 +12,8 @@ A1 = [ 1, 2 ]
 num_sub = 1
 pos_sub0 = [ 0.0, 0.0 ]
 
-[[sub0]]
-site = [ 0, 0 ]
-[[sub0]]
-site = [ 1, 0 ]
-[[sub0]]
-site = [ 1, 1 ]
+cells = [
+    [ 0, 0 ],
+    [ 1, 0 ],
+    [ 1, 1 ],
+]

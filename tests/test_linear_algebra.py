@@ -7,7 +7,7 @@ residual rather than element match.
 import sys
 
 import numpy as np
-import spintoolkit_py as sptk
+import spintoolkit as sptk
 
 from _sptk_test_utils import Checker, to_np, to_MatrixD, to_MatrixZ, vec_to_np, mat3_to_np, make_rng
 
@@ -53,6 +53,31 @@ def test_vec_mat_fixed(chk):
     chk.close("Mat4 transpose", to_np(A4.transpose()), a4.T, atol=TOL)
 
 
+def test_operators(chk):
+    chk.section("operators: in-place augmented assignment keeps the object, type-changing ones rebind")
+    v = sptk.Vec3(1.0, 2.0, 3.0)
+    ref = v
+    v += sptk.Vec3(1.0, 1.0, 1.0)
+    chk.true("Vec3 += Vec3 modifies the object in place", ref is v and vec_to_np(ref).tolist() == [2.0, 3.0, 4.0])
+    w = sptk.Vec3(1.0, 0.0, 0.0)
+    ref = w
+    w += sptk.cx_Vec3(1j, 0.0, 0.0)
+    chk.true("Vec3 += cx_Vec3 rebinds to a new cx_Vec3, leaving the original unchanged",
+             type(w) is sptk.cx_Vec3 and w is not ref and vec_to_np(ref).tolist() == [1.0, 0.0, 0.0]
+             and [w[i] for i in range(3)] == [1 + 1j, 0j, 0j])
+    M = sptk.Mat3(1.0, 2.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 2.0)
+    ref = M
+    M *= sptk.Vec3(1.0, 1.0, 1.0)
+    chk.true("Mat3 *= Vec3 rebinds to the product M v (a Vec3), leaving the matrix unchanged",
+             type(M) is sptk.Vec3 and vec_to_np(M).tolist() == [3.0, 1.0, 2.0] and type(ref) is sptk.Mat3
+             and [[ref[i, j] for j in range(3)] for i in range(3)] == [[1.0, 2.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 2.0]])
+    x, y = sptk.Vec3(1.0, 2.0, 3.0), sptk.Vec3(2.0, 3.0, 4.0)
+    z = x % y
+    chk.true("% is the elementwise product: a new Vec3, operands unchanged",
+             type(z) is sptk.Vec3 and z is not x and vec_to_np(z).tolist() == [2.0, 6.0, 12.0]
+             and vec_to_np(x).tolist() == [1.0, 2.0, 3.0] and vec_to_np(y).tolist() == [2.0, 3.0, 4.0])
+
+
 def test_solve(chk):
     chk.section("solve / solve_symmetric / solve_Hermitian / solve_triangular")
     rng = make_rng(2)
@@ -84,15 +109,8 @@ def test_solve(chk):
 
 
 def test_solve_matrix_rhs(chk):
-    """solve* with a MATRIX right-hand side (solve A X = B for a matrix X).
-
-    This is a fix-forward regression lock: on image <= 1.6.2 the vector-RHS overload is registered
-    first, so passing a Matrix as B hits pybind's sequence caster (`len()` on a Matrix) and raises
-    `TypeError: ... has no len()`. It is fixed by reordering the overloads. => these checks FAIL on
-    1.6.1/1.6.2 and PASS once the fix ships. Evaluated via truef() so a buggy image reports a clean
-    failure instead of crashing the module.
-    """
-    chk.section("solve* with a MATRIX right-hand side (fails on <=1.6.2, passes on the fix)")
+    """solve* with a matrix right-hand side (1.6.2 dispatched it to the vector overload)."""
+    chk.section("solve* with a matrix right-hand side")
     rng = make_rng(5)
     A = rng.standard_normal((5, 5))
     Bm = rng.standard_normal((5, 3))
@@ -138,19 +156,36 @@ def test_eig(chk):
     Az = rng.standard_normal((5, 5)) + 1j * rng.standard_normal((5, 5))
     Hm = Az + Az.conj().T
     valh, vech = sptk.eig_sym(to_MatrixZ(Hm))
-    valh = np.array(valh).real
+    chk.true("eig_sym(Herm) returns real floats", all(type(v) is float for v in valh))
+    valh = np.array(valh)
     chk.close("eig_sym(Herm) eigenvalues", valh, np.linalg.eigvalsh(Hm), atol=TOL)
     Vh = to_np(vech)
     chk.close("eig_sym(Herm) reconstruction", Vh @ np.diag(valh) @ Vh.conj().T, Hm, atol=TOL)
     chk.close("eig_sym(Herm) V unitary", Vh.conj().T @ Vh, np.eye(5), atol=TOL)
 
-    # eig_gen: eigenvalues (order-independent) + residual A V = V diag
-    G = rng.standard_normal((4, 4))
+    # eig_gen on a nonsymmetric matrix with distinct real eigenvalues: values and A V = V diag
+    Qm = rng.standard_normal((4, 4)) + 4 * np.eye(4)
+    G = Qm @ np.diag([1.0, 2.0, 3.0, 4.0]) @ np.linalg.inv(Qm)
     gval, gvec = sptk.eig_gen(to_MatrixD(G))
-    chk.close("eig_gen eigenvalues (sorted)", np.sort_complex(np.array(gval)),
-              np.sort_complex(np.linalg.eigvals(G)), atol=TOL)
-    Vg = to_np(gvec)  # real matrix; may hold packed complex eigvecs, so check via eigenvalues only
-    chk.true("eig_gen eigenvalue count", len(gval) == 4)
+    gval = np.array(gval)
+    chk.close("eig_gen eigenvalues (sorted)", np.sort(gval.real), [1.0, 2.0, 3.0, 4.0], atol=1e-9)
+    Vg = to_np(gvec).astype(complex)
+    chk.true("eig_gen eigenvector columns are nonzero", np.all(np.linalg.norm(Vg, axis=0) > 1e-6))
+    chk.close("eig_gen residual A V = V diag(lambda)", G @ Vg, Vg @ np.diag(gval), atol=1e-9)
+    # complex eigenvalues of a real matrix are kept: a 90-degree rotation has +i and -i. The real overload returns a
+    # real V, which cannot hold their eigenvectors (1.7.0 packs them as Re and Im columns, against the stub's
+    # A V = V diag(e)), so only the values are checked here. The complex overload must meet A v = lambda v on a
+    # nonnormal matrix (left and right eigenvectors differ) with eigenvalues 1.5i and -0.5i (the imaginary part counts)
+    rot = np.array([[0.0, -1.0], [1.0, 0.0]])
+    rval, _ = sptk.eig_gen(to_MatrixD(rot))
+    rv = np.array(rval)
+    chk.close("eig_gen keeps complex eigenvalues (+i, -i)", rv[np.argsort(rv.imag)], [-1j, 1j], atol=1e-12)
+    Az = np.array([[0.5j, -2.0], [0.5, 0.5j]])
+    zval, zvec = sptk.eig_gen(to_MatrixZ(Az))
+    zv, Vz = np.array(zval), to_np(zvec)
+    chk.close("eig_gen(MatrixZ) eigenvalues -0.5i, 1.5i", zv[np.argsort(zv.imag)], [-0.5j, 1.5j], atol=1e-12)
+    chk.true("eig_gen(MatrixZ) eigenvector columns are nonzero", np.all(np.linalg.norm(Vz, axis=0) > 1e-6))
+    chk.close("eig_gen(MatrixZ) residual A V = V diag(lambda)", Az @ Vz, Vz @ np.diag(zv), atol=1e-12)
 
 
 def test_chol_svd_kron(chk):
@@ -158,16 +193,24 @@ def test_chol_svd_kron(chk):
     rng = make_rng(4)
     A = rng.standard_normal((5, 5))
     P = A @ A.T + 5 * np.eye(5)  # SPD
-    RU = to_np(sptk.chol(to_MatrixD(P), 'U'))
-    chk.close("chol 'U': R^T R = A", RU.T @ RU, P, atol=TOL)
-    chk.true("chol 'U' upper triangular", np.allclose(np.tril(RU, -1), 0, atol=TOL))
-    RL = to_np(sptk.chol(to_MatrixD(P), 'L'))
-    chk.close("chol 'L': R R^T = A", RL @ RL.T, P, atol=TOL)
+    # only the referenced half of A is read (stub): garbage in the other half must not matter
+    junk = np.full((5, 5), 7.0)
+    RU = to_np(sptk.chol(to_MatrixD(np.triu(P) + np.tril(junk, -1)), 'U'))
+    chk.close("chol 'U' (lower half junk): R^T R = A", RU.T @ RU, P, atol=TOL)
+    chk.true("chol 'U' upper triangular, positive diagonal",
+             np.allclose(np.tril(RU, -1), 0, atol=TOL) and np.all(np.diag(RU) > 0))
+    RL = to_np(sptk.chol(to_MatrixD(np.tril(P) + np.triu(junk, 1)), 'L'))
+    chk.close("chol 'L' (upper half junk): R R^T = A", RL @ RL.T, P, atol=TOL)
+    chk.true("chol 'L' lower triangular, positive diagonal",
+             np.allclose(np.triu(RL, 1), 0, atol=TOL) and np.all(np.diag(RL) > 0))
     # complex Hermitian positive-definite
     Az = rng.standard_normal((4, 4)) + 1j * rng.standard_normal((4, 4))
     Pz = Az @ Az.conj().T + 5 * np.eye(4)
-    RUz = to_np(sptk.chol(to_MatrixZ(Pz), 'U'))
-    chk.close("chol cx 'U': R^dag R = A", RUz.conj().T @ RUz, Pz, atol=TOL)
+    RUz = to_np(sptk.chol(to_MatrixZ(np.triu(Pz) + np.tril(np.full((4, 4), 7.0 - 3.0j), -1)), 'U'))
+    chk.close("chol cx 'U' (lower half junk): R^dag R = A", RUz.conj().T @ RUz, Pz, atol=TOL)
+    chk.true("chol cx 'U' upper triangular, real positive diagonal",
+             np.allclose(np.tril(RUz, -1), 0, atol=TOL) and np.all(np.diag(RUz).real > 0)
+             and np.allclose(np.diag(RUz).imag, 0, atol=TOL))
 
     # svd real (A = U S V^T)
     M = rng.standard_normal((3, 5))
@@ -176,8 +219,7 @@ def test_chol_svd_kron(chk):
     Sig = np.zeros((3, 5))
     Sig[:3, :3] = np.diag(sv[:3])
     chk.close("svd real reconstruction U S V^T", Un @ Sig @ Vn.T, M, atol=TOL)
-    chk.close("svd real singular values (desc)", sv[:3], np.linalg.svd(M, compute_uv=False), atol=TOL)
-    chk.true("svd real singular values descending", np.all(np.diff(sv[:3]) <= TOL))
+    chk.close("svd real: min(m, n) singular values, descending", sv, np.linalg.svd(M, compute_uv=False), atol=TOL)
     chk.close("svd U orthogonal", Un.T @ Un, np.eye(3), atol=TOL)
     chk.close("svd V orthogonal", Vn.T @ Vn, np.eye(5), atol=TOL)
     # svd complex (A = U S V^dag)
@@ -185,6 +227,9 @@ def test_chol_svd_kron(chk):
     Uz, sz, Vz = sptk.svd(to_MatrixZ(Mz))
     chk.close("svd cx reconstruction U S V^dag",
               to_np(Uz) @ np.diag(np.array(sz)) @ to_np(Vz).conj().T, Mz, atol=TOL)
+    chk.close("svd cx singular values (desc)", np.array(sz), np.linalg.svd(Mz, compute_uv=False), atol=TOL)
+    chk.close("svd U unitary", to_np(Uz).conj().T @ to_np(Uz), np.eye(3), atol=TOL)
+    chk.close("svd V unitary", to_np(Vz).conj().T @ to_np(Vz), np.eye(3), atol=TOL)
 
     # kron
     B = rng.standard_normal((2, 3))
@@ -201,7 +246,7 @@ def test_chol_svd_kron(chk):
 
 def main():
     chk = Checker("linear_algebra")
-    for fn in (test_vec_mat_fixed, test_solve, test_solve_matrix_rhs, test_eig, test_chol_svd_kron):
+    for fn in (test_vec_mat_fixed, test_operators, test_solve, test_solve_matrix_rhs, test_eig, test_chol_svd_kron):
         chk.run(fn)
     return chk.summary()
 

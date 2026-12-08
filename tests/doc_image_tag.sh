@@ -9,7 +9,7 @@
 # Fails, loudly and with file:line, if those files disagree with each other -- the drift that
 # otherwise surfaces as a user filing "the tutorial raises TypeError".
 #
-#   bash tests/doc_image_tag.sh                              # -> 1.6.2
+#   bash tests/doc_image_tag.sh                              # -> 1.7.0
 #   bash tests/run_all_tests.sh "ghcr.io/spintoolkit-dev/spintoolkit:$(bash tests/doc_image_tag.sh)"
 set -euo pipefail
 
@@ -28,9 +28,32 @@ for f in "${DOCS[@]}"; do
   paths+=("$ROOT/$f")
 done
 
-# Matches both spellings the docs use: bare `spintoolkit:TAG` and `ghcr.io/<org>/spintoolkit:TAG`.
-PATTERN='spintoolkit:[A-Za-z0-9._-]+'
-tags="$(grep -ohE "$PATTERN" "${paths[@]}" | sed 's/^spintoolkit://' | sort -u || true)"
+# Every image reference is taken whole and verbatim (up to whitespace, a quote, a backtick or a bracket), so a malformed
+# tag such as `1.7.0+dev`, a sentence's full stop glued to the tag, or another repository is seen and refused rather
+# than guessed away. Allowed: the published image ghcr.io/spintoolkit-dev/spintoolkit:TAG (also as docker://...), which
+# CI pulls, and the short local tag spintoolkit:TAG the instructions create from it.
+PATTERN="[^][:space:]\`\"'<>()[]*spintoolkit:[^][:space:]\`\"'<>()[]+"
+ALLOWED='^((docker://)?ghcr\.io/spintoolkit-dev/)?spintoolkit:[^/:]+$'   # docker:// only with the full GHCR path
+for p in "${paths[@]}"; do
+  grep -qE "$PATTERN" "$p" || { echo "doc_image_tag.sh: no 'spintoolkit:<tag>' in ${p#"$ROOT"/}" >&2; exit 1; }
+done
+# An image path with no tag (`.../spintoolkit` alone) pulls `latest`: refused as well.
+untagged="$(cd "$ROOT" && grep -nE '/spintoolkit($|[^:A-Za-z0-9_.-])' "${DOCS[@]}" || true)"
+if [[ -n "$untagged" ]]; then
+  { echo "doc_image_tag.sh: image references without a tag (they would pull latest):"
+    printf '%s\n' "$untagged" | sed 's/^/  /'; } >&2
+  exit 1
+fi
+refs="$(grep -ohE "$PATTERN" "${paths[@]}" | sort -u || true)"
+bad="$(printf '%s\n' "$refs" | grep -vE "$ALLOWED" | grep . || true)"
+if [[ -n "$bad" ]]; then
+  {
+    echo "doc_image_tag.sh: image references other than ghcr.io/spintoolkit-dev/spintoolkit:TAG or spintoolkit:TAG:"
+    printf '%s\n' "$bad" | while IFS= read -r r; do (cd "$ROOT" && grep -nF -- "$r" "${DOCS[@]}" | sed 's/^/  /'); done
+  } >&2
+  exit 1
+fi
+tags="$(printf '%s\n' "$refs" | sed 's/.*spintoolkit://' | sort -u)"
 n_tags="$(printf '%s' "$tags" | grep -c . || true)"
 
 if [[ "$n_tags" -eq 0 ]]; then
@@ -52,7 +75,7 @@ fi
 # A published release, not a moving target: `latest` is a preview that is rebuilt in place (and is
 # not even among the published tags), so instructions pointing at it are not reproducible and CI
 # could not pull a known-good image. Relax this if a stable floating tag is ever published.
-if [[ ! "$tags" =~ ^[0-9]+(\.[0-9]+)*$ ]]; then
+if [[ ! "$tags" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
   echo "doc_image_tag.sh: the instructions advertise '$tags', which is not a release version." >&2
   echo "  Setup instructions must name a published X.Y.Z tag so a reader gets a reproducible image." >&2
   exit 1
