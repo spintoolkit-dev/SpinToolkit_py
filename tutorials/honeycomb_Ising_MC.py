@@ -17,7 +17,7 @@ parser.add_argument('--J1',              type=float, default=-1.0,   help='J1 in
 parser.add_argument('--J2',              type=float, default=1.5,    help='J2 interaction')
 parser.add_argument('--J3',              type=float, default=0.5,    help='J3 interaction')
 parser.add_argument('--seed',            type=int,   default=0,      help='Random seed for the simulation.')
-parser.add_argument('--T',               type=float, default=0.4,    help='Final temperature (in units of J).')
+parser.add_argument('--T',               type=float, default=0.4,    help='Final temperature.')
 parser.add_argument('--T0',              type=float, default=1.0,    help='Initial temperature for annealing.')
 parser.add_argument('--max_sweeps',      type=int,   default=200000, help='Total number of Monte Carlo sweeps.')
 parser.add_argument('--log_interval',    type=int,   default=50,     help='Frequency of measurements.')
