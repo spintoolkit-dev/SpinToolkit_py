@@ -272,6 +272,17 @@ def test_broadening_arguments(chk):
              any(abs(a - b) > 1e-12 for a, b in zip(gau.Sxx, lor.Sxx)))
     chk.true("all broadened weights finite and non-negative",
              all(math.isfinite(v) and v >= 0.0 for v in list(gau.Sxx) + list(lor.Sxx)))
+    # DSSF_GLSW takes the same pair; on the SU(N) copy the moment points anywhere, so its one line is read in the trace,
+    # which carries 2 W = S whatever the direction
+    _, model_sun = build_fm_SUN()
+
+    def glsw_trace(**kw):
+        r = sptk.DSSF_GLSW(model=model_sun, T=0.0, k=[0.25, 0.25], omega_list=omega, orders={1: True}, **kw)
+        return np.asarray(r.Sxx) + np.asarray(r.Syy) + np.asarray(r.Szz)
+
+    chk.close("DSSF_GLSW: eta gives the Lorentzian (trace)", glsw_trace(eta=SIGMA), 2 * W * kl, rtol=1e-9, atol=0)
+    chk.close("DSSF_GLSW: sigma gives the Gaussian of the same weight (trace)", glsw_trace(sigma=SIGMA), 2 * W * kg,
+              rtol=1e-9, atol=1e-12)
 
     # SSSF takes the same pair, with "omit both" meaning the discrete Fourier transform
     chk.raises("SSSF refuses eta and sigma together", TypeError,
@@ -471,6 +482,13 @@ def test_orders_argument(chk):
         chk.close(f"{name}, k = 1/2: the peak-normalized 2-magnon DOS is the Gaussian at 2.6", d2 / d2.max(),
                   np.exp(-(om - 2.6) ** 2 / (2 * 0.1 ** 2)), atol=1e-9)
         chk.close(f"{name}, k = 1/2: both 2-magnon edges are 2.6", [r2.omega_min, r2.omega_max], [2.6, 2.6], atol=1e-9)
+        # eta gives a Lorentzian. A multi-particle one is cut off in its tail by design, so it may deviate slightly from
+        # the exact kernel: only its peak-normalized core within 2 eta is compared, to 1e-2 (measured 1e-15 here; a
+        # Gaussian of the same width misses by 0.11)
+        oml = 2.6 + 0.1 * np.linspace(-2.0, 2.0, 9)
+        d2l = np.array(dos_g(k=[0.5], omega_list=list(oml), n=2, eta=0.1).dos)
+        chk.close(f"{name}, k = 1/2: eta gives the peak-normalized Lorentzian within 2 eta of 2.6", d2l / d2l.max(),
+                  0.1 ** 2 / ((oml - 2.6) ** 2 + 0.1 ** 2), atol=1e-2)
 
 
 def test_zero_temperature_thermal_order(chk):

@@ -46,11 +46,12 @@ if [[ -n "$untagged" ]]; then
   exit 1
 fi
 # The short name with no tag is refused too, but only as an image operand. Each line (backslash continuations joined)
-# is split into words, every shell separator (; | && || ( ) $( and the backtick) its own word even when glued. A
-# container command starts at `docker|podman [GLOBAL OPTIONS] [container|image] run|pull|create|tag` or
-# `apptainer|singularity pull|run|exec|shell|build`; its options are skipped with the value of each option that takes
-# one (VALUE_OPTS), and the first remaining word is its image (for `tag`, the first two). A `spintoolkit` or
-# `<path>/spintoolkit` image there must carry a tag; the container's own arguments after it
+# is read as shell words: quotes group a word, and unquoted ; | && ( ) separate commands. A command substitution
+# $(...) or `...` (markdown inline code too) is checked as a command of its own and stays a word in its place, so
+# "$(pwd):/work" is one argument. A container command starts at `docker|podman [GLOBAL OPTIONS] [container|image]
+# run|pull|create|tag` or `apptainer|singularity pull|run|exec|shell|build`; its options are skipped with the value of
+# each option that takes one (VALUE_OPTS), and the first remaining word is its image (for `tag`, the first two). A
+# `spintoolkit` or `<path>/spintoolkit` image there must carry a tag; the container's own arguments after it
 # (`python3 -c "import spintoolkit"`) are not images.
 VALUE_OPTS="-a --attach --add-host --annotation --arch --authfile --blkio-weight --blkio-weight-device -c --cap-add
   --cap-drop --cert-dir --cgroup-parent --cgroupns --cidfile --conmon-pidfile --cpu-period --cpu-quota --cpu-shares
@@ -73,31 +74,50 @@ untagged="$(cd "$ROOT" && awk -v VALUE_OPTS="$VALUE_OPTS" -v GLOBAL_OPTS="$GLOBA
     n = split(VALUE_OPTS, o, /[[:space:]]+/); for (i = 1; i <= n; i++) if (o[i] != "") val[o[i]] = 1
     n = split(GLOBAL_OPTS, o, /[[:space:]]+/); for (i = 1; i <= n; i++) if (o[i] != "") gval[o[i]] = 1
   }
+  function flush() { if (has) tok[++nt] = cur; cur = ""; has = 0 }
+  function words(line,   c, ch, q) {   # shell words into tok[1..nt]; ";" stands for every separator
+    nt = 0; cur = ""; has = 0; q = ""
+    for (c = 1; c <= length(line); c++) {
+      ch = substr(line, c, 1)
+      if (q != "") { if (ch == q) q = ""; else cur = cur ch; continue }
+      if (ch == "\"" || ch == "'"'"'") { q = ch; has = 1; continue }
+      if (ch ~ /[[:space:]]/) { flush(); continue }
+      if (ch ~ /[;|()]/) { flush(); tok[++nt] = ";"; continue }
+      if (ch == "&" && substr(line, c + 1, 1) == "&") { flush(); tok[++nt] = ";"; c++; continue }
+      cur = cur ch; has = 1
+    }
+    flush(); tok[nt + 1] = ""; tok[nt + 2] = ""; tok[nt + 3] = ""
+  }
+  function check(line,   i, j, left, u) {
+    words(line); left = 0
+    for (i = 1; i <= nt; i++) {
+      if (tok[i] == "docker" || tok[i] == "podman") {
+        j = i + 1
+        while (tok[j] ~ /^-/) { if (tok[j] !~ /=/ && (tok[j] in gval)) j++; j++ }
+        if (tok[j] == "container" || tok[j] == "image") j++
+        if (tok[j] ~ /^(run|pull|create|tag)$/) { left = (tok[j] == "tag") ? 2 : 1; i = j; continue }
+      }
+      if ((tok[i] == "apptainer" || tok[i] == "singularity") && tok[i + 1] ~ /^(pull|run|exec|shell|build)$/) {
+        left = 1; i++; continue
+      }
+      if (tok[i] == ";") { left = 0; continue }
+      if (!left) continue
+      if (tok[i] ~ /^-/) { if (tok[i] !~ /=/ && (tok[i] in val)) i++; continue }
+      u = tok[i]; sub(/^docker:\/\//, "", u); left--
+      if (u ~ /^([^[:space:]]*\/)?spintoolkit:?$/) print FILENAME ":" start ": " tok[i]
+    }
+  }
   FNR == 1 { buf = "" }
   {
     if (buf == "") start = FNR
     s = $0; cont = (s ~ /\\[[:space:]]*$/); sub(/\\[[:space:]]*$/, "", s); buf = buf " " s
     if (cont) next
-    gsub(/\$\(|&&|\|\||[;|()`]/, " ; ", buf)
-    n = split(buf, w, /[[:space:]]+/)
-    for (i = 1; i <= n + 3; i++) { v[i] = (i <= n) ? w[i] : ""; gsub(/^["'"'"']+|["'"'"']+$/, "", v[i]) }
-    left = 0
-    for (i = 1; i <= n; i++) {
-      if (v[i] == "docker" || v[i] == "podman") {
-        j = i + 1
-        while (v[j] ~ /^-/) { if (v[j] !~ /=/ && (v[j] in gval)) j++; j++ }
-        if (v[j] == "container" || v[j] == "image") j++
-        if (v[j] ~ /^(run|pull|create|tag)$/) { left = (v[j] == "tag") ? 2 : 1; i = j; continue }
-      }
-      if ((v[i] == "apptainer" || v[i] == "singularity") && v[i + 1] ~ /^(pull|run|exec|shell|build)$/) {
-        left = 1; i++; continue
-      }
-      if (v[i] == ";") { left = 0; continue }
-      if (!left || v[i] == "") continue
-      if (v[i] ~ /^-/) { if (v[i] !~ /=/ && (v[i] in val)) i++; continue }
-      u = v[i]; sub(/^docker:\/\//, "", u); left--
-      if (u ~ /^([^[:space:]]*\/)?spintoolkit:?$/) print FILENAME ":" start ": " v[i]
+    while (match(buf, /\$\([^()]*\)|`[^`]*`/)) {   # innermost substitution or inline code first
+      inner = substr(buf, RSTART, RLENGTH); sub(/^(\$\(|`)/, "", inner); sub(/(\)|`)$/, "", inner)
+      check(inner)
+      buf = substr(buf, 1, RSTART - 1) "SUBST" substr(buf, RSTART + RLENGTH)
     }
+    check(buf)
     buf = ""
   }' "${DOCS[@]}")"
 if [[ -n "$untagged" ]]; then
