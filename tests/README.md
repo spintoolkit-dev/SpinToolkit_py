@@ -34,7 +34,7 @@ order: publish the image, bump the tag in those files, then push.
 
 | file | checks |
 |------|--------|
-| `test_bindings.py` | result types (fields, positional unpacking, pickling), `orders`/`sigma`/`eta`/DOS validation, keyword-only and integer-strict arguments, model lifecycle (`simplify`, `finalize_parameters`), views vs copies |
+| `test_bindings.py` | result types (fields, positional unpacking, pickling), `orders`/`sigma`/`eta` validation, `DOS_LSW`/`DOS_GLSW` arguments and per-n bands, keyword-only and integer-strict arguments, model lifecycle (`simplify`, `finalize_parameters`), views vs copies |
 | `test_linear_algebra.py` | `solve`, `eig_*`, `chol`, `svd`, `kron`, `Vec*`/`Mat*` vs numpy |
 | `test_spin_operators.py` | spin matrices (SU(2) algebra), Stevens `O_2^0`, Cartesian↔spherical |
 | `test_rotation.py` | `Mat3_rotation` vs Rodrigues and Euler ZYZ |

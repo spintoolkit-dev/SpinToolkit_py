@@ -28,11 +28,12 @@ for f in "${DOCS[@]}"; do
   paths+=("$ROOT/$f")
 done
 
-# Every image reference is taken whole and verbatim (up to whitespace, a quote, a backtick or a bracket), so a malformed
+# Every image reference is taken whole and verbatim (up to whitespace, a quote, a backtick, a bracket or a shell
+# separator character ; | &, none of which a tag can hold), so a malformed
 # tag such as `1.7.0+dev`, a sentence's full stop glued to the tag, or another repository is seen and refused rather
 # than guessed away. Allowed: the published image ghcr.io/spintoolkit-dev/spintoolkit:TAG (also as docker://...), which
 # CI pulls, and the short local tag spintoolkit:TAG the instructions create from it.
-PATTERN="[^][:space:]\`\"'<>()[]*spintoolkit:[^][:space:]\`\"'<>()[]+"
+PATTERN="[^][:space:]\`\"'<>();|&[]*spintoolkit:[^][:space:]\`\"'<>();|&[]+"
 ALLOWED='^((docker://)?ghcr\.io/spintoolkit-dev/)?spintoolkit:[^/:]+$'   # docker:// only with the full GHCR path
 for p in "${paths[@]}"; do
   grep -qE "$PATTERN" "$p" || { echo "doc_image_tag.sh: no 'spintoolkit:<tag>' in ${p#"$ROOT"/}" >&2; exit 1; }

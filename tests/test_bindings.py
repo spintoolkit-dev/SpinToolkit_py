@@ -394,43 +394,51 @@ def test_orders_argument(chk):
                lambda: dssf(orders={2: 9999}))
     chk.raises("orders must be a dict", TypeError, lambda: dssf(orders=[1]))
 
-    # the DOS is defined per continuum: one n (2 or 3) and its own budget
-    def dos(**kw):
-        return sptk.DOS_LSW(model=model, R=R, k=[0.25, 0.25], omega_list=omega, **kw)
-
-    for n in (2, 3):
-        chk.truef(f"DOS accepts n={n}",
-                  lambda n=n: len(dos(n=n, maxeval=10000, sigma=SIGMA).dos) == len(omega))
-    chk.raises("DOS refuses n=1 (no continuum)", ValueError,
-               lambda: dos(n=1, maxeval=10000, sigma=SIGMA))
-    chk.raises("DOS refuses n=4", ValueError, lambda: dos(n=4, maxeval=10000, sigma=SIGMA))
-    chk.raises("DOS refuses a budget below 10000", ValueError,
-               lambda: dos(n=2, maxeval=9999, sigma=SIGMA))
-    chk.raises("DOS maxeval must be an integer", TypeError,
-               lambda: dos(n=2, maxeval=10000.0, sigma=SIGMA))
-    chk.raises("DOS refuses the dev-build orders= spelling (n and maxeval given, so orders= alone is wrong)", TypeError,
-               lambda: dos(n=2, maxeval=10000, orders={2: 10000}, sigma=SIGMA))
-    chk.raises("DOS refuses orders= on its own too (no overload takes it)", TypeError,
-               lambda: dos(orders={2: 10000}, sigma=SIGMA))
-    chk.raises("the 1.6.2 DOS call (maxeval_2magnon=, maxeval_3magnon=, broadening=, ...) is refused", TypeError,
-               lambda: dos(maxeval_2magnon=10000, maxeval_3magnon=0, broadening="Gaussian", sigma_or_eta=SIGMA,
-                           epsilon=1e-4))
-    # each n is its own continuum: on the gapped chain at k=0 the 2- and 3-magnon bands are disjoint (measured
-    # [2.24, 3.00] and [3.35, 4.24]), and each broadened DOS lies within its own band edges
+    # the DOS is defined per continuum: one n (2 or 3) and its own budget; DOS_LSW and DOS_GLSW alike, on the FM square
+    # and the gapped chain (SU(N) at S=1/2 is the dipole, so the same numbers hold)
+    with suppress_stdout():
+        mcg = sptk.model_spin(S=0.5, mode="SU(N)", lattice=lc, verbose=False)
+        add_xyz_shell(mcg, lc, [(1,)], sptk.Vec3(1.0, 1.0, 1.5))
+        mcg.simplify(verbose=False).finalize_parameters(verbose=False)
+        Zc, _ = mcg.optimize_spins_SUN(total_seeds=10)
+        mcg.init_GLSW(Z_min=Zc)
     wd = np.linspace(1.5, 5.5, 161)
-    band = {n: sptk.DOS_LSW(model=mc, R=Rc, k=[0.0], omega_list=wd.tolist(), n=n, maxeval=10000) for n in (2, 3)}
-    chk.true("chain at k=0: the 3-magnon band lies above the 2-magnon band",
-             band[2].omega_min < band[2].omega_max < band[3].omega_min < band[3].omega_max)
-    for n in (2, 3):
-        d = np.asarray(sptk.DOS_LSW(model=mc, R=Rc, k=[0.0], omega_list=wd.tolist(), n=n, maxeval=10000,
-                                    sigma=SIGMA).dos)
-        within = (wd > band[n].omega_min - 4 * SIGMA) & (wd < band[n].omega_max + 4 * SIGMA)
-        frac = float(np.sum(d[within]) / max(np.sum(d), 1e-300))
-        chk.true(f"broadened n={n} DOS lies within its own band edges ({frac:.4f} of its weight)",
-                 np.sum(d) > 0 and frac > 0.999)
-    edges = dos(n=2, maxeval=10000)
-    chk.true("DOS without broadening returns the band edges alone",
-             len(edges.dos) == 0 and edges.omega_min < edges.omega_max)
+    methods = (("DOS_LSW", lambda **kw: sptk.DOS_LSW(model=model, R=R, k=[0.25, 0.25], omega_list=omega, **kw),
+                lambda **kw: sptk.DOS_LSW(model=mc, R=Rc, k=[0.0], omega_list=wd.tolist(), maxeval=10000, **kw)),
+               ("DOS_GLSW", lambda **kw: sptk.DOS_GLSW(model=model_g, k=[0.25, 0.25], omega_list=omega, **kw),
+                lambda **kw: sptk.DOS_GLSW(model=mcg, k=[0.0], omega_list=wd.tolist(), maxeval=10000, **kw)))
+    for name, dos, chain_dos in methods:
+        for n in (2, 3):
+            chk.truef(f"{name} accepts n={n}",
+                      lambda n=n: len(dos(n=n, maxeval=10000, sigma=SIGMA).dos) == len(omega))
+        chk.raises(f"{name} refuses n=1 (no continuum)", ValueError,
+                   lambda: dos(n=1, maxeval=10000, sigma=SIGMA))
+        chk.raises(f"{name} refuses n=4", ValueError, lambda: dos(n=4, maxeval=10000, sigma=SIGMA))
+        chk.raises(f"{name} refuses a budget below 10000", ValueError,
+                   lambda: dos(n=2, maxeval=9999, sigma=SIGMA))
+        chk.raises(f"{name} maxeval must be an integer", TypeError,
+                   lambda: dos(n=2, maxeval=10000.0, sigma=SIGMA))
+        chk.raises(f"{name} refuses the dev-build orders= spelling (n and maxeval given, so orders= alone is wrong)",
+                   TypeError, lambda: dos(n=2, maxeval=10000, orders={2: 10000}, sigma=SIGMA))
+        chk.raises(f"{name} refuses orders= on its own too (no overload takes it)", TypeError,
+                   lambda: dos(orders={2: 10000}, sigma=SIGMA))
+        chk.raises(f"the 1.6.2 {name} call (maxeval_2magnon=, maxeval_3magnon=, broadening=, ...) is refused", TypeError,
+                   lambda: dos(maxeval_2magnon=10000, maxeval_3magnon=0, broadening="Gaussian", sigma_or_eta=SIGMA,
+                               epsilon=1e-4))
+        # each n is its own continuum: on the gapped chain at k=0 the 2- and 3-particle bands are disjoint (measured
+        # [2.24, 3.00] and [3.35, 4.24]), and each broadened DOS lies within its own band edges
+        band = {n: chain_dos(n=n) for n in (2, 3)}
+        chk.true(f"{name}, chain at k=0: the 3-particle band lies above the 2-particle band",
+                 band[2].omega_min < band[2].omega_max < band[3].omega_min < band[3].omega_max)
+        for n in (2, 3):
+            d = np.asarray(chain_dos(n=n, sigma=SIGMA).dos)
+            within = (wd > band[n].omega_min - 4 * SIGMA) & (wd < band[n].omega_max + 4 * SIGMA)
+            frac = float(np.sum(d[within]) / max(np.sum(d), 1e-300))
+            chk.true(f"{name}: broadened n={n} DOS lies within its own band edges ({frac:.4f} of its weight)",
+                     np.sum(d) > 0 and frac > 0.999)
+        edges = dos(n=2, maxeval=10000)
+        chk.true(f"{name} without broadening returns the band edges alone",
+                 len(edges.dos) == 0 and edges.omega_min < edges.omega_max)
     # n selects the continuum: on a ferromagnetic chain gapped by a field (one-magnon gap 0.3 at k = 0),
     # the n-magnon continuum at total k = 0 starts at n x 0.3
     with suppress_stdout():
