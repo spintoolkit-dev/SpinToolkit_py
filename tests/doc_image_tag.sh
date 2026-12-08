@@ -44,6 +44,32 @@ if [[ -n "$untagged" ]]; then
     printf '%s\n' "$untagged" | sed 's/^/  /'; } >&2
   exit 1
 fi
+# The short name with no tag is refused too, but only as an image operand: in each container command (backslash
+# continuations joined), a whitespace-separated `spintoolkit` or `<path>/spintoolkit` with no tag, other than the value
+# of --name or --hostname.
+untagged="$(cd "$ROOT" && awk '
+  FNR == 1 { buf = "" }
+  {
+    if (buf == "") start = FNR
+    s = $0; cont = (s ~ /\\[[:space:]]*$/); sub(/\\[[:space:]]*$/, "", s); buf = buf " " s
+    if (cont) next
+    if (buf ~ /(docker|podman)[[:space:]]+(run|pull|create|tag)[[:space:]]|apptainer[[:space:]]+(pull|run|exec|shell|build)[[:space:]]/) {
+      n = split(buf, w, /[[:space:]]+/); prev = ""
+      for (i = 1; i <= n; i++) {
+        t = w[i]; gsub(/^[`"'"'"']+|[`"'"'"']+$/, "", t)
+        if (prev != "--name" && prev != "--hostname" && t ~ /^(docker:\/\/)?([^[:space:]]*\/)?spintoolkit$/) {
+          print FILENAME ":" start ": " t; break
+        }
+        prev = t
+      }
+    }
+    buf = ""
+  }' "${DOCS[@]}")"
+if [[ -n "$untagged" ]]; then
+  { echo "doc_image_tag.sh: container commands whose image has no tag (they would use latest):"
+    printf '%s\n' "$untagged" | sed 's/^/  /'; } >&2
+  exit 1
+fi
 refs="$(grep -ohE "$PATTERN" "${paths[@]}" | sort -u || true)"
 bad="$(printf '%s\n' "$refs" | grep -vE "$ALLOWED" | grep . || true)"
 if [[ -n "$bad" ]]; then

@@ -26,7 +26,8 @@ The suite takes about ten seconds.
 
 `.github/workflows/tests.yml` runs the suite on pushes to `main` against the image the setup
 instructions name. `doc_image_tag.sh` reads that tag from README, GETTING_STARTED and
-CONTAINER_REF, and fails if they disagree (listing each `file:line`) or name a non-release tag. Release
+CONTAINER_REF, and fails if they disagree (listing each `file:line`), name a non-release tag, or leave a
+container command's image untagged; CI also fails when the image's `__version__` is not that tag. Release
 order: publish the image, bump the tag in those files, then push.
 
 ## What each file checks

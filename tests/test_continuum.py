@@ -113,11 +113,10 @@ def test_lsw_glsw_agree(chk):
     chk.true(f"3-particle: LSW and GLSW agree bin by bin at the budget floor (L1={m3:.1e})",
              m3 < 3e-2)
 
-    # ten times the budget must tighten it: measured 6.9e-6; 5e-5 is below the floor value, so a
-    # sampler that ignored the budget fails (an absolute bound, since one realization need not improve)
+    # ten times the budget must tighten it: measured 6.9e-6; 5e-5 is below the floor value (2.0e-4), so a
+    # sampler that ignored the budget fails, while an integrator already converged at the floor passes
+    # (an absolute bound, since one realization need not improve)
     h2l, h2g = both(2, 10 * FLOOR)
-    # each budget fixes its own sample sequence, so an ignored budget would repeat the floor result
-    chk.true("the budget is honored (10x budget changes the LSW spectrum)", not np.array_equal(h2l, t2l))
     m2_hi = shape_mismatch(h2l, h2g)
     chk.true(f"2-particle: tenfold budget tightens the agreement ({m2:.1e} -> {m2_hi:.1e})",
              m2_hi < 5e-5)
