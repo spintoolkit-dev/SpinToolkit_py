@@ -84,7 +84,7 @@ Copy the printed URL (starting with `http://127.0.0.1:8880/...`) into your brows
 | `kagome_Heisenberg_LSW_EOM.ipynb` | Spin wave of kagome lattice Heisenberg model with classical spin                       |
 | `honeycomb_Ising_MC.ipynb`   | MC simulation of Ising model on honeycomb lattice                                      |
 | `honeycomb_Ising_MC.py`      | MC simulation of Ising model on honeycomb lattice                                      |
-| `triangular_XXZ_MC_SUN.ipynb`      | MC simulation with SU(N) coherent states on triangular lattice XXZ+D model with spin-1 |
+| `triangular_BBQ_MC_SUN.ipynb`      | MC simulation with SU(N) coherent states on triangular lattice BBQ (bilinear-biquadratic) model with spin-1 |
 
 ---
 
