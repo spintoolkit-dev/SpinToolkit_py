@@ -25,7 +25,7 @@ Install one of the following container engines (only one is needed):
 docker pull ghcr.io/spintoolkit-dev/spintoolkit:1.7.0
 ```
 
-Optionally, create a shorter tag:
+Create a shorter tag for convenience:
 
 ``` shell
 # Create the short alias
