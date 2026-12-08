@@ -45,8 +45,9 @@ if [[ -n "$untagged" ]]; then
   exit 1
 fi
 # The short name with no tag is refused too, but only as an image operand: in each container command (backslash
-# continuations joined), a whitespace-separated `spintoolkit` or `<path>/spintoolkit` with no tag, other than the value
-# of --name or --hostname.
+# continuations joined), the first whitespace-separated `spintoolkit[:TAG]` or `<path>/spintoolkit[:TAG]`, other than the
+# value of --name or --hostname, is the image (for `tag`, both images) and must carry a tag; the container's command
+# after it (or after an Apptainer .sif file) is not scanned, so `python3 -c "import spintoolkit"` there is no image.
 untagged="$(cd "$ROOT" && awk '
   FNR == 1 { buf = "" }
   {
@@ -54,11 +55,16 @@ untagged="$(cd "$ROOT" && awk '
     s = $0; cont = (s ~ /\\[[:space:]]*$/); sub(/\\[[:space:]]*$/, "", s); buf = buf " " s
     if (cont) next
     if (buf ~ /(docker|podman)[[:space:]]+(run|pull|create|tag)[[:space:]]|apptainer[[:space:]]+(pull|run|exec|shell|build)[[:space:]]/) {
-      n = split(buf, w, /[[:space:]]+/); prev = ""
+      n = split(buf, w, /[[:space:]]+/); prev = ""; both = (buf ~ /(docker|podman)[[:space:]]+tag[[:space:]]/)   # tag SOURCE TARGET
       for (i = 1; i <= n; i++) {
         t = w[i]; gsub(/^[`"'"'"']+|[`"'"'"']+$/, "", t)
-        if (prev != "--name" && prev != "--hostname" && t ~ /^(docker:\/\/)?([^[:space:]]*\/)?spintoolkit$/) {
-          print FILENAME ":" start ": " t; break
+        if (prev != "--name" && prev != "--hostname") {
+          u = t; sub(/^docker:\/\//, "", u)
+          if (u ~ /\.sif$/) break
+          if (u ~ /^([^[:space:]]*\/)?spintoolkit(:[^\/]*)?$/) {
+            if (u ~ /spintoolkit$/) { print FILENAME ":" start ": " t; break }
+            if (!both) break
+          }
         }
         prev = t
       }

@@ -39,7 +39,7 @@ order: publish the image, bump the tag in those files, then push.
 | `test_spin_operators.py` | spin matrices (SU(2) algebra), Stevens `O_2^0`, Cartesian↔spherical |
 | `test_rotation.py` | `Mat3_rotation` vs Rodrigues and Euler ZYZ |
 | `test_lattice.py` | neighbor counts, bond shells, coordinate round-trips, projector, units, `fourier_spin`, `k_map`, `vis` figures |
-| `test_crystal.py` | space groups and settings, Wyckoff and site symmetry in the input frame, symprec invariance, invalid input |
+| `test_crystal.py` | space groups and settings, Wyckoff and site symmetry in the input frame, symprec invariance, species labels, invalid input |
 | `test_energy.py` | `energy_dipole`/`energy_SUN` gradients vs finite differences along the sphere |
 | `test_model.py` | g tensors and `magnetization`, Zeeman sign, `apply_g` scaling of DSSF/SSSF, `*_sym(bond=)` vs explicit bonds and the analytic energy, `simplify(tol=)` on a weak bond |
 | `test_lsw.py` | analytic FM and Néel dispersions, 120° energy and folded bands, Goldstone modes, DSSF sum rule, Bogoliubov (para-unitary, zero modes), dispersion order, a bond to a site's own periodic image |

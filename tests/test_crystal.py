@@ -158,8 +158,14 @@ def test_invalid_input_rejected(chk):
     chk.true("spacegroup > 230 throws",
              _throws(lambda: sptk.Crystal(basis_a=b, pos_sub=[[0.0, 0.0, 0.0]], spacegroup_number=231)))
     two = [[0.0, 0.0, 0.0], [0.5, 0.5, 0.5]]
-    # valid control first, so each refusal below fails for one reason only
-    chk.true("matching string types build", not _throws(lambda: sptk.Crystal(basis_a=b, pos_sub=two, types=["A", "B"])))
+    # valid controls first, so each refusal below fails for one reason only. The labels are species: distinct ones
+    # make the body-centered pair CsCl (two classes), identical ones bcc (one class).
+    cscl = _crystal(basis_a=b, pos_sub=two, types=["A", "B"])
+    bcc = _crystal(basis_a=b, pos_sub=two, types=["A", "A"])
+    chk.true("distinct labels: Pm-3m (221), 48 symops, the two sites inequivalent",
+             "(221)" in cscl.spacegroup and len(cscl.symops) == 48 and len(cscl.equiv_sites(site=0)) == 1)
+    chk.true("identical labels: Im-3m (229), 96 symops, the two sites equivalent",
+             "(229)" in bcc.spacegroup and len(bcc.symops) == 96 and len(bcc.equiv_sites(site=0)) == 2)
     chk.raises("types size mismatch is refused", ValueError,
                lambda: sptk.Crystal(basis_a=b, pos_sub=two, types=["A"]))
     chk.raises("integer types are refused (labels are strings)", TypeError,
