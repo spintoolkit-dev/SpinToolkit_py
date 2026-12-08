@@ -33,7 +33,7 @@ done
 # tag such as `1.7.0+dev`, a sentence's full stop glued to the tag, or another repository is seen and refused rather
 # than guessed away. Allowed: the published image ghcr.io/spintoolkit-dev/spintoolkit:TAG (also as docker://...), which
 # CI pulls, and the short local tag spintoolkit:TAG the instructions create from it.
-PATTERN="[^][:space:]\`\"'<>();|&[]*spintoolkit:[^][:space:]\`\"'<>();|&[]+"
+PATTERN="[^][:space:]\`\"'<>();|&[]*spintoolkit:[^][:space:]\`\"'<>();|&[]*"   # an empty tag too: refused below
 ALLOWED='^((docker://)?ghcr\.io/spintoolkit-dev/)?spintoolkit:[^/:]+$'   # docker:// only with the full GHCR path
 for p in "${paths[@]}"; do
   grep -qE "$PATTERN" "$p" || { echo "doc_image_tag.sh: no 'spintoolkit:<tag>' in ${p#"$ROOT"/}" >&2; exit 1; }
@@ -70,7 +70,7 @@ untagged="$(cd "$ROOT" && awk '
         u = v[i]; sub(/^docker:\/\//, "", u)
         if (u ~ /\.sif$/) left = 0
         else if (u ~ /^([^[:space:]]*\/)?spintoolkit(:[^\/]*)?$/) {
-          if (u ~ /spintoolkit$/) print FILENAME ":" start ": " v[i]
+          if (u ~ /spintoolkit:?$/) print FILENAME ":" start ": " v[i]
           left--
         }
       }

@@ -422,7 +422,8 @@ def test_orders_argument(chk):
                    TypeError, lambda: dos(n=2, maxeval=10000, orders={2: 10000}, sigma=SIGMA))
         chk.raises(f"{name} refuses orders= on its own too (no overload takes it)", TypeError,
                    lambda: dos(orders={2: 10000}, sigma=SIGMA))
-        chk.raises(f"the 1.6.2 {name} call (maxeval_2magnon=, maxeval_3magnon=, broadening=, ...) is refused", TypeError,
+        chk.raises(f"the 1.6.2 {name} call (maxeval_2magnon=, maxeval_3magnon=, broadening=, ...) is refused",
+                   TypeError,
                    lambda: dos(maxeval_2magnon=10000, maxeval_3magnon=0, broadening="Gaussian", sigma_or_eta=SIGMA,
                                epsilon=1e-4))
         # each n is its own continuum: on the gapped chain at k=0 the 2- and 3-particle bands are disjoint (measured
@@ -440,26 +441,36 @@ def test_orders_argument(chk):
         chk.true(f"{name} without broadening returns the band edges alone",
                  len(edges.dos) == 0 and edges.omega_min < edges.omega_max)
     # n selects the continuum: on a ferromagnetic chain gapped by a field (one-magnon gap 0.3 at k = 0),
-    # the n-magnon continuum at total k = 0 starts at n x 0.3
+    # the n-magnon continuum at total k = 0 starts at n x 0.3; DOS_LSW and DOS_GLSW alike
     with suppress_stdout():
         lc = sptk.lattice(name="chain", basis_A=[[1]], verbose=False)
-        mg = sptk.model_spin(S=0.5, mode="dipole", lattice=lc, verbose=False)
-        mg.add_2spin_XYZ(J=sptk.Vec3(-1.0, -1.0, -1.0), site_i=0, site_j=0, rtilde_i=[0], rtilde_j=[1])
-        mg.add_zeeman(b=sptk.Vec3(0.0, 0.0, 0.3), site=0)
-        mg.simplify(verbose=False).finalize_parameters(verbose=False)
-        sg, _ = mg.optimize_spins_dipole(total_seeds=4)
-        Rg = mg.init_LSW(s_min=sg, verbose=False)
-    e2, e3 = (sptk.DOS_LSW(model=mg, R=Rg, k=[0.0], omega_list=[0.0], n=n, maxeval=10000) for n in (2, 3))
-    chk.close("n=2 and n=3 lower edges are 2 and 3 times the gap", [e2.omega_min, e3.omega_min], [0.6, 0.9], atol=1e-9)
-    chk.true("DOSResult: equal (empty) dos, different edges compare unequal",
-             e2.dos == e3.dos == [] and (e2 != e3) and not (e2 == e3))
-    # at total k = 1/2 every pair has w(q) + w(1/2 - q) = 2 x 0.3 + 2 = 2.6: the 2-magnon DOS is one Gaussian
-    om = np.linspace(2.3, 2.9, 13)
-    r2 = sptk.DOS_LSW(model=mg, R=Rg, k=[0.5], omega_list=list(om), n=2, maxeval=10000, sigma=0.1)
-    d2 = np.array(r2.dos)
-    chk.close("k = 1/2: the peak-normalized 2-magnon DOS is the Gaussian at 2.6", d2 / d2.max(),
-              np.exp(-(om - 2.6) ** 2 / (2 * 0.1 ** 2)), atol=1e-9)
-    chk.close("k = 1/2: both 2-magnon edges are 2.6", [r2.omega_min, r2.omega_max], [2.6, 2.6], atol=1e-9)
+        gapped = {}
+        for mode in ("dipole", "SU(N)"):
+            mg = sptk.model_spin(S=0.5, mode=mode, lattice=lc, verbose=False)
+            mg.add_2spin_XYZ(J=sptk.Vec3(-1.0, -1.0, -1.0), site_i=0, site_j=0, rtilde_i=[0], rtilde_j=[1])
+            mg.add_zeeman(b=sptk.Vec3(0.0, 0.0, 0.3), site=0)
+            mg.simplify(verbose=False).finalize_parameters(verbose=False)
+            if mode == "dipole":
+                sg, _ = mg.optimize_spins_dipole(total_seeds=4)
+                Rg = mg.init_LSW(s_min=sg, verbose=False)
+                gapped["DOS_LSW"] = lambda mg=mg, Rg=Rg, **kw: sptk.DOS_LSW(model=mg, R=Rg, maxeval=10000, **kw)
+            else:
+                Zg, _ = mg.optimize_spins_SUN(total_seeds=4)
+                mg.init_GLSW(Z_min=Zg)
+                gapped["DOS_GLSW"] = lambda mg=mg, **kw: sptk.DOS_GLSW(model=mg, maxeval=10000, **kw)
+    for name, dos_g in gapped.items():
+        e2, e3 = (dos_g(k=[0.0], omega_list=[0.0], n=n) for n in (2, 3))
+        chk.close(f"{name}: n=2 and n=3 lower edges are 2 and 3 times the gap", [e2.omega_min, e3.omega_min],
+                  [0.6, 0.9], atol=1e-9)
+        chk.true(f"{name}: DOSResult with equal (empty) dos and different edges compare unequal",
+                 e2.dos == e3.dos == [] and (e2 != e3) and not (e2 == e3))
+        # at total k = 1/2 every pair has w(q) + w(1/2 - q) = 2 x 0.3 + 2 = 2.6: the 2-magnon DOS is one Gaussian
+        om = np.linspace(2.3, 2.9, 13)
+        r2 = dos_g(k=[0.5], omega_list=list(om), n=2, sigma=0.1)
+        d2 = np.array(r2.dos)
+        chk.close(f"{name}, k = 1/2: the peak-normalized 2-magnon DOS is the Gaussian at 2.6", d2 / d2.max(),
+                  np.exp(-(om - 2.6) ** 2 / (2 * 0.1 ** 2)), atol=1e-9)
+        chk.close(f"{name}, k = 1/2: both 2-magnon edges are 2.6", [r2.omega_min, r2.omega_max], [2.6, 2.6], atol=1e-9)
 
 
 def test_zero_temperature_thermal_order(chk):

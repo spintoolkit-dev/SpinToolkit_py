@@ -4,7 +4,9 @@
     tabulated fit), and spin-only Ni2+ falls monotonically over 0-3 1/angstrom.
   * INS_intensity = |f(|k|)|^2 sum_{mu nu} (delta - k_mu k_nu / k^2) S^{mu nu}. On a cubic ferromagnet
     ordered along z the one-magnon weight is transverse (Sxx = Syy, Szz = 0), so k || z sees
-    Sxx + Syy and k || x sees Syy only: exactly half, bin by bin.
+    Sxx + Syy and k || x sees Syy only: exactly half, bin by bin. At an oblique k the full projector
+    uses the Cartesian k = sum_i k_i b_i, checked on a triclinic cell, where a transposed reciprocal
+    basis would differ.
   * ``unit`` is the length unit of the lattice vectors (default angstrom): INS_intensity evaluates the
     form factor at |k| converted to inverse angstroms, so a lattice read in nm gives a ten times smaller
     |k|. The polarization factor is undefined at k = 0 (NaN).
@@ -97,40 +99,58 @@ def test_polarization(chk):
 
 
 def test_oblique(chk):
-    chk.section("INS_intensity: full projector contraction at an oblique k (off-diagonal terms)")
+    chk.section("INS_intensity: full projector contraction at an oblique k, orthorhombic and triclinic cells")
     # spins along a generic direction n, so every symmetric cross term S^{mu nu} + S^{nu mu} is
     # nonzero and unequal; k has three nonzero, unequal components
-    with suppress_stdout():
-        abc = np.array([4.0, 5.0, 6.0])   # orthorhombic: r.l.u. and Cartesian directions differ
-        latt = sptk.lattice(basis_a=np.diag(abc).tolist(), pos_sub=[[0, 0, 0]],
-                            basis_A=[[1, 0, 0], [0, 1, 0], [0, 0, 1]], verbose=False)
-        model = sptk.model_spin(S=1.0, mode="dipole", lattice=latt, verbose=False)
-        add_xyz_shell(model, latt, [(1, 0, 0), (0, 1, 0), (0, 0, 1)], sptk.Vec3(-1.0, -1.0, -1.0))
-        n = np.array([1.0, 2.0, 3.0]) / np.sqrt(14.0)
-        model.add_zeeman(b=sptk.Vec3(*(-0.1 * n)), site=0)   # +b.S: S anti-aligns with b
-        model.simplify(verbose=False).finalize_parameters(verbose=False)
-        s, _ = model.optimize_spins_dipole(total_seeds=4)
-        R = model.init_LSW(s_min=sptk.Vec3List(1, sptk.Vec3(*n)))   # the exact ground state
-    chk.close("optimizer finds spins along n", [s[0][i] for i in range(3)], n, atol=1e-6)
-    k = [0.1, 0.2, 0.18]   # Cartesian components all different
-    d = sptk.DSSF_LSW(model=model, R=R, T=0.0, k=k, omega_list=OMEGA, orders={1: True}, sigma=0.1,
-                      apply_g=False)
-    chk.true("symmetric cross terms are nonzero",
-             min(np.abs(d.SxyPyx_R).max(), np.abs(d.SyzPzy_R).max(), np.abs(d.SzxPxz_R).max()) > 0.1)
-    # transverse one-magnon weight along n: S^ab + S^ba = -n_a n_b (Sxx + Syy + Szz), each slot by name
-    tr = np.asarray(d.Sxx) + np.asarray(d.Syy) + np.asarray(d.Szz)
-    for f, (i, j) in (("SxyPyx_R", (0, 1)), ("SyzPzy_R", (1, 2)), ("SzxPxz_R", (2, 0))):
-        chk.close(f"{f} = -n_{'xyz'[i]} n_{'xyz'[j]} trace", getattr(d, f), -n[i] * n[j] * tr, atol=1e-10)
-    # one-way precession about n: (S^ab - S^ba)/i = n_c trace for cyclic (a, b, c)
-    for f, c in (("SxyMyx_I", 2), ("SyzMzy_I", 0), ("SzxMxz_I", 1)):
-        chk.close(f"{f} = n_{'xyz'[c]} trace", getattr(d, f), n[c] * tr, atol=1e-10)
-    kc = 2 * np.pi * np.array(k) / abc   # Cartesian momentum of the orthorhombic cell
-    q = kc / np.linalg.norm(kc)
-    ref = sum((1 - q[m] ** 2) * np.asarray(getattr(d, f)) for m, f in enumerate(("Sxx", "Syy", "Szz")))
-    ref -= q[0] * q[1] * np.asarray(d.SxyPyx_R) + q[1] * q[2] * np.asarray(d.SyzPzy_R) \
-        + q[2] * q[0] * np.asarray(d.SzxPxz_R)
-    chk.close("I = sum (delta - q q) S, cross terms entering once as the stored sums",
-              sptk.INS_intensity(dssf=d, lattice=latt, k=k), ref, atol=1e-12)
+    n = np.array([1.0, 2.0, 3.0]) / np.sqrt(14.0)
+    k = [0.1, 0.2, 0.18]
+    ff = sptk.MagneticFormFactor("Ni2+")
+    cells = (("orthorhombic", np.diag([4.0, 5.0, 6.0])),   # r.l.u. and Cartesian directions differ
+             ("triclinic", np.array([[4.0, 0.0, 0.0], [1.2, 5.0, 0.0], [0.6, -0.9, 6.0]])))   # rows a_j
+    for cell, A in cells:
+        with suppress_stdout():
+            latt = sptk.lattice(basis_a=A.tolist(), pos_sub=[[0, 0, 0]],
+                                basis_A=[[1, 0, 0], [0, 1, 0], [0, 0, 1]], verbose=False)
+            model = sptk.model_spin(S=1.0, mode="dipole", lattice=latt, verbose=False)
+            add_xyz_shell(model, latt, [(1, 0, 0), (0, 1, 0), (0, 0, 1)], sptk.Vec3(-1.0, -1.0, -1.0))
+            model.add_zeeman(b=sptk.Vec3(*(-0.1 * n)), site=0)   # +b.S: S anti-aligns with b
+            model.simplify(verbose=False).finalize_parameters(verbose=False)
+            s, _ = model.optimize_spins_dipole(total_seeds=4)
+            R = model.init_LSW(s_min=sptk.Vec3List(1, sptk.Vec3(*n)))   # the exact ground state
+        chk.close(f"{cell}: optimizer finds spins along n", [s[0][i] for i in range(3)], n, atol=1e-6)
+        d = sptk.DSSF_LSW(model=model, R=R, T=0.0, k=k, omega_list=OMEGA, orders={1: True}, sigma=0.1,
+                          apply_g=False)
+        chk.true(f"{cell}: symmetric cross terms are nonzero",
+                 min(np.abs(d.SxyPyx_R).max(), np.abs(d.SyzPzy_R).max(), np.abs(d.SzxPxz_R).max()) > 0.1)
+        # transverse one-magnon weight along n: S^ab + S^ba = -n_a n_b (Sxx + Syy + Szz), each slot by name
+        tr = np.asarray(d.Sxx) + np.asarray(d.Syy) + np.asarray(d.Szz)
+        for f, (i, j) in (("SxyPyx_R", (0, 1)), ("SyzPzy_R", (1, 2)), ("SzxPxz_R", (2, 0))):
+            chk.close(f"{cell}: {f} = -n_{'xyz'[i]} n_{'xyz'[j]} trace", getattr(d, f), -n[i] * n[j] * tr, atol=1e-10)
+        # one-way precession about n: (S^ab - S^ba)/i = n_c trace for cyclic (a, b, c)
+        for f, c in (("SxyMyx_I", 2), ("SyzMzy_I", 0), ("SzxMxz_I", 1)):
+            chk.close(f"{cell}: {f} = n_{'xyz'[c]} trace", getattr(d, f), n[c] * tr, atol=1e-10)
+
+        def projected(kc):
+            q = kc / np.linalg.norm(kc)
+            ref = sum((1 - q[m] ** 2) * np.asarray(getattr(d, f)) for m, f in enumerate(("Sxx", "Syy", "Szz")))
+            return ref - (q[0] * q[1] * np.asarray(d.SxyPyx_R) + q[1] * q[2] * np.asarray(d.SyzPzy_R)
+                          + q[2] * q[0] * np.asarray(d.SzxPxz_R))
+
+        # the Cartesian momentum k = sum_i k_i b_i, with b_i . a_j = 2 pi delta_ij (rows of 2 pi (A^-1)^T)
+        kc = np.array(k) @ (2 * np.pi * np.linalg.inv(A).T)
+        I = np.asarray(sptk.INS_intensity(dssf=d, lattice=latt, k=k))
+        chk.close(f"{cell}: I = sum (delta - q q) S at k = sum_i k_i b_i, cross terms entering once as the stored sums",
+                  I, projected(kc), atol=1e-12)
+        If = np.asarray(sptk.INS_intensity(dssf=d, lattice=latt, k=k, form_factor=ff))
+        chk.close(f"{cell}: form factor at that |k| = {np.linalg.norm(kc):.4f} 1/angstrom", If,
+                  ff(np.linalg.norm(kc)) ** 2 * I, atol=1e-12)
+        if cell == "triclinic":
+            # measured: a transposed reciprocal basis (rows of 2 pi A^-1) misses the projector by 0.15 (peak 3.8)
+            # and the form-factor scale by 2.6e-3
+            kt = np.array(k) @ (2 * np.pi * np.linalg.inv(A))
+            chk.true("triclinic: a transposed reciprocal basis would be told apart",
+                     np.abs(projected(kt) - I).max() > 0.05
+                     and np.abs(ff(np.linalg.norm(kt)) ** 2 * I - If).max() > 1e-4)
 
 
 def test_validation(chk):

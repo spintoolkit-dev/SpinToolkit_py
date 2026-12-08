@@ -86,14 +86,19 @@ def test_zeeman_sign(chk):
     chk.close("non-symmetric g: ground-state energy -S |g^T b|", e_min, -np.linalg.norm(gtb), atol=1e-9)
 
 
-def _fm_chain_with_g(g):
-    """S=1 FM chain held by a field along (1,1,1), so S tilts along -g^T b; g on its single site."""
-    latt, model = chain(S=1.0)
+def _fm_chain_with_g(g, mode="dipole"):
+    """S=1 FM chain held by a field along (1,1,1), so S tilts along -g^T b; g on its single site. In SU(N) mode
+    (N = 3) the GLSW frames are set and R and s_min are None."""
+    latt, model = chain(S=1.0, mode=mode)
     add_xyz_shell(model, latt, [(1,)], sptk.Vec3(-1.0, -1.0, -1.0))
     model.assign_gtensor(g=g, site=0)
     model.add_zeeman(b=sptk.Vec3(0.2, 0.2, 0.2), site=0)
     with suppress_stdout():
         model.simplify(verbose=False).finalize_parameters(verbose=False)
+        if mode != "dipole":
+            Z_min, _ = model.optimize_spins_SUN(total_seeds=4)
+            model.init_GLSW(Z_min=Z_min)
+            return latt, model, None, None
         s_min, _ = model.optimize_spins_dipole(total_seeds=4)
         R = model.init_LSW(s_min=s_min)
     return latt, model, R, s_min
@@ -139,6 +144,17 @@ def test_apply_g_spectra(chk):
     chk.true("DSSF: the transposed rule g^T S g would be told apart",
              np.abs(_to_slots(G_NONSYM.T @ H @ G_NONSYM) - _slots(mom)).max() > 0.1)
     chk.true("apply_g leaves the dispersion alone", list(mom.disp) == list(bare.disp))
+    # the same rule for DSSF_GLSW on the SU(N) copy (measured: 2e-15; g^T S g misses by 2.5)
+    _, model_g, _, _ = _fm_chain_with_g(gm, mode="SU(N)")
+    bare_g = sptk.DSSF_GLSW(model=model_g, T=0.0, k=[0.2], omega_list=omega, sigma=SIGMA, apply_g=False)
+    mom_g = sptk.DSSF_GLSW(model=model_g, T=0.0, k=[0.2], omega_list=omega, sigma=SIGMA)
+    Hg = _tensor(_slots(bare_g))
+    chk.true("GLSW DSSF: every bare slot carries weight", np.abs(_slots(bare_g)).max(axis=1).min() > 0.1)
+    chk.close("GLSW DSSF: all nine apply_g slots are those of g S g^T", _slots(mom_g),
+              _to_slots(G_NONSYM @ Hg @ G_NONSYM.T), atol=1e-10)
+    chk.true("GLSW DSSF: the transposed rule g^T S g would be told apart",
+             np.abs(_to_slots(G_NONSYM.T @ Hg @ G_NONSYM) - _slots(mom_g)).max() > 0.1)
+    chk.true("GLSW: apply_g leaves the dispersion alone", list(mom_g.disp) == list(bare_g.disp))
 
     # per-site g in the DSSF: an easy-axis FM chain with two sites per cell has modes 1 and 5 at k = 0. With g_xx = 2
     # and 0.5, m^x(k=0) = -[(g0+g1)/2 S^x(q=0) + (g0-g1)/2 S^x(q=pi)]: the acoustic line keeps ((g0+g1)/2)^2 = 1.5625 of the
