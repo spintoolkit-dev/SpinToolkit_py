@@ -2,9 +2,10 @@
 
   * Cross-method agreement: at S=1/2 the SU(N) coherent state is the dipole, so the LSW and GLSW
     continua are one integral sampled twice; they must agree bin by bin, more tightly at a larger
-    budget. This uses an easy-axis Neel chain (J_z = 1.5 J): on the isotropic chain the two-magnon
-    weight grows as 1/|q| next to a soft magnon, so the broadened 1D integral diverges logarithmically;
-    the easy-axis gap removes this infrared divergence.
+    budget, each in its channel (2-particle longitudinal, 3-particle transverse). This uses an
+    easy-axis Neel chain (J_z = 1.5 J): on the isotropic chain the two-magnon weight grows as 1/|q|
+    next to a soft magnon, so the broadened 1D integral diverges logarithmically; the easy-axis gap
+    removes this infrared divergence.
   * Reproducibility: a repeated call reproduces the sample sequence bit for bit.
   * Orders add: {1: True, 2: n} is the sum of the two separate calls.
   * The saturated Heisenberg ferromagnet has no multi-particle weight at T = 0 (one spin operator
@@ -104,6 +105,15 @@ def test_lsw_glsw_agree(chk):
     # measured areas 0.105 (2-particle) and 0.026 (3-particle)
     chk.true("the 2-particle continuum is non-empty", area(t2l) > 0.05 and area(t2g) > 0.05)
     chk.true("the 3-particle continuum is non-empty", area(t3l) > 0.01 and area(t3g) > 0.01)
+    # Neel order along z: S^z = S - a^dag a is even in the bosons, so the 2-particle weight is all longitudinal, while
+    # S^x and S^y are odd, so the 3-particle weight is all transverse (measured leaks: 1e-16 of the peak)
+    for tag, c2, c3 in (("LSW", t2l, t3l), ("GLSW", t2g, t3g)):
+        xy, zz = float(np.max(np.abs(c2[:2]))), float(np.max(np.abs(c2[2])))
+        chk.true(f"{tag} 2-particle: longitudinal only (transverse peak / longitudinal {xy / max(zz, 1e-300):.0e})",
+                 xy < 1e-9 * zz)
+        xy, zz = float(np.max(np.abs(c3[:2]))), float(np.max(np.abs(c3[2])))
+        chk.true(f"{tag} 3-particle: transverse only (longitudinal peak / transverse {zz / max(xy, 1e-300):.0e})",
+                 zz < 1e-9 * xy)
 
     # measured L1 at the floor: 2.0e-4 (2-particle), 2.6e-3 (3-particle); bounds 10x above
     m2 = shape_mismatch(t2l, t2g)

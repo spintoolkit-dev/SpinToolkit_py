@@ -54,8 +54,8 @@ untagged="$(cd "$ROOT" && awk '
     if (buf == "") start = FNR
     s = $0; cont = (s ~ /\\[[:space:]]*$/); sub(/\\[[:space:]]*$/, "", s); buf = buf " " s
     if (cont) next
-    if (buf ~ /(docker|podman)[[:space:]]+(run|pull|create|tag)[[:space:]]|apptainer[[:space:]]+(pull|run|exec|shell|build)[[:space:]]/) {
-      n = split(buf, w, /[[:space:]]+/); prev = ""; both = (buf ~ /(docker|podman)[[:space:]]+tag[[:space:]]/)   # tag SOURCE TARGET
+    if (buf ~ /(docker|podman)[[:space:]]+((container|image)[[:space:]]+)?(run|pull|create|tag)[[:space:]]|apptainer[[:space:]]+(pull|run|exec|shell|build)[[:space:]]/) {
+      n = split(buf, w, /[[:space:]]+/); prev = ""; both = (buf ~ /(docker|podman)[[:space:]]+(image[[:space:]]+)?tag[[:space:]]/)   # tag SOURCE TARGET
       for (i = 1; i <= n; i++) {
         t = w[i]; gsub(/^[`"'"'"']+|[`"'"'"']+$/, "", t)
         if (prev != "--name" && prev != "--hostname") {
