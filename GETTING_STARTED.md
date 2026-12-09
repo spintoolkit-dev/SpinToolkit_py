@@ -77,14 +77,15 @@ Copy the printed URL (starting with `http://127.0.0.1:8880/...`) into your brows
 
 ## Available Tutorials
 
-| Tutorial                         | Topic                                                                                  |
-|----------------------------------|----------------------------------------------------------------------------------------|
-| `triangular_XXZ_LSW.ipynb`         | LSW for triangular lattice XXZ model with spin-1/2                                     |
-| `triangular_XXZ_GLSW.ipynb`        | GLSW for triangular lattice XXZ+D model with spin-1                                    |
-| `kagome_Heisenberg_LSW_EOM.ipynb` | Spin wave of kagome lattice Heisenberg model with classical spin                       |
-| `honeycomb_Ising_MC.ipynb`   | MC simulation of Ising model on honeycomb lattice                                      |
-| `honeycomb_Ising_MC.py`      | MC simulation of Ising model on honeycomb lattice                                      |
-| `triangular_BBQ_MC_SUN.ipynb`      | MC simulation with SU(N) coherent states on triangular lattice BBQ (bilinear-biquadratic) model with spin-1 |
+| Tutorial                          | Topic                                                             |
+|-----------------------------------|-------------------------------------------------------------------|
+| `triangular_XXZ_LSW.ipynb`        | LSW for triangular lattice XXZ model with spin-1/2                |
+| `triangular_XXZ_GLSW.ipynb`       | GLSW for triangular lattice XXZ+D model with spin-1               |
+| `kagome_Heisenberg_LSW_EOM.ipynb` | Spin wave of kagome lattice Heisenberg model with classical spin  |
+| `honeycomb_Ising_MC.ipynb`        | MC simulation of Ising model on honeycomb lattice                 |
+| `honeycomb_Ising_MC.py`           | MC simulation of Ising model on honeycomb lattice                 |
+| `triangular_BBQ_MC_SUN.ipynb`     | MC simulation with SU(N) coherent states on triangular lattice    |
+| `square_skyrmioin_LLG.ipynb`      | Landau-Lifshitz dynamics of a skyrmion on the square lattice      |
 
 ---
 
