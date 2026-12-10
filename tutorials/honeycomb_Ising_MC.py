@@ -1,4 +1,4 @@
-# Tutorial-4: Monte Carlo simulation of Ising model on honeycomb lattice
+# Monte Carlo simulation of Ising model on honeycomb lattice
 
 import numpy as np
 import os
