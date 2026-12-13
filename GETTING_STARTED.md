@@ -8,11 +8,21 @@ This guide walks you through setting up SpinToolkit and running your first spin-
 
 ### Option 1: Install through PyPI
 
-The quickest way to get SpinToolkit. The only caveat is that you need to configure your python environment (e.g., install dependencies like jupyter via `pip install notebook`) to run the tutorials.
-
+The quickest way to get SpinToolkit:
 ```
 pip install spintoolkit
 ```
+with a few caveats:
+
+- A few extra dependencies are required to run the tutorials:
+
+    ```
+    pip install notebook matplotlib joblib pandas
+    ```
+
+    To render the tutorial figures, install a LaTeX distribution that includes `amsmath`, `newtxtext`, `newtxmath`, and `bm`.
+
+- Support covers most machines and operating systems, but not all of them. See the [PyPI Page](https://pypi.org/project/spintoolkit/).
 
 ### Option 2: Install through virtualization image (docker/podman)
 
@@ -68,7 +78,7 @@ or download the [zip file](https://github.com/spintoolkit-dev/SpinToolkit_py/arc
 
 ## Step 3 — Run Your First Example
 
-The fastest way to get started is via **Jupyter Notebook**.
+The fastest way to get started is via **Jupyter Notebook**. From the cloned or extracted directory that contains the tutorials, start Jupyter Notebook.
 
 - If you install through PyPI, simply use:
 
