@@ -17,6 +17,7 @@ SpinToolkit is a high-performance toolkit for simulating spin systems, including
 
 - 🚀 [Getting Started](GETTING_STARTED.md)
 - 🐳 [Container Reference](CONTAINER_REF.md)
+- 📦 [PyPI Page](https://pypi.org/project/spintoolkit/)
 - 📖 [API Docs](https://spintoolkit-py.readthedocs.io/stable/)
 
 **Quick example — launch a Jupyter Notebook session:**

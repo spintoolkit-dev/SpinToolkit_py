@@ -4,7 +4,19 @@ This guide walks you through setting up SpinToolkit and running your first spin-
 
 ---
 
-## Step 1 — Prerequisites
+## Step 1 — Download SpinToolkit
+
+### Option 1: Install through PyPI
+
+The quickest way to get SpinToolkit. The only caveat is that you need to configure your python environment (e.g., install dependencies like jupyter via `pip install notebook`) to run the tutorials.
+
+```
+pip install spintoolkit
+```
+
+### Option 2: Install through virtualization image (docker/podman)
+
+The more tedious way to get SpinToolkit. However, since the images have packed all the dependencies need to run the tutorials, this way gives you the most consistent experience.
 
 Install one of the following container engines (only one is needed):
 
@@ -17,9 +29,7 @@ Install one of the following container engines (only one is needed):
 
 > **macOS/Windows users**: Containers run inside a Linux virtual machine that gets only part of your system RAM by default — for memory-hungry calculations, raise the limit in Docker Desktop → *Settings → Resources → Memory* (Windows/WSL2 backend: `.wslconfig`; Podman: `podman machine set --memory <MB>`).
 
----
-
-## Step 2 — Pull the Image
+Then pull the Image:
 
 ``` shell
 docker pull ghcr.io/spintoolkit-dev/spintoolkit:1.7.0
@@ -46,7 +56,7 @@ docker rmi ghcr.io/spintoolkit-dev/spintoolkit:1.7.0
 
 ---
 
-## Step 3 — Get the Tutorials
+## Step 2 — Get the Tutorials
 
 Through Git:
 ```shell
@@ -56,22 +66,30 @@ or download the [zip file](https://github.com/spintoolkit-dev/SpinToolkit_py/arc
 
 ---
 
-## Step 4 — Run Your First Example
+## Step 3 — Run Your First Example
 
-The fastest way to get started is via **Jupyter Notebook**. From the repo root:
+The fastest way to get started is via **Jupyter Notebook**.
 
-```bash  
-docker run --rm -it \
-       -p 8880:8880 \
-       -v ${PWD}:/home/ubuntu/work:z \
-       -w /home/ubuntu/work \
-       spintoolkit:1.7.0 \
-       jupyter-notebook --no-browser --ip=0.0.0.0 --port=8880 --allow-root  
-```
+- If you install through PyPI, simply use:
 
-> **Windows users**: Replace `<local_dir>:<container_dir>:z` with `<local_dir>:<container_dir>` (no `:z` flag).
+    ```bash
+    jupyter-notebook
+    ```
 
-Copy the printed URL (starting with `http://127.0.0.1:8880/...`) into your browser and open any tutorial notebook.
+- If you are using docker/podman:
+
+   ```bash  
+   docker run --rm -it \
+          -p 8880:8880 \
+          -v ${PWD}:/home/ubuntu/work:z \
+          -w /home/ubuntu/work \
+          spintoolkit:1.7.0 \
+          jupyter-notebook --no-browser --ip=0.0.0.0 --port=8880 --allow-root
+   ```
+
+    >**Windows users**: Replace `<local_dir>:<container_dir>:z` with `<local_dir>:<container_dir>` (no `:z` flag).
+
+   Copy the printed URL (starting with `http://127.0.0.1:8880/...`) into your browser and open any tutorial notebook.
 
 ---
 
