@@ -16,7 +16,8 @@ import spintoolkit as sptk
 from _sptk_test_utils import Checker, add_xyz_shell, suppress_stdout
 
 NT = sptk.total_omp_threads()
-DUMP = tempfile.mkdtemp(prefix="sptk_dyn_")
+_scratch = tempfile.TemporaryDirectory(prefix="sptk_dyn_")
+DUMP = _scratch.name
 
 
 def dyn(dt, T=0.0, seed=1):

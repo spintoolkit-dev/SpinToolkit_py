@@ -1,12 +1,15 @@
 # SpinToolkit_py test suite
 
-Regression tests for the `spintoolkit` container image. Point the runner at a new image tag;
-everything must stay green. Correctness is judged mostly by analytic results, cross-method
+Regression tests for the published `spintoolkit` wheels and container image.
+Correctness is judged mostly by analytic results, cross-method
 agreement, sum rules and numpy rather than stored numbers. The suite targets the 1.7.0 API and fails on 1.6.2.
 
 ## Running
 
-Everything runs inside the container (podman, else docker). The default image is the short name
+With a PyPI wheel installed, run `python tests/run_tests.py` from the repository root.
+Set `OMP_NUM_THREADS=2` to match CI. To run a subset, append module names such as `test_lsw test_mc`.
+
+For a container, run the following commands from `tests/`. The default image is the short name
 `spintoolkit:<tag>`; tag the pulled image that way (GETTING_STARTED) or pass the full ghcr name:
 
 ```bash
@@ -24,11 +27,15 @@ The suite takes about ten seconds.
 
 ## CI
 
-`.github/workflows/tests.yml` runs the suite on pushes to `main` against the image the setup
-instructions name. `doc_image_tag.sh` reads that tag from README, GETTING_STARTED and
-CONTAINER_REF, and fails if they disagree (listing each `file:line`), name a non-release tag, or leave a
-container command's image untagged; CI also fails when the image's `__version__` is not that tag. Release
-order: publish the image, bump the tag in those files, then push.
+`.github/workflows/tests.yml` runs the same suite against the Docker image and the PyPI wheels
+on pushes to `main` and on manual runs. `doc_image_tag.sh` reads the release tag from README,
+GETTING_STARTED and CONTAINER_REF. It reports conflicting versions, non-release tags and untagged
+images in container commands.
+
+The Docker job tests the published image on Linux x86-64. The wheel jobs install that exact release
+from PyPI on CPython 3.13 for Linux x86-64 and Arm64, macOS on Apple Silicon, and Windows x64 and
+Arm64. Each job checks the imported package version before running the suite. Publish both the
+image and the wheels before updating the documented release.
 
 ## What each file checks
 

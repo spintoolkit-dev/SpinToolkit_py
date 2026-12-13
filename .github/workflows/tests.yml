@@ -1,13 +1,7 @@
 name: tests
 
-# Runs the container test suite against the image the setup instructions advertise, so a green
-# build means "what is on main works with the image a new user actually downloads".
-#
-# This repo ships no compiled code -- the library lives in the image -- so there is nothing to
-# build here and nothing to test until an image is published. The workflow therefore assumes the
-# release order the project follows: publish the image, bump the tag in the instruction files,
-# then push. A red build means either the image for the advertised tag is not out yet, or
-# something checked in genuinely stopped working against it.
+# Test both published distributions of the release named in the setup instructions.
+# Publish the image and wheels before updating the documented release.
 #
 # Deliberately NOT triggered on pull_request: the project merges by fast-forward rather than
 # through PRs, and a PR trigger would only produce red builds on branches that are, correctly,
@@ -28,11 +22,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  suite:
+  release:
     runs-on: ubuntu-latest
-    # The 1.5 GB pull dominates; 30 min is generous headroom, not an expected duration.
-    timeout-minutes: 30
-
+    outputs:
+      version: ${{ steps.image.outputs.tag }}
+      image: ${{ steps.image.outputs.ref }}
     steps:
       - uses: actions/checkout@v4
 
@@ -44,20 +38,72 @@ jobs:
           echo "ref=ghcr.io/spintoolkit-dev/spintoolkit:$TAG" >> "$GITHUB_OUTPUT"
           echo "The setup instructions advertise spintoolkit:$TAG" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Pull it
+  suite:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IMAGE: ${{ needs.release.outputs.image }}
+      VERSION: ${{ needs.release.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull the release image
         # The package is public, so this needs no credentials.
-        run: docker pull "${{ steps.image.outputs.ref }}"
+        run: docker pull "$IMAGE"
 
       - name: Check that the image is the advertised release
         shell: bash   # -eo pipefail: a failed import stops the step
         run: |
-          V="$(docker run --rm "${{ steps.image.outputs.ref }}" python3 -c \
+          V="$(docker run --rm "$IMAGE" python3 -c \
             "import spintoolkit as s; print(s.__version__)")"
           echo "__version__: $V" | tee -a "$GITHUB_STEP_SUMMARY"
-          [ "$V" = "${{ steps.image.outputs.tag }}" ] || {
-            echo "::error::the image reports __version__ $V, not the advertised tag ${{ steps.image.outputs.tag }}"; exit 1; }
+          [ "$V" = "$VERSION" ] || {
+            echo "::error::Expected $VERSION from the image, got $V"; exit 1; }
 
       - name: Run the suite against it
         env:
           ENGINE: docker
-        run: bash tests/run_all_tests.sh "${{ steps.image.outputs.ref }}"
+        run: bash tests/run_all_tests.sh "$IMAGE"
+
+  wheel:
+    name: PyPI wheel (${{ matrix.os }})
+    needs: release
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, arch: x64}
+          - {os: ubuntu-24.04-arm, arch: arm64}
+          - {os: macos-15, arch: arm64}
+          - {os: windows-2025, arch: x64}
+          - {os: windows-11-arm, arch: arm64}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      VERSION: ${{ needs.release.outputs.version }}
+      OMP_NUM_THREADS: "2"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          architecture: ${{ matrix.arch }}
+
+      - name: Install the release wheel from PyPI
+        shell: bash
+        run: python -m pip install --index-url https://pypi.org/simple --only-binary=spintoolkit "spintoolkit==$VERSION"
+
+      - name: Check the installed wheel version
+        shell: python
+        run: |
+          import os
+          import spintoolkit
+
+          expected = os.environ["VERSION"]
+          if spintoolkit.__version__ != expected:
+              raise SystemExit(f"Expected {expected} from the wheel, got {spintoolkit.__version__}")
+
+      - name: Run the suite against the wheel
+        run: python tests/run_tests.py

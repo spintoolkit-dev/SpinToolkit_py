@@ -2,16 +2,18 @@
 
 MC is stochastic, so assertions are trends / bounds (with a fixed seed for reproducibility),
 not tight numbers.  Kept small & short (a few thousand single-spin sweeps) so the file runs in
-seconds.  Scratch snapshots go to /tmp (never into the mounted repo).
+seconds. Scratch snapshots use a temporary directory for each run.
 """
 import sys
+import tempfile
 
 import numpy as np
 import spintoolkit as sptk
 
 from _sptk_test_utils import Checker, add_xyz_shell, suppress_stdout
 
-DUMP = "/tmp/sptk_mc_dump"
+_scratch = tempfile.TemporaryDirectory(prefix="sptk_mc_")
+DUMP = _scratch.name
 
 
 def build_square_fm(S=0.5, l=8):

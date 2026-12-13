@@ -1,4 +1,4 @@
-"""In-container test driver for the SpinToolkit_py test suite.
+"""Test driver for the installed SpinToolkit package.
 
 Discovers every ``test_*.py`` in this directory and runs each **as its own subprocess**, so a
 hard crash in one module (a C++ ``assert``/``abort`` or a segfault -- which a broken or older
@@ -8,7 +8,7 @@ Each module prints ``[PASS]/[FAIL]`` lines and a ``== name: P/T passed`` line, a
 failed-check count; the driver parses that, aggregates, and exits non-zero if anything failed.
 
 Run a subset by naming modules:  ``python3 run_tests.py test_linear_algebra``.
-This runs *inside* the container.  Use ``run_all_tests.sh`` from the host to launch it.
+Use this driver directly with a wheel, or use ``run_all_tests.sh`` to run it in a container.
 """
 import glob
 import os
@@ -36,7 +36,7 @@ def run_module(name):
     if not os.path.exists(path):
         print(f"  [ERROR] no such module file: {path}")
         return name, None, "MISSING"
-    proc = subprocess.run([sys.executable, path], stdout=subprocess.PIPE,
+    proc = subprocess.run([sys.executable, path], cwd=HERE, stdout=subprocess.PIPE,
                           stderr=subprocess.STDOUT, text=True)
     print(proc.stdout, end="" if proc.stdout.endswith("\n") else "\n")
 

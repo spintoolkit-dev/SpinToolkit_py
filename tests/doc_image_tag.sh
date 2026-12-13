@@ -12,6 +12,7 @@
 #   bash tests/doc_image_tag.sh                              # -> 1.7.0
 #   bash tests/run_all_tests.sh "ghcr.io/spintoolkit-dev/spintoolkit:$(bash tests/doc_image_tag.sh)"
 set -euo pipefail
+export LC_ALL=C  # Image names and shell delimiters are ASCII, even in Unicode Markdown.
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
@@ -39,7 +40,12 @@ for p in "${paths[@]}"; do
   grep -qE "$PATTERN" "$p" || { echo "doc_image_tag.sh: no 'spintoolkit:<tag>' in ${p#"$ROOT"/}" >&2; exit 1; }
 done
 # An image path with no tag (`.../spintoolkit` alone) pulls `latest`: refused as well.
-untagged="$(cd "$ROOT" && grep -nE '/spintoolkit($|[^:A-Za-z0-9_.-])' "${DOCS[@]}" || true)"
+untagged="$(cd "$ROOT" && awk '{
+  text = $0
+  # A web link can end in /spintoolkit/. Keep any image elsewhere on the same line.
+  gsub(/https?:\/\/[^][[:space:]<>()`";|]+/, "", text)
+  if (text ~ /\/spintoolkit($|[^:A-Za-z0-9_.-])/) print FILENAME ":" FNR ":" $0
+}' "${DOCS[@]}")"
 if [[ -n "$untagged" ]]; then
   { echo "doc_image_tag.sh: image references without a tag (they would pull latest):"
     printf '%s\n' "$untagged" | sed 's/^/  /'; } >&2
@@ -69,10 +75,10 @@ VALUE_OPTS="-a --attach --add-host --annotation --arch --authfile --blkio-weight
 GLOBAL_OPTS="--config --context -H --host --log-level --tlscacert --tlscert --tlskey --cgroup-manager --conmon
   --connection --events-backend --hooks-dir --identity --imagestore --module --network-cmd-path --network-config-dir
   --root --runroot --runtime-flag --ssh --storage-driver --storage-opt --tmpdir --url --volumepath"
-untagged="$(cd "$ROOT" && awk -v VALUE_OPTS="$VALUE_OPTS" -v GLOBAL_OPTS="$GLOBAL_OPTS" '
+untagged="$(cd "$ROOT" && VALUE_OPTS="$VALUE_OPTS" GLOBAL_OPTS="$GLOBAL_OPTS" awk '
   BEGIN {
-    n = split(VALUE_OPTS, o, /[[:space:]]+/); for (i = 1; i <= n; i++) if (o[i] != "") val[o[i]] = 1
-    n = split(GLOBAL_OPTS, o, /[[:space:]]+/); for (i = 1; i <= n; i++) if (o[i] != "") gval[o[i]] = 1
+    n = split(ENVIRON["VALUE_OPTS"], o, /[[:space:]]+/); for (i = 1; i <= n; i++) if (o[i] != "") val[o[i]] = 1
+    n = split(ENVIRON["GLOBAL_OPTS"], o, /[[:space:]]+/); for (i = 1; i <= n; i++) if (o[i] != "") gval[o[i]] = 1
   }
   function flush() { if (has) tok[++nt] = cur; cur = ""; has = 0 }
   function words(line,   c, ch, q) {   # shell words into tok[1..nt]; ";" stands for every separator
