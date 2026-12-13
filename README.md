@@ -33,6 +33,21 @@ docker run --rm -it \
 
 Copy the printed URL into your browser to access the notebook. See the [Getting Started](GETTING_STARTED.md) for a full walkthrough.
 
+## Download
+
+From PyPI:
+
+```bash
+pip install spintoolkit
+```
+
+From Docker:
+
+```
+docker pull ghcr.io/spintoolkit-dev/spintoolkit:1.7.0
+docker tag ghcr.io/spintoolkit-dev/spintoolkit:1.7.0 spintoolkit:1.7.0
+docker rmi ghcr.io/spintoolkit-dev/spintoolkit:1.7.0
+```
 
 ## Citing
 
